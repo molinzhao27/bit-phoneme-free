@@ -1,0 +1,3141 @@
+{
+ "verdict": "compatible after conversion (ops/mechinterp/kunz_to_b2t.py): 10->20 ms on the block grid (TX sum, SBP mean, raw uV^2), channel order identity, B2T rolling z-score (this trial + previous 9, ddof 0, clip +-10), window [go-1 s, go end+80 ms); reproduces released B2T 2024.03.03 trials to 6.4e-4 z",
+ "kunz_files": {
+  "isolated": "data/raw/isolatedVerbalBehaviors/t15.2024.04.07_*_raw.mat",
+  "interleaved": "data/raw/interleavedVerbalBehaviors/t15.2024.06.14_interleavedVerbalBehaviors_raw.mat",
+  "golden": "sentenceData/t15.2024.03.03_attempted_50words.mat from data/raw/sentenceData.zip"
+ },
+ "b2t_sessions_used": {
+  "nearest_to_2024.04.07": {
+   "t15.2024.03.15": -23,
+   "t15.2024.03.17": -21,
+   "t15.2024.04.25": 18,
+   "t15.2024.04.28": 21,
+   "t15.2024.05.10": 33
+  },
+  "same_day_as_interleaved": "t15.2024.06.14",
+  "golden": "t15.2024.03.03",
+  "splits_read": "train (+ val where present); test never read",
+  "source": "data/t15_copyTask_neuralData.zip, extracted to results/mechinterp/phase0/_scratch/kunz_compat/ and deleted after the run"
+ },
+ "check": "0d Kunz T15 -> B2T '25 encoder input",
+ "converter": "ops/mechinterp/kunz_to_b2t.py",
+ "converter_settings": {
+  "bin_ms": 20,
+  "norm_trials": 10,
+  "clip": 10.0,
+  "pre_go_ms": 1000,
+  "post_go_ms": 80
+ },
+ "kunz_structure": {
+  "attempted": {
+   "file": "data/raw/isolatedVerbalBehaviors/t15.2024.04.07_attempted_raw.mat",
+   "variables": {
+    "cueList": {
+     "shape": [
+      1,
+      8
+     ],
+     "dtype": "object"
+    },
+    "binnedTX": {
+     "shape": [
+      79997,
+      256
+     ],
+     "dtype": "uint8"
+    },
+    "spikePow": {
+     "shape": [
+      79997,
+      256
+     ],
+     "dtype": "float64"
+    },
+    "blockNum": {
+     "shape": [
+      79997,
+      1
+     ],
+     "dtype": "uint8"
+    },
+    "goTrialEpochs": {
+     "shape": [
+      160,
+      2
+     ],
+     "dtype": "int32"
+    },
+    "delayTrialEpochs": {
+     "shape": [
+      160,
+      2
+     ],
+     "dtype": "int32"
+    },
+    "trialCues": {
+     "shape": [
+      160,
+      1
+     ],
+     "dtype": "uint8"
+    },
+    "binSize": {
+     "shape": [
+      1,
+      1
+     ],
+     "dtype": "int64"
+    },
+    "chanSets": {
+     "shape": [
+      1,
+      4
+     ],
+     "dtype": "object"
+    },
+    "chanSetNames": {
+     "shape": [
+      1,
+      4
+     ],
+     "dtype": "object"
+    }
+   },
+   "bin_ms": 10,
+   "n_bins": 79997,
+   "hours": 0.222,
+   "blocks": [
+    12,
+    19
+   ],
+   "trials_per_block": {
+    "12": 80,
+    "19": 80
+   },
+   "n_trials": 160,
+   "cue_list": [
+    "DO_NOTHING",
+    "ban",
+    "choice",
+    "day",
+    "feel",
+    "kite",
+    "though",
+    "were"
+   ],
+   "trials_per_behaviour_word": {
+    "attempted": {
+     "though": 20,
+     "ban": 20,
+     "were": 20,
+     "kite": 20,
+     "choice": 20,
+     "feel": 20,
+     "DO_NOTHING": 20,
+     "day": 20
+    }
+   },
+   "arrays": {
+    "i6v": [
+     0,
+     63
+    ],
+    "M1": [
+     64,
+     127
+    ],
+    "55b": [
+     128,
+     191
+    ],
+    "s6v": [
+     192,
+     255
+    ]
+   },
+   "delay_ms": {
+    "median": 1500.0,
+    "min": 1490,
+    "max": 1510
+   },
+   "go_ms": {
+    "median": 3010.0,
+    "min": 3010,
+    "max": 3020
+   },
+   "iti_ms_median": 490.0,
+   "delay_then_go_contiguous": true,
+   "first_delay_at_block_start": true,
+   "tx_per_10ms_mean": 0.185981,
+   "tx_max": 7,
+   "sbp_uV2": {
+    "min": 19.6369,
+    "median": 641.502838,
+    "max": 45505.539062
+   },
+   "nan": 0,
+   "zero_variance_channels": {
+    "tx": 0,
+    "sbp": 0
+   }
+  },
+  "mouthed": {
+   "file": "data/raw/isolatedVerbalBehaviors/t15.2024.04.07_mouthed_raw.mat",
+   "variables": {
+    "cueList": {
+     "shape": [
+      1,
+      8
+     ],
+     "dtype": "object"
+    },
+    "binnedTX": {
+     "shape": [
+      79992,
+      256
+     ],
+     "dtype": "uint8"
+    },
+    "spikePow": {
+     "shape": [
+      79992,
+      256
+     ],
+     "dtype": "float64"
+    },
+    "blockNum": {
+     "shape": [
+      79992,
+      1
+     ],
+     "dtype": "uint8"
+    },
+    "goTrialEpochs": {
+     "shape": [
+      160,
+      2
+     ],
+     "dtype": "int32"
+    },
+    "delayTrialEpochs": {
+     "shape": [
+      160,
+      2
+     ],
+     "dtype": "int32"
+    },
+    "trialCues": {
+     "shape": [
+      160,
+      1
+     ],
+     "dtype": "uint8"
+    },
+    "binSize": {
+     "shape": [
+      1,
+      1
+     ],
+     "dtype": "int64"
+    },
+    "chanSets": {
+     "shape": [
+      1,
+      4
+     ],
+     "dtype": "object"
+    },
+    "chanSetNames": {
+     "shape": [
+      1,
+      4
+     ],
+     "dtype": "object"
+    }
+   },
+   "bin_ms": 10,
+   "n_bins": 79992,
+   "hours": 0.222,
+   "blocks": [
+    9,
+    17
+   ],
+   "trials_per_block": {
+    "9": 80,
+    "17": 80
+   },
+   "n_trials": 160,
+   "cue_list": [
+    "DO_NOTHING",
+    "ban",
+    "choice",
+    "day",
+    "feel",
+    "kite",
+    "though",
+    "were"
+   ],
+   "trials_per_behaviour_word": {
+    "mouthed": {
+     "ban": 20,
+     "kite": 20,
+     "DO_NOTHING": 20,
+     "though": 20,
+     "day": 20,
+     "were": 20,
+     "feel": 20,
+     "choice": 20
+    }
+   },
+   "arrays": {
+    "i6v": [
+     0,
+     63
+    ],
+    "M1": [
+     64,
+     127
+    ],
+    "55b": [
+     128,
+     191
+    ],
+    "s6v": [
+     192,
+     255
+    ]
+   },
+   "delay_ms": {
+    "median": 1500.0,
+    "min": 1490,
+    "max": 1510
+   },
+   "go_ms": {
+    "median": 3010.0,
+    "min": 3010,
+    "max": 3020
+   },
+   "iti_ms_median": 490.0,
+   "delay_then_go_contiguous": true,
+   "first_delay_at_block_start": true,
+   "tx_per_10ms_mean": 0.202021,
+   "tx_max": 8,
+   "sbp_uV2": {
+    "min": 18.242718,
+    "median": 639.6521,
+    "max": 46718.402344
+   },
+   "nan": 0,
+   "zero_variance_channels": {
+    "tx": 0,
+    "sbp": 0
+   }
+  },
+  "imagined1stMotor": {
+   "file": "data/raw/isolatedVerbalBehaviors/t15.2024.04.07_imagined1stMotor_raw.mat",
+   "variables": {
+    "cueList": {
+     "shape": [
+      1,
+      8
+     ],
+     "dtype": "object"
+    },
+    "binnedTX": {
+     "shape": [
+      119995,
+      256
+     ],
+     "dtype": "uint8"
+    },
+    "spikePow": {
+     "shape": [
+      119995,
+      256
+     ],
+     "dtype": "float64"
+    },
+    "blockNum": {
+     "shape": [
+      119995,
+      1
+     ],
+     "dtype": "uint8"
+    },
+    "goTrialEpochs": {
+     "shape": [
+      240,
+      2
+     ],
+     "dtype": "int32"
+    },
+    "delayTrialEpochs": {
+     "shape": [
+      240,
+      2
+     ],
+     "dtype": "int32"
+    },
+    "trialCues": {
+     "shape": [
+      240,
+      1
+     ],
+     "dtype": "uint8"
+    },
+    "binSize": {
+     "shape": [
+      1,
+      1
+     ],
+     "dtype": "int64"
+    },
+    "chanSets": {
+     "shape": [
+      1,
+      4
+     ],
+     "dtype": "object"
+    },
+    "chanSetNames": {
+     "shape": [
+      1,
+      4
+     ],
+     "dtype": "object"
+    }
+   },
+   "bin_ms": 10,
+   "n_bins": 119995,
+   "hours": 0.333,
+   "blocks": [
+    10,
+    11,
+    18
+   ],
+   "trials_per_block": {
+    "10": 80,
+    "11": 80,
+    "18": 80
+   },
+   "n_trials": 240,
+   "cue_list": [
+    "DO_NOTHING",
+    "ban",
+    "choice",
+    "day",
+    "feel",
+    "kite",
+    "though",
+    "were"
+   ],
+   "trials_per_behaviour_word": {
+    "imagined1stMotor": {
+     "ban": 30,
+     "choice": 30,
+     "kite": 30,
+     "were": 30,
+     "day": 30,
+     "feel": 30,
+     "DO_NOTHING": 30,
+     "though": 30
+    }
+   },
+   "arrays": {
+    "i6v": [
+     0,
+     63
+    ],
+    "M1": [
+     64,
+     127
+    ],
+    "55b": [
+     128,
+     191
+    ],
+    "s6v": [
+     192,
+     255
+    ]
+   },
+   "delay_ms": {
+    "median": 1500.0,
+    "min": 1490,
+    "max": 1510
+   },
+   "go_ms": {
+    "median": 3010.0,
+    "min": 3010,
+    "max": 3020
+   },
+   "iti_ms_median": 490.0,
+   "delay_then_go_contiguous": true,
+   "first_delay_at_block_start": true,
+   "tx_per_10ms_mean": 0.178265,
+   "tx_max": 9,
+   "sbp_uV2": {
+    "min": 16.97773,
+    "median": 591.282196,
+    "max": 42852.210938
+   },
+   "nan": 0,
+   "zero_variance_channels": {
+    "tx": 0,
+    "sbp": 0
+   }
+  },
+  "imagined1stAuditory": {
+   "file": "data/raw/isolatedVerbalBehaviors/t15.2024.04.07_imagined1stAuditory_raw.mat",
+   "variables": {
+    "cueList": {
+     "shape": [
+      1,
+      8
+     ],
+     "dtype": "object"
+    },
+    "binnedTX": {
+     "shape": [
+      119981,
+      256
+     ],
+     "dtype": "uint8"
+    },
+    "spikePow": {
+     "shape": [
+      119981,
+      256
+     ],
+     "dtype": "float64"
+    },
+    "blockNum": {
+     "shape": [
+      119981,
+      1
+     ],
+     "dtype": "uint8"
+    },
+    "goTrialEpochs": {
+     "shape": [
+      240,
+      2
+     ],
+     "dtype": "int32"
+    },
+    "delayTrialEpochs": {
+     "shape": [
+      240,
+      2
+     ],
+     "dtype": "int32"
+    },
+    "trialCues": {
+     "shape": [
+      240,
+      1
+     ],
+     "dtype": "uint8"
+    },
+    "binSize": {
+     "shape": [
+      1,
+      1
+     ],
+     "dtype": "int64"
+    },
+    "chanSets": {
+     "shape": [
+      1,
+      4
+     ],
+     "dtype": "object"
+    },
+    "chanSetNames": {
+     "shape": [
+      1,
+      4
+     ],
+     "dtype": "object"
+    }
+   },
+   "bin_ms": 10,
+   "n_bins": 119981,
+   "hours": 0.333,
+   "blocks": [
+    4,
+    5,
+    14
+   ],
+   "trials_per_block": {
+    "4": 80,
+    "5": 80,
+    "14": 80
+   },
+   "n_trials": 240,
+   "cue_list": [
+    "DO_NOTHING",
+    "ban",
+    "choice",
+    "day",
+    "feel",
+    "kite",
+    "though",
+    "were"
+   ],
+   "trials_per_behaviour_word": {
+    "imagined1stAuditory": {
+     "were": 30,
+     "ban": 30,
+     "kite": 30,
+     "feel": 30,
+     "though": 30,
+     "choice": 30,
+     "DO_NOTHING": 30,
+     "day": 30
+    }
+   },
+   "arrays": {
+    "i6v": [
+     0,
+     63
+    ],
+    "M1": [
+     64,
+     127
+    ],
+    "55b": [
+     128,
+     191
+    ],
+    "s6v": [
+     192,
+     255
+    ]
+   },
+   "delay_ms": {
+    "median": 1500.0,
+    "min": 1490,
+    "max": 1510
+   },
+   "go_ms": {
+    "median": 3010.0,
+    "min": 3010,
+    "max": 3020
+   },
+   "iti_ms_median": 490.0,
+   "delay_then_go_contiguous": true,
+   "first_delay_at_block_start": true,
+   "tx_per_10ms_mean": 0.191616,
+   "tx_max": 10,
+   "sbp_uV2": {
+    "min": 19.068197,
+    "median": 629.312469,
+    "max": 48303.738281
+   },
+   "nan": 0,
+   "zero_variance_channels": {
+    "tx": 0,
+    "sbp": 0
+   }
+  },
+  "imaginedListening": {
+   "file": "data/raw/isolatedVerbalBehaviors/t15.2024.04.07_imaginedListening_raw.mat",
+   "variables": {
+    "cueList": {
+     "shape": [
+      1,
+      8
+     ],
+     "dtype": "object"
+    },
+    "binnedTX": {
+     "shape": [
+      119968,
+      256
+     ],
+     "dtype": "uint8"
+    },
+    "spikePow": {
+     "shape": [
+      119968,
+      256
+     ],
+     "dtype": "float64"
+    },
+    "blockNum": {
+     "shape": [
+      119968,
+      1
+     ],
+     "dtype": "uint8"
+    },
+    "goTrialEpochs": {
+     "shape": [
+      240,
+      2
+     ],
+     "dtype": "int32"
+    },
+    "delayTrialEpochs": {
+     "shape": [
+      240,
+      2
+     ],
+     "dtype": "int32"
+    },
+    "trialCues": {
+     "shape": [
+      240,
+      1
+     ],
+     "dtype": "uint8"
+    },
+    "binSize": {
+     "shape": [
+      1,
+      1
+     ],
+     "dtype": "int64"
+    },
+    "chanSets": {
+     "shape": [
+      1,
+      4
+     ],
+     "dtype": "object"
+    },
+    "chanSetNames": {
+     "shape": [
+      1,
+      4
+     ],
+     "dtype": "object"
+    }
+   },
+   "bin_ms": 10,
+   "n_bins": 119968,
+   "hours": 0.333,
+   "blocks": [
+    7,
+    8,
+    16
+   ],
+   "trials_per_block": {
+    "7": 80,
+    "8": 80,
+    "16": 80
+   },
+   "n_trials": 240,
+   "cue_list": [
+    "DO_NOTHING",
+    "ban",
+    "choice",
+    "day",
+    "feel",
+    "kite",
+    "though",
+    "were"
+   ],
+   "trials_per_behaviour_word": {
+    "imaginedListening": {
+     "day": 30,
+     "choice": 30,
+     "kite": 30,
+     "were": 30,
+     "feel": 30,
+     "though": 30,
+     "ban": 30,
+     "DO_NOTHING": 30
+    }
+   },
+   "arrays": {
+    "i6v": [
+     0,
+     63
+    ],
+    "M1": [
+     64,
+     127
+    ],
+    "55b": [
+     128,
+     191
+    ],
+    "s6v": [
+     192,
+     255
+    ]
+   },
+   "delay_ms": {
+    "median": 1500.0,
+    "min": 1490,
+    "max": 1510
+   },
+   "go_ms": {
+    "median": 3010.0,
+    "min": 3010,
+    "max": 3020
+   },
+   "iti_ms_median": 490.0,
+   "delay_then_go_contiguous": true,
+   "first_delay_at_block_start": true,
+   "tx_per_10ms_mean": 0.177308,
+   "tx_max": 8,
+   "sbp_uV2": {
+    "min": 20.014175,
+    "median": 586.195007,
+    "max": 49747.957031
+   },
+   "nan": 0,
+   "zero_variance_channels": {
+    "tx": 0,
+    "sbp": 0
+   }
+  },
+  "listening": {
+   "file": "data/raw/isolatedVerbalBehaviors/t15.2024.04.07_listening_raw.mat",
+   "variables": {
+    "cueList": {
+     "shape": [
+      1,
+      8
+     ],
+     "dtype": "object"
+    },
+    "binnedTX": {
+     "shape": [
+      39993,
+      256
+     ],
+     "dtype": "uint8"
+    },
+    "spikePow": {
+     "shape": [
+      39993,
+      256
+     ],
+     "dtype": "float64"
+    },
+    "blockNum": {
+     "shape": [
+      39993,
+      1
+     ],
+     "dtype": "uint8"
+    },
+    "goTrialEpochs": {
+     "shape": [
+      160,
+      2
+     ],
+     "dtype": "uint16"
+    },
+    "delayTrialEpochs": {
+     "shape": [
+      160,
+      2
+     ],
+     "dtype": "uint16"
+    },
+    "trialCues": {
+     "shape": [
+      160,
+      1
+     ],
+     "dtype": "uint8"
+    },
+    "binSize": {
+     "shape": [
+      1,
+      1
+     ],
+     "dtype": "int64"
+    },
+    "chanSets": {
+     "shape": [
+      1,
+      4
+     ],
+     "dtype": "object"
+    },
+    "chanSetNames": {
+     "shape": [
+      1,
+      4
+     ],
+     "dtype": "object"
+    }
+   },
+   "bin_ms": 10,
+   "n_bins": 39993,
+   "hours": 0.111,
+   "blocks": [
+    6,
+    15
+   ],
+   "trials_per_block": {
+    "6": 80,
+    "15": 80
+   },
+   "n_trials": 160,
+   "cue_list": [
+    "DO_NOTHING",
+    "ban",
+    "choice",
+    "day",
+    "feel",
+    "kite",
+    "though",
+    "were"
+   ],
+   "trials_per_behaviour_word": {
+    "listening": {
+     "DO_NOTHING": 20,
+     "ban": 20,
+     "feel": 20,
+     "choice": 20,
+     "were": 20,
+     "kite": 20,
+     "though": 20,
+     "day": 20
+    }
+   },
+   "arrays": {
+    "i6v": [
+     0,
+     63
+    ],
+    "M1": [
+     64,
+     127
+    ],
+    "55b": [
+     128,
+     191
+    ],
+    "s6v": [
+     192,
+     255
+    ]
+   },
+   "delay_ms": {
+    "median": 1500.0,
+    "min": 1490,
+    "max": 1510
+   },
+   "go_ms": {
+    "median": 510.0,
+    "min": 510,
+    "max": 520
+   },
+   "iti_ms_median": 490.0,
+   "delay_then_go_contiguous": true,
+   "first_delay_at_block_start": true,
+   "tx_per_10ms_mean": 0.165524,
+   "tx_max": 8,
+   "sbp_uV2": {
+    "min": 21.011999,
+    "median": 606.678162,
+    "max": 41760.410156
+   },
+   "nan": 0,
+   "zero_variance_channels": {
+    "tx": 0,
+    "sbp": 0
+   }
+  },
+  "reading": {
+   "file": "data/raw/isolatedVerbalBehaviors/t15.2024.04.07_reading_raw.mat",
+   "variables": {
+    "cueList": {
+     "shape": [
+      1,
+      8
+     ],
+     "dtype": "object"
+    },
+    "binnedTX": {
+     "shape": [
+      40000,
+      256
+     ],
+     "dtype": "uint8"
+    },
+    "spikePow": {
+     "shape": [
+      40000,
+      256
+     ],
+     "dtype": "float64"
+    },
+    "blockNum": {
+     "shape": [
+      40000,
+      1
+     ],
+     "dtype": "uint8"
+    },
+    "goTrialEpochs": {
+     "shape": [
+      160,
+      2
+     ],
+     "dtype": "uint16"
+    },
+    "delayTrialEpochs": {
+     "shape": [
+      160,
+      2
+     ],
+     "dtype": "uint16"
+    },
+    "trialCues": {
+     "shape": [
+      160,
+      1
+     ],
+     "dtype": "uint8"
+    },
+    "binSize": {
+     "shape": [
+      1,
+      1
+     ],
+     "dtype": "int64"
+    },
+    "chanSets": {
+     "shape": [
+      1,
+      4
+     ],
+     "dtype": "object"
+    },
+    "chanSetNames": {
+     "shape": [
+      1,
+      4
+     ],
+     "dtype": "object"
+    }
+   },
+   "bin_ms": 10,
+   "n_bins": 40000,
+   "hours": 0.111,
+   "blocks": [
+    3,
+    13
+   ],
+   "trials_per_block": {
+    "3": 80,
+    "13": 80
+   },
+   "n_trials": 160,
+   "cue_list": [
+    "DO_NOTHING",
+    "ban",
+    "choice",
+    "day",
+    "feel",
+    "kite",
+    "though",
+    "were"
+   ],
+   "trials_per_behaviour_word": {
+    "reading": {
+     "kite": 20,
+     "choice": 20,
+     "day": 20,
+     "were": 20,
+     "feel": 20,
+     "DO_NOTHING": 20,
+     "though": 20,
+     "ban": 20
+    }
+   },
+   "arrays": {
+    "i6v": [
+     0,
+     63
+    ],
+    "M1": [
+     64,
+     127
+    ],
+    "55b": [
+     128,
+     191
+    ],
+    "s6v": [
+     192,
+     255
+    ]
+   },
+   "delay_ms": {
+    "median": 1500.0,
+    "min": 1490,
+    "max": 1510
+   },
+   "go_ms": {
+    "median": 510.0,
+    "min": 510,
+    "max": 520
+   },
+   "iti_ms_median": 490.0,
+   "delay_then_go_contiguous": true,
+   "first_delay_at_block_start": true,
+   "tx_per_10ms_mean": 0.158346,
+   "tx_max": 8,
+   "sbp_uV2": {
+    "min": 16.620356,
+    "median": 630.626617,
+    "max": 45232.492188
+   },
+   "nan": 0,
+   "zero_variance_channels": {
+    "tx": 0,
+    "sbp": 0
+   }
+  },
+  "allBehaviors": {
+   "file": "data/raw/isolatedVerbalBehaviors/t15.2024.04.07_allBehaviors_raw.mat",
+   "variables": {
+    "cueList": {
+     "shape": [
+      1,
+      56
+     ],
+     "matlab_class": "cell"
+    },
+    "binnedTX": {
+     "shape": [
+      599926,
+      256
+     ],
+     "matlab_class": "double"
+    },
+    "spikePow": {
+     "shape": [
+      599926,
+      256
+     ],
+     "matlab_class": "double"
+    },
+    "blockNum": {
+     "shape": [
+      599926,
+      1
+     ],
+     "matlab_class": "double"
+    },
+    "goTrialEpochs": {
+     "shape": [
+      1360,
+      2
+     ],
+     "matlab_class": "double"
+    },
+    "delayTrialEpochs": {
+     "shape": [
+      1360,
+      2
+     ],
+     "matlab_class": "double"
+    },
+    "trialCues": {
+     "shape": [
+      1360,
+      1
+     ],
+     "matlab_class": "double"
+    },
+    "binSize": {
+     "shape": [
+      1,
+      1
+     ],
+     "matlab_class": "int64"
+    },
+    "chanSets": {
+     "shape": [
+      1,
+      4
+     ],
+     "matlab_class": "cell"
+    },
+    "chanSetNames": {
+     "shape": [
+      1,
+      4
+     ],
+     "matlab_class": "cell"
+    }
+   },
+   "note": "union of the 7 per-behaviour files (not loaded)"
+  },
+  "interleaved": {
+   "file": "data/raw/interleavedVerbalBehaviors/t15.2024.06.14_interleavedVerbalBehaviors_raw.mat",
+   "variables": {
+    "binnedTX": {
+     "shape": [
+      319116,
+      256
+     ],
+     "dtype": "uint8"
+    },
+    "spikePow": {
+     "shape": [
+      319116,
+      256
+     ],
+     "dtype": "float64"
+    },
+    "blockNum": {
+     "shape": [
+      319116,
+      1
+     ],
+     "dtype": "uint8"
+    },
+    "goTrialEpochs": {
+     "shape": [
+      638,
+      2
+     ],
+     "dtype": "int32"
+    },
+    "delayTrialEpochs": {
+     "shape": [
+      638,
+      2
+     ],
+     "dtype": "int32"
+    },
+    "trialCues": {
+     "shape": [
+      638,
+      1
+     ],
+     "dtype": "uint8"
+    },
+    "binSize": {
+     "shape": [
+      1,
+      1
+     ],
+     "dtype": "int64"
+    },
+    "chanSets": {
+     "shape": [
+      1,
+      4
+     ],
+     "dtype": "object"
+    },
+    "chanSetNames": {
+     "shape": [
+      1,
+      4
+     ],
+     "dtype": "object"
+    },
+    "cueList": {
+     "shape": [
+      1,
+      22
+     ],
+     "dtype": "object"
+    }
+   },
+   "bin_ms": 10,
+   "n_bins": 319116,
+   "hours": 0.886,
+   "blocks": [
+    3,
+    4,
+    5,
+    7,
+    8
+   ],
+   "trials_per_block": {
+    "3": 58,
+    "4": 145,
+    "5": 145,
+    "7": 145,
+    "8": 145
+   },
+   "n_trials": 638,
+   "cue_list": [
+    "DO_NOTHING",
+    "ban (attempted)",
+    "ban (imaginedlistening)",
+    "ban (passivelistening)",
+    "choice (attempted)",
+    "choice (imaginedlistening)",
+    "choice (passivelistening)",
+    "day (attempted)",
+    "day (imaginedlistening)",
+    "day (passivelistening)",
+    "feel (attempted)",
+    "feel (imaginedlistening)",
+    "feel (passivelistening)",
+    "kite (attempted)",
+    "kite (imaginedlistening)",
+    "kite (passivelistening)",
+    "though (attempted)",
+    "though (imaginedlistening)",
+    "though (passivelistening)",
+    "were (attempted)",
+    "were (imaginedlistening)",
+    "were (passivelistening)"
+   ],
+   "trials_per_behaviour_word": {
+    "attempted": {
+     "were": 22,
+     "ban": 22,
+     "kite": 22,
+     "though": 22,
+     "choice": 22,
+     "day": 22,
+     "feel": 22
+    },
+    "imaginedListening": {
+     "though": 44,
+     "kite": 44,
+     "choice": 44,
+     "day": 44,
+     "ban": 44,
+     "were": 44,
+     "feel": 44
+    },
+    "listening": {
+     "feel": 22,
+     "ban": 22,
+     "day": 22,
+     "kite": 22,
+     "were": 22,
+     "choice": 22,
+     "though": 22
+    },
+    "doNothing": {
+     "DO_NOTHING": 22
+    }
+   },
+   "arrays": {
+    "i6v": [
+     0,
+     63
+    ],
+    "M1": [
+     64,
+     127
+    ],
+    "55b": [
+     128,
+     191
+    ],
+    "s6v": [
+     192,
+     255
+    ]
+   },
+   "delay_ms": {
+    "median": 1500.0,
+    "min": 790,
+    "max": 1660
+   },
+   "go_ms": {
+    "median": 3010.0,
+    "min": 3010,
+    "max": 3300
+   },
+   "iti_ms_median": 490.0,
+   "delay_then_go_contiguous": true,
+   "first_delay_at_block_start": true,
+   "tx_per_10ms_mean": 0.146339,
+   "tx_max": 8,
+   "sbp_uV2": {
+    "min": 15.340044,
+    "median": 559.252075,
+    "max": 36078.554688
+   },
+   "nan": 0,
+   "zero_variance_channels": {
+    "tx": 0,
+    "sbp": 0
+   }
+  }
+ },
+ "b2t_rules": {
+  "t15.2024.04.25": {
+   "n_trials": 364,
+   "blocks": [
+    2,
+    4,
+    5,
+    7,
+    9,
+    11,
+    12,
+    14
+   ],
+   "bins": 297073,
+   "trial_bins_median": 763.5,
+   "tx_clean_lattice_share": 0.893222,
+   "window_hypotheses_tx": {
+    "last10_incl_current": {
+     "exact_share": 1.0,
+     "n": 17225
+    },
+    "last10_excl_current": {
+     "exact_share": 0.020544,
+     "n": 17037
+    },
+    "last20_incl_current": {
+     "exact_share": 0.005328,
+     "n": 15391
+    },
+    "last20_excl_current": {
+     "exact_share": 0.00451,
+     "n": 15300
+    },
+    "last9_incl_current": {
+     "exact_share": 0.034548,
+     "n": 17483
+    },
+    "last11_incl_current": {
+     "exact_share": 0.043276,
+     "n": 16984
+    }
+   },
+   "session_start_growing_window_exact_share_trials_0_9": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "max": 10.0,
+   "min": -3.253529,
+   "share_at_10": 0.000131,
+   "tx_mean_sd": [
+    -0.000671,
+    0.994931
+   ],
+   "sbp_mean_sd": [
+    -0.003637,
+    0.998413
+   ],
+   "sbp_skew_median": 1.48559
+  },
+  "t15.2024.04.28": {
+   "n_trials": 150,
+   "blocks": [
+    1,
+    2,
+    10
+   ],
+   "bins": 114492,
+   "trial_bins_median": 733.5,
+   "tx_clean_lattice_share": 0.902969,
+   "window_hypotheses_tx": {
+    "last10_incl_current": {
+     "exact_share": 1.0,
+     "n": 6847
+    },
+    "last10_excl_current": {
+     "exact_share": 0.020953,
+     "n": 6777
+    },
+    "last20_incl_current": {
+     "exact_share": 0.00615,
+     "n": 5854
+    },
+    "last20_excl_current": {
+     "exact_share": 0.005842,
+     "n": 5820
+    },
+    "last9_incl_current": {
+     "exact_share": 0.03467,
+     "n": 6980
+    },
+    "last11_incl_current": {
+     "exact_share": 0.040446,
+     "n": 6725
+    }
+   },
+   "session_start_growing_window_exact_share_trials_0_9": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "max": 10.0,
+   "min": -3.066446,
+   "share_at_10": 0.000137,
+   "tx_mean_sd": [
+    -0.003462,
+    0.992637
+   ],
+   "sbp_mean_sd": [
+    -0.003015,
+    0.998537
+   ],
+   "sbp_skew_median": 1.456962
+  }
+ },
+ "golden_0303": {
+  "b2t_blocks": [
+   1,
+   3,
+   6,
+   11,
+   13
+  ],
+  "kunz_blocks": [
+   3,
+   6,
+   11,
+   13
+  ],
+  "n_b2t_trials": 219,
+  "n_kunz_trials": 200,
+  "n_shared": 200,
+  "sentences_identical": 200,
+  "window": {
+   "start_minus_go_20ms_bins": {
+    "-50": 140,
+    "-49": 55,
+    "-48": 1,
+    "0": 2,
+    "1": 2
+   },
+   "end_minus_go_end_20ms_bins": {
+    "-1": 6,
+    "0": 2,
+    "4": 49,
+    "5": 143
+   },
+   "first_trial_of_block_start_minus_go": [
+    0,
+    1,
+    1,
+    0
+   ]
+  },
+  "tx_exact_count_share": 1.0,
+  "tx_channel_identity": {
+   "argmax_on_diagonal": 256,
+   "mean_diag_r": 0.980486,
+   "mean_offdiag_abs_r": 0.016497
+  },
+  "sbp_r2_b2t_vs_kunz": {
+   "raw_mean": {
+    "median": 1.0,
+    "p01": 0.999999,
+    "share_gt_0.99999": 1.0
+   },
+   "log_of_mean": {
+    "median": 0.93285,
+    "p01": 0.839641,
+    "share_gt_0.99999": 0.0
+   },
+   "mean_of_log": {
+    "median": 0.899171,
+    "p01": 0.773595,
+    "share_gt_0.99999": 0.0
+   }
+  },
+  "reproduction": {
+   "b2t_rule_k10": {
+    "n_trials": 191,
+    "max_abs_err": 0.000636,
+    "median_trial_max_abs_err": 0.000275,
+    "tx_max_abs_err": 0.000636,
+    "sbp_max_abs_err": 2.2e-05
+   },
+   "k20": {
+    "n_trials": 181,
+    "max_abs_err": 8.526562,
+    "median_trial_max_abs_err": 2.130859,
+    "tx_max_abs_err": 8.274657,
+    "sbp_max_abs_err": 8.526562
+   }
+  }
+ },
+ "channel_order": {
+  "alternatives": [
+   "identity",
+   "wairagkar_m",
+   "wairagkar_reorder_channels(m o m)",
+   "wairagkar_inverse_m"
+  ],
+  "b2t": {
+   "t15.2024.03.15": {
+    "n_trials": 239,
+    "tx": {
+     "whole": {
+      "identity": 0.402662,
+      "wairagkar_m": 0.017888,
+      "wairagkar_reorder_channels(m o m)": 0.011092,
+      "wairagkar_inverse_m": 0.03325
+     },
+     "per_array_identity": {
+      "v6v": 0.482631,
+      "a4": 0.556306,
+      "55b": 0.221931,
+      "d6v": 0.36914
+     },
+     "within_array_shuffle_null": {
+      "mean": 0.059306,
+      "p99": 0.102246,
+      "max": 0.121947
+     },
+     "other_array_orders": {
+      "max": 0.220734,
+      "mean": 0.096796
+     }
+    },
+    "sbp": {
+     "whole": {
+      "identity": 0.676401,
+      "wairagkar_m": 0.029711,
+      "wairagkar_reorder_channels(m o m)": 0.029874,
+      "wairagkar_inverse_m": 0.013484
+     },
+     "per_array_identity": {
+      "v6v": 0.516945,
+      "a4": 0.816675,
+      "55b": 0.520109,
+      "d6v": 0.466583
+     },
+     "within_array_shuffle_null": {
+      "mean": 0.196844,
+      "p99": 0.283123,
+      "max": 0.296527
+     },
+     "other_array_orders": {
+      "max": 0.498208,
+      "mean": 0.171971
+     }
+    },
+    "tx_rate": {
+     "spearman": {
+      "identity": 0.543422,
+      "wairagkar_m": 0.012214,
+      "wairagkar_reorder_channels(m o m)": 0.054364,
+      "wairagkar_inverse_m": 0.057434
+     },
+     "within_array_shuffle_null_p99": 0.176395,
+     "n_channels": 256,
+     "kunz_mean_count_per_20ms": 0.380869,
+     "b2t_mean_count_per_20ms": 0.367443,
+     "ratio_kunz_over_b2t_median_channel": 1.000483
+    }
+   },
+   "t15.2024.03.17": {
+    "n_trials": 294,
+    "tx": {
+     "whole": {
+      "identity": 0.453374,
+      "wairagkar_m": 0.027215,
+      "wairagkar_reorder_channels(m o m)": 0.012254,
+      "wairagkar_inverse_m": 0.030153
+     },
+     "per_array_identity": {
+      "v6v": 0.488379,
+      "a4": 0.619817,
+      "55b": 0.228758,
+      "d6v": 0.265756
+     },
+     "within_array_shuffle_null": {
+      "mean": 0.055356,
+      "p99": 0.099941,
+      "max": 0.104721
+     },
+     "other_array_orders": {
+      "max": 0.252061,
+      "mean": 0.098222
+     }
+    },
+    "sbp": {
+     "whole": {
+      "identity": 0.71277,
+      "wairagkar_m": 0.011802,
+      "wairagkar_reorder_channels(m o m)": 0.019948,
+      "wairagkar_inverse_m": 0.014802
+     },
+     "per_array_identity": {
+      "v6v": 0.538612,
+      "a4": 0.843842,
+      "55b": 0.514756,
+      "d6v": 0.523577
+     },
+     "within_array_shuffle_null": {
+      "mean": 0.175608,
+      "p99": 0.272519,
+      "max": 0.286147
+     },
+     "other_array_orders": {
+      "max": 0.508326,
+      "mean": 0.159614
+     }
+    },
+    "tx_rate": {
+     "spearman": {
+      "identity": 0.539651,
+      "wairagkar_m": 0.068427,
+      "wairagkar_reorder_channels(m o m)": 0.16111,
+      "wairagkar_inverse_m": 0.055267
+     },
+     "within_array_shuffle_null_p99": 0.210621,
+     "n_channels": 256,
+     "kunz_mean_count_per_20ms": 0.380869,
+     "b2t_mean_count_per_20ms": 0.364249,
+     "ratio_kunz_over_b2t_median_channel": 0.98813
+    }
+   },
+   "t15.2024.04.25": {
+    "n_trials": 364,
+    "tx": {
+     "whole": {
+      "identity": 0.485814,
+      "wairagkar_m": 0.039674,
+      "wairagkar_reorder_channels(m o m)": 0.017447,
+      "wairagkar_inverse_m": 0.014335
+     },
+     "per_array_identity": {
+      "v6v": 0.492384,
+      "a4": 0.688806,
+      "55b": 0.219313,
+      "d6v": 0.346412
+     },
+     "within_array_shuffle_null": {
+      "mean": 0.071937,
+      "p99": 0.118405,
+      "max": 0.130472
+     },
+     "other_array_orders": {
+      "max": 0.256597,
+      "mean": 0.110054
+     }
+    },
+    "sbp": {
+     "whole": {
+      "identity": 0.742166,
+      "wairagkar_m": 0.029207,
+      "wairagkar_reorder_channels(m o m)": -0.008713,
+      "wairagkar_inverse_m": 0.002855
+     },
+     "per_array_identity": {
+      "v6v": 0.621707,
+      "a4": 0.774473,
+      "55b": 0.541023,
+      "d6v": 0.612015
+     },
+     "within_array_shuffle_null": {
+      "mean": 0.235864,
+      "p99": 0.310481,
+      "max": 0.327732
+     },
+     "other_array_orders": {
+      "max": 0.522493,
+      "mean": 0.162101
+     }
+    },
+    "tx_rate": {
+     "spearman": {
+      "identity": 0.584769,
+      "wairagkar_m": 0.110736,
+      "wairagkar_reorder_channels(m o m)": 0.137564,
+      "wairagkar_inverse_m": 0.113868
+     },
+     "within_array_shuffle_null_p99": 0.221662,
+     "n_channels": 255,
+     "kunz_mean_count_per_20ms": 0.380869,
+     "b2t_mean_count_per_20ms": 0.347613,
+     "ratio_kunz_over_b2t_median_channel": 1.034224
+    }
+   },
+   "t15.2024.04.28": {
+    "n_trials": 150,
+    "tx": {
+     "whole": {
+      "identity": 0.447162,
+      "wairagkar_m": 0.024612,
+      "wairagkar_reorder_channels(m o m)": 0.026638,
+      "wairagkar_inverse_m": 0.011659
+     },
+     "per_array_identity": {
+      "v6v": 0.507386,
+      "a4": 0.701462,
+      "55b": 0.181569,
+      "d6v": 0.456583
+     },
+     "within_array_shuffle_null": {
+      "mean": 0.055438,
+      "p99": 0.10327,
+      "max": 0.118625
+     },
+     "other_array_orders": {
+      "max": 0.272026,
+      "mean": 0.110061
+     }
+    },
+    "sbp": {
+     "whole": {
+      "identity": 0.692346,
+      "wairagkar_m": 0.000813,
+      "wairagkar_reorder_channels(m o m)": 0.050589,
+      "wairagkar_inverse_m": -0.014628
+     },
+     "per_array_identity": {
+      "v6v": 0.503886,
+      "a4": 0.820038,
+      "55b": 0.408118,
+      "d6v": 0.622019
+     },
+     "within_array_shuffle_null": {
+      "mean": 0.207288,
+      "p99": 0.278465,
+      "max": 0.307536
+     },
+     "other_array_orders": {
+      "max": 0.522222,
+      "mean": 0.176303
+     }
+    },
+    "tx_rate": {
+     "spearman": {
+      "identity": 0.53301,
+      "wairagkar_m": 0.012115,
+      "wairagkar_reorder_channels(m o m)": 0.130779,
+      "wairagkar_inverse_m": 0.043009
+     },
+     "within_array_shuffle_null_p99": 0.203361,
+     "n_channels": 255,
+     "kunz_mean_count_per_20ms": 0.380869,
+     "b2t_mean_count_per_20ms": 0.357976,
+     "ratio_kunz_over_b2t_median_channel": 0.939164
+    }
+   },
+   "t15.2024.05.10": {
+    "n_trials": 110,
+    "tx": {
+     "whole": {
+      "identity": 0.456072,
+      "wairagkar_m": 0.042819,
+      "wairagkar_reorder_channels(m o m)": 0.02673,
+      "wairagkar_inverse_m": 0.024605
+     },
+     "per_array_identity": {
+      "v6v": 0.385975,
+      "a4": 0.618353,
+      "55b": 0.168438,
+      "d6v": 0.535753
+     },
+     "within_array_shuffle_null": {
+      "mean": 0.072044,
+      "p99": 0.117414,
+      "max": 0.132727
+     },
+     "other_array_orders": {
+      "max": 0.303251,
+      "mean": 0.099477
+     }
+    },
+    "sbp": {
+     "whole": {
+      "identity": 0.719315,
+      "wairagkar_m": 0.032688,
+      "wairagkar_reorder_channels(m o m)": -0.004283,
+      "wairagkar_inverse_m": 0.000677
+     },
+     "per_array_identity": {
+      "v6v": 0.442839,
+      "a4": 0.79784,
+      "55b": 0.497212,
+      "d6v": 0.744717
+     },
+     "within_array_shuffle_null": {
+      "mean": 0.208776,
+      "p99": 0.317793,
+      "max": 0.346724
+     },
+     "other_array_orders": {
+      "max": 0.518523,
+      "mean": 0.148349
+     }
+    },
+    "tx_rate": {
+     "spearman": {
+      "identity": 0.565148,
+      "wairagkar_m": 0.011579,
+      "wairagkar_reorder_channels(m o m)": 0.081587,
+      "wairagkar_inverse_m": 0.106631
+     },
+     "within_array_shuffle_null_p99": 0.230044,
+     "n_channels": 256,
+     "kunz_mean_count_per_20ms": 0.380869,
+     "b2t_mean_count_per_20ms": 0.377608,
+     "ratio_kunz_over_b2t_median_channel": 0.941307
+    }
+   }
+  },
+  "interleaved_same_day": {
+   "b2t_session": "t15.2024.06.14",
+   "tx": {
+    "whole": {
+     "identity": 0.553957,
+     "wairagkar_m": 0.030663,
+     "wairagkar_reorder_channels(m o m)": 0.050406,
+     "wairagkar_inverse_m": 0.010044
+    },
+    "per_array_identity": {
+     "v6v": 0.641199,
+     "a4": 0.788431,
+     "55b": 0.442446,
+     "d6v": 0.708814
+    },
+    "within_array_shuffle_null": {
+     "mean": 0.05772,
+     "p99": 0.09311,
+     "max": 0.09654
+    },
+    "other_array_orders": {
+     "max": 0.346986,
+     "mean": 0.130921
+    }
+   },
+   "sbp": {
+    "whole": {
+     "identity": 0.771833,
+     "wairagkar_m": 0.054076,
+     "wairagkar_reorder_channels(m o m)": 0.086641,
+     "wairagkar_inverse_m": 0.021557
+    },
+    "per_array_identity": {
+     "v6v": 0.743253,
+     "a4": 0.892833,
+     "55b": 0.779929,
+     "d6v": 0.811015
+    },
+    "within_array_shuffle_null": {
+     "mean": 0.212939,
+     "p99": 0.278345,
+     "max": 0.294309
+    },
+    "other_array_orders": {
+     "max": 0.49056,
+     "mean": 0.188989
+    }
+   },
+   "tx_rate": {
+    "spearman": {
+     "identity": 0.904023,
+     "wairagkar_m": 0.239809,
+     "wairagkar_reorder_channels(m o m)": 0.071171,
+     "wairagkar_inverse_m": 0.205576
+    },
+    "within_array_shuffle_null_p99": 0.196055,
+    "n_channels": 255,
+    "kunz_mean_count_per_20ms": 0.295891,
+    "b2t_mean_count_per_20ms": 0.414193,
+    "ratio_kunz_over_b2t_median_channel": 0.717137
+   }
+  },
+  "b2t_pairs_identity_similarity": {
+   "t15.2024.03.15 vs t15.2024.03.17": {
+    "tx": 0.658263,
+    "sbp": 0.866466
+   },
+   "t15.2024.03.15 vs t15.2024.04.25": {
+    "tx": 0.419508,
+    "sbp": 0.709442
+   },
+   "t15.2024.03.15 vs t15.2024.04.28": {
+    "tx": 0.49175,
+    "sbp": 0.722064
+   },
+   "t15.2024.03.15 vs t15.2024.05.10": {
+    "tx": 0.373366,
+    "sbp": 0.699363
+   },
+   "t15.2024.03.15 vs t15.2024.06.14": {
+    "tx": 0.307047,
+    "sbp": 0.648546
+   },
+   "t15.2024.03.17 vs t15.2024.04.25": {
+    "tx": 0.457453,
+    "sbp": 0.727961
+   },
+   "t15.2024.03.17 vs t15.2024.04.28": {
+    "tx": 0.418169,
+    "sbp": 0.708473
+   },
+   "t15.2024.03.17 vs t15.2024.05.10": {
+    "tx": 0.495014,
+    "sbp": 0.739497
+   },
+   "t15.2024.03.17 vs t15.2024.06.14": {
+    "tx": 0.386554,
+    "sbp": 0.679282
+   },
+   "t15.2024.04.25 vs t15.2024.04.28": {
+    "tx": 0.615679,
+    "sbp": 0.805354
+   },
+   "t15.2024.04.25 vs t15.2024.05.10": {
+    "tx": 0.523415,
+    "sbp": 0.790237
+   },
+   "t15.2024.04.25 vs t15.2024.06.14": {
+    "tx": 0.459114,
+    "sbp": 0.736441
+   },
+   "t15.2024.04.28 vs t15.2024.05.10": {
+    "tx": 0.442601,
+    "sbp": 0.715565
+   },
+   "t15.2024.04.28 vs t15.2024.06.14": {
+    "tx": 0.423101,
+    "sbp": 0.679195
+   },
+   "t15.2024.05.10 vs t15.2024.06.14": {
+    "tx": 0.580822,
+    "sbp": 0.758733
+   }
+  },
+  "kunz_attempted_vs_interleaved": {
+   "tx": 0.331053,
+   "sbp": 0.65188
+  }
+ },
+ "feature_stats": {
+  "kunz": {
+   "attempted": {
+    "n_trials": 160,
+    "n_bins": 32732,
+    "trial_bins_median": 205.0,
+    "tx": {
+     "feature_mean": {
+      "median": -0.001324,
+      "p05": -0.008823,
+      "p95": 0.005645
+     },
+     "feature_sd": {
+      "median": 0.998562,
+      "p05": 0.927244,
+      "p95": 1.005715
+     },
+     "quantiles_p01_p50_p99_p999": [
+      -0.948609,
+      -0.33937,
+      3.794562,
+      7.17294
+     ],
+     "skew_median": 2.094285,
+     "lag1_autocorr_median": -0.00495,
+     "share_at_clip": 0.00026,
+     "per_array_sd_median": {
+      "v6v": 0.996537,
+      "a4": 0.998909,
+      "55b": 0.998396,
+      "d6v": 0.99967
+     }
+    },
+    "sbp": {
+     "feature_mean": {
+      "median": -0.009894,
+      "p05": -0.028008,
+      "p95": 0.002214
+     },
+     "feature_sd": {
+      "median": 0.99662,
+      "p05": 0.987775,
+      "p95": 1.005816
+     },
+     "quantiles_p01_p50_p99_p999": [
+      -1.476105,
+      -0.241925,
+      3.276166,
+      5.478221
+     ],
+     "skew_median": 1.383726,
+     "lag1_autocorr_median": 0.079104,
+     "share_at_clip": 2.4e-05,
+     "per_array_sd_median": {
+      "v6v": 0.996404,
+      "a4": 0.99728,
+      "55b": 0.995611,
+      "d6v": 0.996933
+     }
+    },
+    "tx_sbp_same_channel_r_median": 0.691874
+   },
+   "mouthed": {
+    "n_trials": 160,
+    "n_bins": 32736,
+    "trial_bins_median": 205.0,
+    "tx": {
+     "feature_mean": {
+      "median": -0.002706,
+      "p05": -0.009709,
+      "p95": 0.004703
+     },
+     "feature_sd": {
+      "median": 0.997258,
+      "p05": 0.978772,
+      "p95": 1.004492
+     },
+     "quantiles_p01_p50_p99_p999": [
+      -0.958584,
+      -0.36718,
+      3.707876,
+      6.670498
+     ],
+     "skew_median": 2.077355,
+     "lag1_autocorr_median": -0.004537,
+     "share_at_clip": 0.000171,
+     "per_array_sd_median": {
+      "v6v": 0.997876,
+      "a4": 0.997287,
+      "55b": 0.996725,
+      "d6v": 0.995304
+     }
+    },
+    "sbp": {
+     "feature_mean": {
+      "median": -4.5e-05,
+      "p05": -0.010154,
+      "p95": 0.025253
+     },
+     "feature_sd": {
+      "median": 1.000336,
+      "p05": 0.991272,
+      "p95": 1.019304
+     },
+     "quantiles_p01_p50_p99_p999": [
+      -1.447709,
+      -0.228762,
+      3.321129,
+      5.66349
+     ],
+     "skew_median": 1.43074,
+     "lag1_autocorr_median": 0.103176,
+     "share_at_clip": 6.2e-05,
+     "per_array_sd_median": {
+      "v6v": 0.9984,
+      "a4": 0.999088,
+      "55b": 1.000412,
+      "d6v": 1.004944
+     }
+    },
+    "tx_sbp_same_channel_r_median": 0.693391
+   },
+   "imagined1stMotor": {
+    "n_trials": 240,
+    "n_bins": 49096,
+    "trial_bins_median": 205.0,
+    "tx": {
+     "feature_mean": {
+      "median": -0.00084,
+      "p05": -0.006821,
+      "p95": 0.009017
+     },
+     "feature_sd": {
+      "median": 0.999801,
+      "p05": 0.989615,
+      "p95": 1.025051
+     },
+     "quantiles_p01_p50_p99_p999": [
+      -0.901949,
+      -0.361821,
+      3.859839,
+      6.967574
+     ],
+     "skew_median": 2.235767,
+     "lag1_autocorr_median": -0.011959,
+     "share_at_clip": 0.000156,
+     "per_array_sd_median": {
+      "v6v": 0.998733,
+      "a4": 0.999064,
+      "55b": 0.999631,
+      "d6v": 1.00324
+     }
+    },
+    "sbp": {
+     "feature_mean": {
+      "median": -0.001023,
+      "p05": -0.009503,
+      "p95": 0.013773
+     },
+     "feature_sd": {
+      "median": 1.003063,
+      "p05": 0.995605,
+      "p95": 1.034038
+     },
+     "quantiles_p01_p50_p99_p999": [
+      -1.429183,
+      -0.252802,
+      3.432943,
+      5.825045
+     ],
+     "skew_median": 1.563594,
+     "lag1_autocorr_median": 0.045564,
+     "share_at_clip": 4.4e-05,
+     "per_array_sd_median": {
+      "v6v": 1.000913,
+      "a4": 1.00106,
+      "55b": 1.003912,
+      "d6v": 1.014173
+     }
+    },
+    "tx_sbp_same_channel_r_median": 0.697572
+   },
+   "imagined1stAuditory": {
+    "n_trials": 240,
+    "n_bins": 49091,
+    "trial_bins_median": 205.0,
+    "tx": {
+     "feature_mean": {
+      "median": -0.00031,
+      "p05": -0.006006,
+      "p95": 0.010675
+     },
+     "feature_sd": {
+      "median": 0.999992,
+      "p05": 0.992355,
+      "p95": 1.021884
+     },
+     "quantiles_p01_p50_p99_p999": [
+      -0.94283,
+      -0.367706,
+      3.808445,
+      6.550375
+     ],
+     "skew_median": 2.144512,
+     "lag1_autocorr_median": -0.014897,
+     "share_at_clip": 0.000108,
+     "per_array_sd_median": {
+      "v6v": 0.998787,
+      "a4": 0.999355,
+      "55b": 0.999862,
+      "d6v": 1.002775
+     }
+    },
+    "sbp": {
+     "feature_mean": {
+      "median": -0.000661,
+      "p05": -0.01035,
+      "p95": 0.012804
+     },
+     "feature_sd": {
+      "median": 1.001726,
+      "p05": 0.995016,
+      "p95": 1.025803
+     },
+     "quantiles_p01_p50_p99_p999": [
+      -1.420447,
+      -0.250259,
+      3.458479,
+      5.92483
+     ],
+     "skew_median": 1.572066,
+     "lag1_autocorr_median": 0.035799,
+     "share_at_clip": 6.3e-05,
+     "per_array_sd_median": {
+      "v6v": 1.000415,
+      "a4": 1.000069,
+      "55b": 1.001927,
+      "d6v": 1.00743
+     }
+    },
+    "tx_sbp_same_channel_r_median": 0.708514
+   },
+   "imaginedListening": {
+    "n_trials": 240,
+    "n_bins": 49086,
+    "trial_bins_median": 205.0,
+    "tx": {
+     "feature_mean": {
+      "median": -0.000577,
+      "p05": -0.005454,
+      "p95": 0.003574
+     },
+     "feature_sd": {
+      "median": 0.999634,
+      "p05": 0.983727,
+      "p95": 1.006582
+     },
+     "quantiles_p01_p50_p99_p999": [
+      -0.89191,
+      -0.36145,
+      3.836565,
+      6.823998
+     ],
+     "skew_median": 2.188318,
+     "lag1_autocorr_median": -0.015994,
+     "share_at_clip": 0.00015,
+     "per_array_sd_median": {
+      "v6v": 0.999079,
+      "a4": 0.999835,
+      "55b": 0.999956,
+      "d6v": 0.999978
+     }
+    },
+    "sbp": {
+     "feature_mean": {
+      "median": -0.00409,
+      "p05": -0.011764,
+      "p95": 0.00644
+     },
+     "feature_sd": {
+      "median": 1.001074,
+      "p05": 0.993253,
+      "p95": 1.013122
+     },
+     "quantiles_p01_p50_p99_p999": [
+      -1.425614,
+      -0.255271,
+      3.415808,
+      5.779597
+     ],
+     "skew_median": 1.563093,
+     "lag1_autocorr_median": 0.027106,
+     "share_at_clip": 4.1e-05,
+     "per_array_sd_median": {
+      "v6v": 0.998866,
+      "a4": 1.000224,
+      "55b": 1.001422,
+      "d6v": 1.003687
+     }
+    },
+    "tx_sbp_same_channel_r_median": 0.701067
+   },
+   "listening": {
+    "n_trials": 160,
+    "n_bins": 16741,
+    "trial_bins_median": 105.0,
+    "tx": {
+     "feature_mean": {
+      "median": -0.001549,
+      "p05": -0.011631,
+      "p95": 0.00718
+     },
+     "feature_sd": {
+      "median": 0.999554,
+      "p05": 0.867336,
+      "p95": 1.008977
+     },
+     "quantiles_p01_p50_p99_p999": [
+      -0.889357,
+      -0.331284,
+      3.824519,
+      7.049006
+     ],
+     "skew_median": 2.297382,
+     "lag1_autocorr_median": -0.029163,
+     "share_at_clip": 0.000299,
+     "per_array_sd_median": {
+      "v6v": 0.999673,
+      "a4": 1.000774,
+      "55b": 0.999197,
+      "d6v": 0.99921
+     }
+    },
+    "sbp": {
+     "feature_mean": {
+      "median": -0.005466,
+      "p05": -0.021734,
+      "p95": 0.006921
+     },
+     "feature_sd": {
+      "median": 1.002613,
+      "p05": 0.991936,
+      "p95": 1.013336
+     },
+     "quantiles_p01_p50_p99_p999": [
+      -1.451272,
+      -0.2547,
+      3.373989,
+      5.634931
+     ],
+     "skew_median": 1.47141,
+     "lag1_autocorr_median": 0.006764,
+     "share_at_clip": 2.5e-05,
+     "per_array_sd_median": {
+      "v6v": 1.001756,
+      "a4": 1.000937,
+      "55b": 1.003917,
+      "d6v": 1.003796
+     }
+    },
+    "tx_sbp_same_channel_r_median": 0.691773
+   },
+   "reading": {
+    "n_trials": 160,
+    "n_bins": 16742,
+    "trial_bins_median": 105.0,
+    "tx": {
+     "feature_mean": {
+      "median": 2.7e-05,
+      "p05": -0.009145,
+      "p95": 0.009207
+     },
+     "feature_sd": {
+      "median": 1.000873,
+      "p05": 0.967535,
+      "p95": 1.017701
+     },
+     "quantiles_p01_p50_p99_p999": [
+      -0.892663,
+      -0.335142,
+      3.917274,
+      7.169379
+     ],
+     "skew_median": 2.405232,
+     "lag1_autocorr_median": -0.029926,
+     "share_at_clip": 0.000229,
+     "per_array_sd_median": {
+      "v6v": 0.997206,
+      "a4": 1.001266,
+      "55b": 1.002261,
+      "d6v": 1.002485
+     }
+    },
+    "sbp": {
+     "feature_mean": {
+      "median": -0.008444,
+      "p05": -0.029292,
+      "p95": 0.00647
+     },
+     "feature_sd": {
+      "median": 1.000889,
+      "p05": 0.989241,
+      "p95": 1.018849
+     },
+     "quantiles_p01_p50_p99_p999": [
+      -1.466348,
+      -0.251486,
+      3.357229,
+      5.597018
+     ],
+     "skew_median": 1.454496,
+     "lag1_autocorr_median": 0.002074,
+     "share_at_clip": 2.4e-05,
+     "per_array_sd_median": {
+      "v6v": 0.99879,
+      "a4": 1.000197,
+      "55b": 1.002063,
+      "d6v": 1.003891
+     }
+    },
+    "tx_sbp_same_channel_r_median": 0.690896
+   },
+   "interleaved_2024.06.14": {
+    "n_trials": 638,
+    "n_bins": 130523,
+    "trial_bins_median": 205.0,
+    "tx": {
+     "feature_mean": {
+      "median": -0.000639,
+      "p05": -0.004393,
+      "p95": 0.001832
+     },
+     "feature_sd": {
+      "median": 0.99933,
+      "p05": 0.953675,
+      "p95": 1.003311
+     },
+     "quantiles_p01_p50_p99_p999": [
+      -0.853646,
+      -0.322782,
+      3.950554,
+      7.220537
+     ],
+     "skew_median": 2.555621,
+     "lag1_autocorr_median": -0.009817,
+     "share_at_clip": 0.000246,
+     "per_array_sd_median": {
+      "v6v": 0.998934,
+      "a4": 0.999469,
+      "55b": 0.999148,
+      "d6v": 0.999857
+     }
+    },
+    "sbp": {
+     "feature_mean": {
+      "median": -0.003961,
+      "p05": -0.009761,
+      "p95": 0.000627
+     },
+     "feature_sd": {
+      "median": 0.99961,
+      "p05": 0.992845,
+      "p95": 1.004523
+     },
+     "quantiles_p01_p50_p99_p999": [
+      -1.389252,
+      -0.263371,
+      3.485387,
+      5.9472
+     ],
+     "skew_median": 1.703825,
+     "lag1_autocorr_median": 0.069079,
+     "share_at_clip": 6.6e-05,
+     "per_array_sd_median": {
+      "v6v": 0.998577,
+      "a4": 0.999712,
+      "55b": 0.998861,
+      "d6v": 1.000877
+     }
+    },
+    "tx_sbp_same_channel_r_median": 0.696991
+   }
+  },
+  "b2t": {
+   "t15.2024.03.15": {
+    "n_trials": 239,
+    "n_bins": 276253,
+    "trial_bins_median": 1084.0,
+    "tx": {
+     "feature_mean": {
+      "median": -0.00239,
+      "p05": -0.009267,
+      "p95": 0.002547
+     },
+     "feature_sd": {
+      "median": 0.997332,
+      "p05": 0.972106,
+      "p95": 1.003253
+     },
+     "quantiles_p01_p50_p99_p999": [
+      -0.984541,
+      -0.362673,
+      3.769857,
+      6.664953
+     ],
+     "skew_median": 2.268972,
+     "lag1_autocorr_median": 0.027611,
+     "share_at_clip": 0.000133,
+     "per_array_sd_median": {
+      "v6v": 0.997641,
+      "a4": 0.99848,
+      "55b": 0.995932,
+      "d6v": 0.997655
+     }
+    },
+    "sbp": {
+     "feature_mean": {
+      "median": -0.001668,
+      "p05": -0.01609,
+      "p95": 0.015006
+     },
+     "feature_sd": {
+      "median": 0.998861,
+      "p05": 0.977277,
+      "p95": 1.010016
+     },
+     "quantiles_p01_p50_p99_p999": [
+      -1.485387,
+      -0.229774,
+      3.301323,
+      5.662072
+     ],
+     "skew_median": 1.398624,
+     "lag1_autocorr_median": 0.166785,
+     "share_at_clip": 8e-05,
+     "per_array_sd_median": {
+      "v6v": 0.999278,
+      "a4": 1.000006,
+      "55b": 0.999069,
+      "d6v": 0.995115
+     }
+    },
+    "tx_sbp_same_channel_r_median": 0.670989
+   },
+   "t15.2024.03.17": {
+    "n_trials": 294,
+    "n_bins": 307067,
+    "trial_bins_median": 1002.0,
+    "tx": {
+     "feature_mean": {
+      "median": -0.001188,
+      "p05": -0.006189,
+      "p95": 0.00479
+     },
+     "feature_sd": {
+      "median": 0.999132,
+      "p05": 0.975841,
+      "p95": 1.005066
+     },
+     "quantiles_p01_p50_p99_p999": [
+      -0.978479,
+      -0.366213,
+      3.835726,
+      6.519913
+     ],
+     "skew_median": 2.32835,
+     "lag1_autocorr_median": 0.024252,
+     "share_at_clip": 0.000104,
+     "per_array_sd_median": {
+      "v6v": 0.998472,
+      "a4": 0.999065,
+      "55b": 0.998516,
+      "d6v": 1.000008
+     }
+    },
+    "sbp": {
+     "feature_mean": {
+      "median": -0.001823,
+      "p05": -0.016348,
+      "p95": 0.015966
+     },
+     "feature_sd": {
+      "median": 0.999498,
+      "p05": 0.986328,
+      "p95": 1.011358
+     },
+     "quantiles_p01_p50_p99_p999": [
+      -1.522707,
+      -0.222988,
+      3.223857,
+      5.30104
+     ],
+     "skew_median": 1.309168,
+     "lag1_autocorr_median": 0.15482,
+     "share_at_clip": 3.4e-05,
+     "per_array_sd_median": {
+      "v6v": 0.999112,
+      "a4": 0.998971,
+      "55b": 1.001568,
+      "d6v": 0.997541
+     }
+    },
+    "tx_sbp_same_channel_r_median": 0.670127
+   },
+   "t15.2024.04.25": {
+    "n_trials": 364,
+    "n_bins": 297073,
+    "trial_bins_median": 763.5,
+    "tx": {
+     "feature_mean": {
+      "median": -0.000556,
+      "p05": -0.005605,
+      "p95": 0.003541
+     },
+     "feature_sd": {
+      "median": 0.999417,
+      "p05": 0.958577,
+      "p95": 1.005037
+     },
+     "quantiles_p01_p50_p99_p999": [
+      -0.938222,
+      -0.336321,
+      3.865825,
+      7.21372
+     ],
+     "skew_median": 2.275702,
+     "lag1_autocorr_median": 0.016311,
+     "share_at_clip": 0.000209,
+     "per_array_sd_median": {
+      "v6v": 0.99912,
+      "a4": 1.000026,
+      "55b": 0.998585,
+      "d6v": 0.999372
+     }
+    },
+    "sbp": {
+     "feature_mean": {
+      "median": -0.002568,
+      "p05": -0.019989,
+      "p95": 0.010818
+     },
+     "feature_sd": {
+      "median": 0.999399,
+      "p05": 0.983054,
+      "p95": 1.009409
+     },
+     "quantiles_p01_p50_p99_p999": [
+      -1.484917,
+      -0.237724,
+      3.312975,
+      5.56906
+     ],
+     "skew_median": 1.485352,
+     "lag1_autocorr_median": 0.153912,
+     "share_at_clip": 5.3e-05,
+     "per_array_sd_median": {
+      "v6v": 1.000988,
+      "a4": 0.999673,
+      "55b": 0.998084,
+      "d6v": 0.998725
+     }
+    },
+    "tx_sbp_same_channel_r_median": 0.693413
+   },
+   "t15.2024.04.28": {
+    "n_trials": 150,
+    "n_bins": 114492,
+    "trial_bins_median": 733.5,
+    "tx": {
+     "feature_mean": {
+      "median": -0.003405,
+      "p05": -0.012808,
+      "p95": 0.004766
+     },
+     "feature_sd": {
+      "median": 0.996574,
+      "p05": 0.963794,
+      "p95": 1.005336
+     },
+     "quantiles_p01_p50_p99_p999": [
+      -0.930214,
+      -0.334841,
+      3.877499,
+      7.029584
+     ],
+     "skew_median": 2.314228,
+     "lag1_autocorr_median": 0.022334,
+     "share_at_clip": 0.000185,
+     "per_array_sd_median": {
+      "v6v": 0.995475,
+      "a4": 0.998474,
+      "55b": 0.99372,
+      "d6v": 0.996998
+     }
+    },
+    "sbp": {
+     "feature_mean": {
+      "median": -0.003534,
+      "p05": -0.024869,
+      "p95": 0.019448
+     },
+     "feature_sd": {
+      "median": 0.999292,
+      "p05": 0.970722,
+      "p95": 1.019251
+     },
+     "quantiles_p01_p50_p99_p999": [
+      -1.495486,
+      -0.220897,
+      3.2906,
+      5.676688
+     ],
+     "skew_median": 1.456922,
+     "lag1_autocorr_median": 0.170376,
+     "share_at_clip": 8.9e-05,
+     "per_array_sd_median": {
+      "v6v": 0.998906,
+      "a4": 1.000386,
+      "55b": 0.999188,
+      "d6v": 0.998339
+     }
+    },
+    "tx_sbp_same_channel_r_median": 0.674671
+   },
+   "t15.2024.05.10": {
+    "n_trials": 110,
+    "n_bins": 108862,
+    "trial_bins_median": 944.5,
+    "tx": {
+     "feature_mean": {
+      "median": -0.004119,
+      "p05": -0.022584,
+      "p95": 0.007549
+     },
+     "feature_sd": {
+      "median": 0.996119,
+      "p05": 0.967452,
+      "p95": 1.008522
+     },
+     "quantiles_p01_p50_p99_p999": [
+      -0.979763,
+      -0.365755,
+      3.828055,
+      6.510661
+     ],
+     "skew_median": 2.191942,
+     "lag1_autocorr_median": 0.027055,
+     "share_at_clip": 8.9e-05,
+     "per_array_sd_median": {
+      "v6v": 0.992348,
+      "a4": 0.998623,
+      "55b": 0.992769,
+      "d6v": 0.999387
+     }
+    },
+    "sbp": {
+     "feature_mean": {
+      "median": -0.004478,
+      "p05": -0.041924,
+      "p95": 0.027026
+     },
+     "feature_sd": {
+      "median": 0.998125,
+      "p05": 0.977054,
+      "p95": 1.016455
+     },
+     "quantiles_p01_p50_p99_p999": [
+      -1.504223,
+      -0.23063,
+      3.29744,
+      5.578484
+     ],
+     "skew_median": 1.342708,
+     "lag1_autocorr_median": 0.187767,
+     "share_at_clip": 3.5e-05,
+     "per_array_sd_median": {
+      "v6v": 0.995728,
+      "a4": 0.999908,
+      "55b": 0.99806,
+      "d6v": 0.998317
+     }
+    },
+    "tx_sbp_same_channel_r_median": 0.684647
+   },
+   "t15.2024.06.14": {
+    "n_trials": 115,
+    "n_bins": 107522,
+    "trial_bins_median": 902.0,
+    "tx": {
+     "feature_mean": {
+      "median": -0.00468,
+      "p05": -0.020302,
+      "p95": 0.008527
+     },
+     "feature_sd": {
+      "median": 0.995788,
+      "p05": 0.953562,
+      "p95": 1.007633
+     },
+     "quantiles_p01_p50_p99_p999": [
+      -0.972133,
+      -0.345296,
+      3.732368,
+      6.665208
+     ],
+     "skew_median": 2.101781,
+     "lag1_autocorr_median": 0.02947,
+     "share_at_clip": 0.000164,
+     "per_array_sd_median": {
+      "v6v": 0.994526,
+      "a4": 0.997515,
+      "55b": 0.995393,
+      "d6v": 0.994983
+     }
+    },
+    "sbp": {
+     "feature_mean": {
+      "median": -0.003752,
+      "p05": -0.035907,
+      "p95": 0.037295
+     },
+     "feature_sd": {
+      "median": 0.99776,
+      "p05": 0.968781,
+      "p95": 1.018924
+     },
+     "quantiles_p01_p50_p99_p999": [
+      -1.493508,
+      -0.228551,
+      3.310983,
+      5.539486
+     ],
+     "skew_median": 1.418388,
+     "lag1_autocorr_median": 0.187761,
+     "share_at_clip": 4.4e-05,
+     "per_array_sd_median": {
+      "v6v": 0.99933,
+      "a4": 0.994949,
+      "55b": 1.00102,
+      "d6v": 0.995269
+     }
+    },
+    "tx_sbp_same_channel_r_median": 0.694033
+   }
+  },
+  "behaviour_mean_z_vs_attempted_ref": {
+   "attempted": {
+    "v6v": {
+     "tx": -6.8e-05,
+     "sbp": -2.7e-05
+    },
+    "a4": {
+     "tx": -4.6e-05,
+     "sbp": -2.7e-05
+    },
+    "55b": {
+     "tx": -0.00137,
+     "sbp": -0.001036
+    },
+    "d6v": {
+     "tx": -0.001599,
+     "sbp": -0.001781
+    }
+   },
+   "mouthed": {
+    "v6v": {
+     "tx": 0.059393,
+     "sbp": 0.060189
+    },
+    "a4": {
+     "tx": 0.043377,
+     "sbp": 0.017434
+    },
+    "55b": {
+     "tx": 0.075728,
+     "sbp": -0.004125
+    },
+    "d6v": {
+     "tx": 0.095224,
+     "sbp": 0.019789
+    }
+   },
+   "imagined1stMotor": {
+    "v6v": {
+     "tx": -0.118826,
+     "sbp": -0.24221
+    },
+    "a4": {
+     "tx": -0.035105,
+     "sbp": -0.152123
+    },
+    "55b": {
+     "tx": 0.009314,
+     "sbp": -0.253835
+    },
+    "d6v": {
+     "tx": 0.252818,
+     "sbp": 0.007575
+    }
+   },
+   "imagined1stAuditory": {
+    "v6v": {
+     "tx": -0.050993,
+     "sbp": -0.157775
+    },
+    "a4": {
+     "tx": -0.001347,
+     "sbp": -0.030892
+    },
+    "55b": {
+     "tx": 0.05196,
+     "sbp": -0.095268
+    },
+    "d6v": {
+     "tx": 0.279477,
+     "sbp": 0.210805
+    }
+   },
+   "imaginedListening": {
+    "v6v": {
+     "tx": -0.086768,
+     "sbp": -0.231731
+    },
+    "a4": {
+     "tx": -0.022044,
+     "sbp": -0.163263
+    },
+    "55b": {
+     "tx": -0.025808,
+     "sbp": -0.27392
+    },
+    "d6v": {
+     "tx": 0.150718,
+     "sbp": -0.025901
+    }
+   },
+   "listening": {
+    "v6v": {
+     "tx": -0.109538,
+     "sbp": -0.182436
+    },
+    "a4": {
+     "tx": -0.05681,
+     "sbp": -0.123715
+    },
+    "55b": {
+     "tx": -0.045453,
+     "sbp": -0.073925
+    },
+    "d6v": {
+     "tx": -0.003257,
+     "sbp": 0.047515
+    }
+   },
+   "reading": {
+    "v6v": {
+     "tx": -0.179386,
+     "sbp": -0.146008
+    },
+    "a4": {
+     "tx": -0.067781,
+     "sbp": -0.038469
+    },
+    "55b": {
+     "tx": -0.084445,
+     "sbp": -0.00039
+    },
+    "d6v": {
+     "tx": 0.09031,
+     "sbp": 0.031096
+    }
+   }
+  }
+ },
+ "word_separability": {
+  "attempted": {
+   "n_trials": 140,
+   "n_features": 3072,
+   "window": "go + 6 x 500 ms",
+   "cv10x5_acc": 0.958571,
+   "cv10x5_acc_sd_over_repeats": 0.006999,
+   "block_held_out_acc": {
+    "12": 0.785714,
+    "19": 0.8
+   },
+   "perm_null_mean": 0.142214,
+   "perm_null_p99": 0.214714,
+   "perm_p": 0.004975,
+   "chance": 0.142857,
+   "shrinkage_lda_cv10_acc": 0.978571,
+   "raw_20ms_features_cv10x5_acc": 0.971429
+  },
+  "mouthed": {
+   "n_trials": 140,
+   "n_features": 3072,
+   "window": "go + 6 x 500 ms",
+   "cv10x5_acc": 0.887143,
+   "cv10x5_acc_sd_over_repeats": 0.005345,
+   "block_held_out_acc": {
+    "9": 0.885714,
+    "17": 0.685714
+   },
+   "perm_null_mean": 0.140464,
+   "perm_null_p99": 0.235929,
+   "perm_p": 0.004975,
+   "chance": 0.142857
+  },
+  "imagined1stMotor": {
+   "n_trials": 210,
+   "n_features": 3072,
+   "window": "go + 6 x 500 ms",
+   "cv10x5_acc": 0.300952,
+   "cv10x5_acc_sd_over_repeats": 0.009234,
+   "block_held_out_acc": {
+    "10": 0.285714,
+    "11": 0.257143,
+    "18": 0.357143
+   },
+   "perm_null_mean": 0.140643,
+   "perm_null_p99": 0.20481,
+   "perm_p": 0.004975,
+   "chance": 0.142857
+  },
+  "imagined1stAuditory": {
+   "n_trials": 210,
+   "n_features": 3072,
+   "window": "go + 6 x 500 ms",
+   "cv10x5_acc": 0.220952,
+   "cv10x5_acc_sd_over_repeats": 0.012271,
+   "block_held_out_acc": {
+    "4": 0.257143,
+    "5": 0.142857,
+    "14": 0.214286
+   },
+   "perm_null_mean": 0.142619,
+   "perm_null_p99": 0.204905,
+   "perm_p": 0.00995,
+   "chance": 0.142857
+  },
+  "imaginedListening": {
+   "n_trials": 210,
+   "n_features": 3072,
+   "window": "go + 6 x 500 ms",
+   "cv10x5_acc": 0.431429,
+   "cv10x5_acc_sd_over_repeats": 0.013997,
+   "block_held_out_acc": {
+    "7": 0.414286,
+    "8": 0.357143,
+    "16": 0.3
+   },
+   "perm_null_mean": 0.141095,
+   "perm_null_p99": 0.22381,
+   "perm_p": 0.004975,
+   "chance": 0.142857
+  },
+  "listening": {
+   "n_trials": 140,
+   "n_features": 1536,
+   "window": "delay onset + 3 x 500 ms (stimulus period)",
+   "cv10x5_acc": 0.768571,
+   "cv10x5_acc_sd_over_repeats": 0.01666,
+   "block_held_out_acc": {
+    "6": 0.714286,
+    "15": 0.542857
+   },
+   "perm_null_mean": 0.147214,
+   "perm_null_p99": 0.228643,
+   "perm_p": 0.004975,
+   "chance": 0.142857
+  },
+  "reading": {
+   "n_trials": 140,
+   "n_features": 1536,
+   "window": "delay onset + 3 x 500 ms (stimulus period)",
+   "cv10x5_acc": 0.281429,
+   "cv10x5_acc_sd_over_repeats": 0.011606,
+   "block_held_out_acc": {
+    "3": 0.242857,
+    "13": 0.185714
+   },
+   "perm_null_mean": 0.14525,
+   "perm_null_p99": 0.214286,
+   "perm_p": 0.004975,
+   "chance": 0.142857
+  }
+ },
+ "runtime_s": 216.4,
+ "supplement": {
+  "lag1_b2t_0425_full_trials": {
+   "tx": 0.016311,
+   "sbp": 0.153912
+  },
+  "lag1_b2t_0425_cut_205_bins": {
+   "tx": -0.009339,
+   "sbp": 0.091917
+  },
+  "lag1_kunz_attempted_205_bins": {
+   "tx": -0.00495,
+   "sbp": 0.079104
+  },
+  "interleaved_tx_rate_by_behaviour_count_per_20ms": {
+   "attempted": 0.332626,
+   "imaginedListening": 0.290888,
+   "listening": 0.270649
+  },
+  "interleaved_attempted_vs_b2t_0614": {
+   "ratio_median_channel": 0.758354,
+   "spearman": 0.946009,
+   "b2t_mean": 0.414193,
+   "kunz_attempted_mean": 0.332626
+  },
+  "isolated_attempted_tx_rate_count_per_20ms": 0.380869
+ },
+ "runtime_s_supplement": 8.7,
+ "runtime_s_structure": 7.6
+}

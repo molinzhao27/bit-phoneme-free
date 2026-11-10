@@ -1,0 +1,976 @@
+{
+ "question": "Do Wairagkar et al. 2025 T15 trials (Dryad 10.5061/dryad.2280gb64f, t15_neural_data) overlap Brain-to-Text '25 (t15_copyTask_neuralData) trials?",
+ "answer": "yes",
+ "date_rule": "Wairagkar dayNNN = 2023-07-17 + NNN days (fits all 25 sessions present in both; every matched pair is the same recording by threshold-crossing pattern)",
+ "counts": {
+  "wairagkar_trials": 8489,
+  "wairagkar_sessions": 37,
+  "b2t_trials": 10948,
+  "b2t_sessions": 45,
+  "sessions_in_both": 25,
+  "overlapping_trials": 5617,
+  "overlap_by_bit_split": {
+   "train": {
+    "overlap": 4100,
+    "of": 8072
+   },
+   "test": {
+    "overlap": 379,
+    "of": 713
+   },
+   "val": {
+    "overlap": 378,
+    "of": 713
+   },
+   "holdout(unused)": {
+    "overlap": 760,
+    "of": 1450
+   }
+  },
+  "overlap_matched_by": {
+   "text+neural": 4857,
+   "neural only": 760
+  },
+  "overlapping_hours_wairagkar_go_period": 25.28,
+  "wairagkar_only_trials_in_shared_sessions": 181,
+  "b2t_only_trials_in_shared_sessions": 958,
+  "b2t_sessions_not_in_wairagkar": [
+   "t15.2023.10.08",
+   "t15.2023.11.19",
+   "t15.2024.02.25",
+   "t15.2024.03.03",
+   "t15.2024.03.08",
+   "t15.2024.03.15",
+   "t15.2024.03.17",
+   "t15.2024.04.25",
+   "t15.2024.04.28",
+   "t15.2024.05.10",
+   "t15.2024.06.14",
+   "t15.2024.07.19",
+   "t15.2024.07.21",
+   "t15.2024.07.28",
+   "t15.2025.01.10",
+   "t15.2025.01.12",
+   "t15.2025.03.14",
+   "t15.2025.03.16",
+   "t15.2025.03.30",
+   "t15.2025.04.13"
+  ]
+ },
+ "verification": {
+  "method": "Threshold-crossing zero / non-zero pattern per channel and 20-ms bin. Wairagkar TX inverse-filtered (their causal sigmoid kernel) and thresholded at the 0 vs >=1 count gap; B2T TX z-scored counts read off their lattice. Fingerprint: first 4.6 s of each Wairagkar trial; offset searched over -30..150 B2T bins x 2 phases.",
+  "same_recording_threshold": 0.98,
+  "matched_agreement": {
+   "min": 0.98871,
+   "p1": 0.9988316,
+   "median": 1.0
+  },
+  "null_other_trial_same_day": {
+   "n": 827,
+   "median": 0.6169778963414634,
+   "max": 0.6899126838235294
+  },
+  "unmatched_wairagkar_best_agreement_max": 0.68535,
+  "text_of_matched_pairs": {
+   "labelled_pairs": 4857,
+   "labelled_pairs_same_sentence": 4857,
+   "neural_only_pairs_by_b2t_file": {
+    "test": 760
+   }
+  },
+  "full_trial_sample": {
+   "n_pairs": 49,
+   "tx_agreement_min": 0.99958,
+   "next_best_offset_agreement_max": 0.706,
+   "best_offset_equals_matched": 49,
+   "sbp_median_channel_r_range": [
+    0.907,
+    0.9359
+   ],
+   "by_bit_split": {
+    "train": 25,
+    "test": 6,
+    "holdout(unused)": 11,
+    "val": 7
+   }
+  },
+  "no_b2t_trial_matched_twice": true
+ },
+ "time_base": {
+  "rule": "B2T bin j (20 ms) covers Wairagkar bins [2j - offset, 2j - offset + 2) (10 ms); BIT patch p (5 B2T bins) covers Wairagkar bins [10p - offset, 10p - offset + 10). offset per trial in wairagkar_overlap_trials.csv (b2t_start_before_w_10ms).",
+  "offset_10ms_all": {
+   "0": 26,
+   "1": 59,
+   "2": 39,
+   "3": 2,
+   "7": 1,
+   "21": 1,
+   "32": 1,
+   "36": 1,
+   "51": 1,
+   "74": 1,
+   "84": 1,
+   "89": 1,
+   "92": 1,
+   "93": 1,
+   "94": 3,
+   "95": 1,
+   "96": 1,
+   "97": 3,
+   "98": 5,
+   "99": 96,
+   "100": 2078,
+   "101": 2602,
+   "102": 633,
+   "103": 4,
+   "104": 1,
+   "106": 1,
+   "109": 1,
+   "119": 13,
+   "120": 24,
+   "121": 12,
+   "146": 1,
+   "192": 1,
+   "202": 1
+  },
+  "offset_10ms_first_trial_of_block": {
+   "0": 26,
+   "1": 59,
+   "2": 39,
+   "3": 2,
+   "21": 1,
+   "84": 1,
+   "192": 1
+  },
+  "offset_10ms_other_trials": {
+   "p0.5": 99.0,
+   "median": 101.0,
+   "p99.5": 120.0,
+   "share_in_99_102": 0.9856049562682215
+  },
+  "b2t_end_after_wairagkar_end_10ms": {
+   "min": -166,
+   "median": 10.0,
+   "max": 286,
+   "n_negative": 197
+  },
+  "trials_with_last_word_offset_beyond_b2t_end": 0,
+  "first_word_onset_after_go_10ms": {
+   "p5": 83.0,
+   "median": 161.0,
+   "p95": 459.39999999999964
+  }
+ },
+ "wairagkar_format": {
+  "files_per_session": [
+   "t15_dayXXX_neural_data.mat",
+   "_speech_indices.mat",
+   "_target_speech_feats.mat",
+   "brain2voice_t15_dayXXX.h5 (9 evaluation sessions)"
+  ],
+  "neural": "spikepow_trials and threshcross_trials, cells of (T, 256) float32 at 10 ms; arrays v6v, M1, 55b, d6v (same array order as B2T); log-transformed, rolling 10-s z-score, causal sigmoid smoothing (150 ms in the data; readme says 1.5 s); go period only",
+  "per_trial_text": "cues (cue sentence, cased and punctuated), trial_description",
+  "speech_indices": "word_indices / syl_indices: per trial (n, 2) [onset, offset) at 100 Hz, 0-based, relative to the trial's first bin (go cue). Session day025 from the microphone; later sessions inferred from the brain-to-voice decoder's synthesized output",
+  "targets": "target_speech_feats_word and target_speech_feats_syl: per trial (T, 20) float32, one frame per 10-ms neural bin (T equals the neural length), raw LPCNet features (18 Bark cepstral coefficients, pitch period, pitch correlation; not min-max scaled). Two variants per trial: aligned with the word timings (_word, which their training loader uses) or the syllable timings (_syl). Synthetic speech: TTS of the cue (macOS 13.5.1 per the paper, as recorded in the WairagkarEtAlReproduction notes), time-warped to those timings; pauses hold the last pitch value.",
+  "trial_types_in_overlap": {
+   "Training data (50-word vocab)": 279,
+   "Training data": 5228,
+   "Evaluation trial (preliminary)": 110
+  },
+  "word_indices_count_equals_cue_words": 5617
+ },
+ "sessions": [
+  {
+   "wairagkar_session": "t15_day025",
+   "day": 25,
+   "date_inferred": "2023-08-11",
+   "b2t_session": "t15.2023.08.11",
+   "wairagkar_trials": 312,
+   "wairagkar_trial_types": {
+    "Training data (50-word vocab)": 312
+   },
+   "b2t_trials": 288,
+   "overlap": 279,
+   "overlap_by_bit_split": {
+    "train": 279
+   },
+   "wairagkar_only": 33,
+   "b2t_only_by_bit_split": {
+    "train": 9
+   }
+  },
+  {
+   "wairagkar_session": "t15_day027",
+   "day": 27,
+   "date_inferred": "2023-08-13",
+   "b2t_session": "t15.2023.08.13",
+   "wairagkar_trials": 406,
+   "wairagkar_trial_types": {
+    "Training data": 406
+   },
+   "b2t_trials": 418,
+   "overlap": 405,
+   "overlap_by_bit_split": {
+    "train": 335,
+    "holdout(unused)": 35,
+    "test": 21,
+    "val": 14
+   },
+   "wairagkar_only": 1,
+   "b2t_only_by_bit_split": {
+    "train": 13
+   }
+  },
+  {
+   "wairagkar_session": "t15_day032",
+   "day": 32,
+   "date_inferred": "2023-08-18",
+   "b2t_session": "t15.2023.08.18",
+   "wairagkar_trials": 275,
+   "wairagkar_trial_types": {
+    "Training data": 275
+   },
+   "b2t_trials": 296,
+   "overlap": 273,
+   "overlap_by_bit_split": {
+    "test": 20,
+    "holdout(unused)": 50,
+    "train": 174,
+    "val": 29
+   },
+   "wairagkar_only": 2,
+   "b2t_only_by_bit_split": {
+    "train": 23
+   }
+  },
+  {
+   "wairagkar_session": "t15_day034",
+   "day": 34,
+   "date_inferred": "2023-08-20",
+   "b2t_session": "t15.2023.08.20",
+   "wairagkar_trials": 224,
+   "wairagkar_trial_types": {
+    "Training data": 224
+   },
+   "b2t_trials": 375,
+   "overlap": 223,
+   "overlap_by_bit_split": {
+    "train": 175,
+    "test": 12,
+    "val": 12,
+    "holdout(unused)": 24
+   },
+   "wairagkar_only": 1,
+   "b2t_only_by_bit_split": {
+    "train": 103,
+    "val": 15,
+    "test": 9,
+    "holdout(unused)": 25
+   }
+  },
+  {
+   "wairagkar_session": "t15_day039",
+   "day": 39,
+   "date_inferred": "2023-08-25",
+   "b2t_session": "t15.2023.08.25",
+   "wairagkar_trials": 131,
+   "wairagkar_trial_types": {
+    "Training data": 131
+   },
+   "b2t_trials": 138,
+   "overlap": 131,
+   "overlap_by_bit_split": {
+    "train": 81,
+    "holdout(unused)": 25,
+    "test": 15,
+    "val": 10
+   },
+   "wairagkar_only": 0,
+   "b2t_only_by_bit_split": {
+    "train": 7
+   }
+  },
+  {
+   "wairagkar_session": "t15_day041",
+   "day": 41,
+   "date_inferred": "2023-08-27",
+   "b2t_session": "t15.2023.08.27",
+   "wairagkar_trials": 194,
+   "wairagkar_trial_types": {
+    "Training data": 194
+   },
+   "b2t_trials": 200,
+   "overlap": 194,
+   "overlap_by_bit_split": {
+    "train": 146,
+    "holdout(unused)": 24,
+    "test": 15,
+    "val": 9
+   },
+   "wairagkar_only": 0,
+   "b2t_only_by_bit_split": {
+    "train": 4,
+    "val": 1,
+    "holdout(unused)": 1
+   }
+  },
+  {
+   "wairagkar_session": "t15_day046",
+   "day": 46,
+   "date_inferred": "2023-09-01",
+   "b2t_session": "t15.2023.09.01",
+   "wairagkar_trials": 288,
+   "wairagkar_trial_types": {
+    "Training data": 288
+   },
+   "b2t_trials": 396,
+   "overlap": 285,
+   "overlap_by_bit_split": {
+    "train": 188,
+    "test": 26,
+    "val": 22,
+    "holdout(unused)": 49
+   },
+   "wairagkar_only": 3,
+   "b2t_only_by_bit_split": {
+    "train": 109,
+    "test": 1,
+    "holdout(unused)": 1
+   }
+  },
+  {
+   "wairagkar_session": "t15_day048",
+   "day": 48,
+   "date_inferred": "2023-09-03",
+   "b2t_session": "t15.2023.09.03",
+   "wairagkar_trials": 293,
+   "wairagkar_trial_types": {
+    "Training data": 293
+   },
+   "b2t_trials": 391,
+   "overlap": 291,
+   "overlap_by_bit_split": {
+    "train": 272,
+    "holdout(unused)": 10,
+    "test": 5,
+    "val": 4
+   },
+   "wairagkar_only": 2,
+   "b2t_only_by_bit_split": {
+    "train": 50,
+    "val": 14,
+    "test": 11,
+    "holdout(unused)": 25
+   }
+  },
+  {
+   "wairagkar_session": "t15_day067",
+   "day": 67,
+   "date_inferred": "2023-09-22",
+   "b2t_session": null,
+   "wairagkar_trials": 10,
+   "wairagkar_trial_types": {
+    "Training data": 10
+   },
+   "b2t_trials": 0,
+   "overlap": 0,
+   "overlap_by_bit_split": {},
+   "wairagkar_only": 10,
+   "b2t_only_by_bit_split": {}
+  },
+  {
+   "wairagkar_session": "t15_day069",
+   "day": 69,
+   "date_inferred": "2023-09-24",
+   "b2t_session": "t15.2023.09.24",
+   "wairagkar_trials": 216,
+   "wairagkar_trial_types": {
+    "Training data": 216
+   },
+   "b2t_trials": 315,
+   "overlap": 216,
+   "overlap_by_bit_split": {
+    "train": 169,
+    "test": 9,
+    "holdout(unused)": 24,
+    "val": 14
+   },
+   "wairagkar_only": 0,
+   "b2t_only_by_bit_split": {
+    "train": 76,
+    "val": 8,
+    "test": 4,
+    "holdout(unused)": 11
+   }
+  },
+  {
+   "wairagkar_session": "t15_day074",
+   "day": 74,
+   "date_inferred": "2023-09-29",
+   "b2t_session": "t15.2023.09.29",
+   "wairagkar_trials": 210,
+   "wairagkar_trial_types": {
+    "Training data": 210
+   },
+   "b2t_trials": 250,
+   "overlap": 209,
+   "overlap_by_bit_split": {
+    "train": 120,
+    "val": 29,
+    "test": 16,
+    "holdout(unused)": 44
+   },
+   "wairagkar_only": 1,
+   "b2t_only_by_bit_split": {
+    "train": 33,
+    "test": 3,
+    "holdout(unused)": 5
+   }
+  },
+  {
+   "wairagkar_session": "t15_day076",
+   "day": 76,
+   "date_inferred": "2023-10-01",
+   "b2t_session": "t15.2023.10.01",
+   "wairagkar_trials": 248,
+   "wairagkar_trial_types": {
+    "Training data": 248
+   },
+   "b2t_trials": 307,
+   "overlap": 247,
+   "overlap_by_bit_split": {
+    "train": 201,
+    "val": 16,
+    "test": 6,
+    "holdout(unused)": 24
+   },
+   "wairagkar_only": 1,
+   "b2t_only_by_bit_split": {
+    "train": 17,
+    "val": 9,
+    "test": 13,
+    "holdout(unused)": 21
+   }
+  },
+  {
+   "wairagkar_session": "t15_day081",
+   "day": 81,
+   "date_inferred": "2023-10-06",
+   "b2t_session": "t15.2023.10.06",
+   "wairagkar_trials": 185,
+   "wairagkar_trial_types": {
+    "Training data": 185
+   },
+   "b2t_trials": 247,
+   "overlap": 184,
+   "overlap_by_bit_split": {
+    "train": 113,
+    "val": 14,
+    "holdout(unused)": 36,
+    "test": 21
+   },
+   "wairagkar_only": 1,
+   "b2t_only_by_bit_split": {
+    "train": 61,
+    "test": 1,
+    "holdout(unused)": 1
+   }
+  },
+  {
+   "wairagkar_session": "t15_day088",
+   "day": 88,
+   "date_inferred": "2023-10-13",
+   "b2t_session": "t15.2023.10.13",
+   "wairagkar_trials": 200,
+   "wairagkar_trial_types": {
+    "Training data": 200
+   },
+   "b2t_trials": 244,
+   "overlap": 200,
+   "overlap_by_bit_split": {
+    "train": 153,
+    "test": 11,
+    "holdout(unused)": 24,
+    "val": 12
+   },
+   "wairagkar_only": 0,
+   "b2t_only_by_bit_split": {
+    "train": 2,
+    "val": 10,
+    "test": 11,
+    "holdout(unused)": 21
+   }
+  },
+  {
+   "wairagkar_session": "t15_day090",
+   "day": 90,
+   "date_inferred": "2023-10-15",
+   "b2t_session": "t15.2023.10.15",
+   "wairagkar_trials": 221,
+   "wairagkar_trial_types": {
+    "Training data": 221
+   },
+   "b2t_trials": 328,
+   "overlap": 220,
+   "overlap_by_bit_split": {
+    "holdout(unused)": 39,
+    "train": 141,
+    "test": 25,
+    "val": 15
+   },
+   "wairagkar_only": 1,
+   "b2t_only_by_bit_split": {
+    "train": 98,
+    "test": 3,
+    "val": 1,
+    "holdout(unused)": 6
+   }
+  },
+  {
+   "wairagkar_session": "t15_day095",
+   "day": 95,
+   "date_inferred": "2023-10-20",
+   "b2t_session": "t15.2023.10.20",
+   "wairagkar_trials": 115,
+   "wairagkar_trial_types": {
+    "Training data": 115
+   },
+   "b2t_trials": 116,
+   "overlap": 113,
+   "overlap_by_bit_split": {
+    "train": 95,
+    "holdout(unused)": 9,
+    "val": 6,
+    "test": 3
+   },
+   "wairagkar_only": 2,
+   "b2t_only_by_bit_split": {
+    "train": 3
+   }
+  },
+  {
+   "wairagkar_session": "t15_day097",
+   "day": 97,
+   "date_inferred": "2023-10-22",
+   "b2t_session": "t15.2023.10.22",
+   "wairagkar_trials": 215,
+   "wairagkar_trial_types": {
+    "Training data": 215
+   },
+   "b2t_trials": 202,
+   "overlap": 184,
+   "overlap_by_bit_split": {
+    "holdout(unused)": 34,
+    "train": 117,
+    "test": 15,
+    "val": 18
+   },
+   "wairagkar_only": 31,
+   "b2t_only_by_bit_split": {
+    "train": 17,
+    "holdout(unused)": 1
+   }
+  },
+  {
+   "wairagkar_session": "t15_day102",
+   "day": 102,
+   "date_inferred": "2023-10-27",
+   "b2t_session": null,
+   "wairagkar_trials": 141,
+   "wairagkar_trial_types": {
+    "Training data": 141
+   },
+   "b2t_trials": 0,
+   "overlap": 0,
+   "overlap_by_bit_split": {},
+   "wairagkar_only": 141,
+   "b2t_only_by_bit_split": {}
+  },
+  {
+   "wairagkar_session": "t15_day104",
+   "day": 104,
+   "date_inferred": "2023-10-29",
+   "b2t_session": null,
+   "wairagkar_trials": 124,
+   "wairagkar_trial_types": {
+    "Training data": 124
+   },
+   "b2t_trials": 0,
+   "overlap": 0,
+   "overlap_by_bit_split": {},
+   "wairagkar_only": 124,
+   "b2t_only_by_bit_split": {}
+  },
+  {
+   "wairagkar_session": "t15_day109",
+   "day": 109,
+   "date_inferred": "2023-11-03",
+   "b2t_session": "t15.2023.11.03",
+   "wairagkar_trials": 248,
+   "wairagkar_trial_types": {
+    "Training data": 248
+   },
+   "b2t_trials": 249,
+   "overlap": 247,
+   "overlap_by_bit_split": {
+    "train": 148,
+    "val": 31,
+    "test": 19,
+    "holdout(unused)": 49
+   },
+   "wairagkar_only": 1,
+   "b2t_only_by_bit_split": {
+    "train": 1,
+    "holdout(unused)": 1
+   }
+  },
+  {
+   "wairagkar_session": "t15_day110",
+   "day": 110,
+   "date_inferred": "2023-11-04",
+   "b2t_session": "t15.2023.11.04",
+   "wairagkar_trials": 110,
+   "wairagkar_trial_types": {
+    "Evaluation trial (preliminary)": 110
+   },
+   "b2t_trials": 110,
+   "overlap": 110,
+   "overlap_by_bit_split": {
+    "train": 80,
+    "test": 7,
+    "val": 8,
+    "holdout(unused)": 15
+   },
+   "wairagkar_only": 0,
+   "b2t_only_by_bit_split": {}
+  },
+  {
+   "wairagkar_session": "t15_day123",
+   "day": 123,
+   "date_inferred": "2023-11-17",
+   "b2t_session": "t15.2023.11.17",
+   "wairagkar_trials": 149,
+   "wairagkar_trial_types": {
+    "Training data": 149
+   },
+   "b2t_trials": 150,
+   "overlap": 149,
+   "overlap_by_bit_split": {
+    "holdout(unused)": 24,
+    "test": 17,
+    "train": 100,
+    "val": 8
+   },
+   "wairagkar_only": 0,
+   "b2t_only_by_bit_split": {
+    "holdout(unused)": 1
+   }
+  },
+  {
+   "wairagkar_session": "t15_day132",
+   "day": 132,
+   "date_inferred": "2023-11-26",
+   "b2t_session": "t15.2023.11.26",
+   "wairagkar_trials": 285,
+   "wairagkar_trial_types": {
+    "Training data": 285
+   },
+   "b2t_trials": 287,
+   "overlap": 282,
+   "overlap_by_bit_split": {
+    "holdout(unused)": 45,
+    "train": 194,
+    "test": 22,
+    "val": 21
+   },
+   "wairagkar_only": 3,
+   "b2t_only_by_bit_split": {
+    "train": 4,
+    "test": 1
+   }
+  },
+  {
+   "wairagkar_session": "t15_day137",
+   "day": 137,
+   "date_inferred": "2023-12-01",
+   "b2t_session": null,
+   "wairagkar_trials": 26,
+   "wairagkar_trial_types": {
+    "Training data": 26
+   },
+   "b2t_trials": 0,
+   "overlap": 0,
+   "overlap_by_bit_split": {},
+   "wairagkar_only": 26,
+   "b2t_only_by_bit_split": {}
+  },
+  {
+   "wairagkar_session": "t15_day139",
+   "day": 139,
+   "date_inferred": "2023-12-03",
+   "b2t_session": "t15.2023.12.03",
+   "wairagkar_trials": 292,
+   "wairagkar_trial_types": {
+    "Training data": 292
+   },
+   "b2t_trials": 296,
+   "overlap": 290,
+   "overlap_by_bit_split": {
+    "train": 225,
+    "test": 20,
+    "val": 14,
+    "holdout(unused)": 31
+   },
+   "wairagkar_only": 2,
+   "b2t_only_by_bit_split": {
+    "train": 3,
+    "holdout(unused)": 3
+   }
+  },
+  {
+   "wairagkar_session": "t15_day144",
+   "day": 144,
+   "date_inferred": "2023-12-08",
+   "b2t_session": "t15.2023.12.08",
+   "wairagkar_trials": 243,
+   "wairagkar_trial_types": {
+    "Training data": 243
+   },
+   "b2t_trials": 298,
+   "overlap": 243,
+   "overlap_by_bit_split": {
+    "test": 21,
+    "train": 146,
+    "val": 28,
+    "holdout(unused)": 48
+   },
+   "wairagkar_only": 0,
+   "b2t_only_by_bit_split": {
+    "train": 52,
+    "test": 1,
+    "holdout(unused)": 2
+   }
+  },
+  {
+   "wairagkar_session": "t15_day146",
+   "day": 146,
+   "date_inferred": "2023-12-10",
+   "b2t_session": "t15.2023.12.10",
+   "wairagkar_trials": 233,
+   "wairagkar_trial_types": {
+    "Training data": 233
+   },
+   "b2t_trials": 181,
+   "overlap": 171,
+   "overlap_by_bit_split": {
+    "train": 122,
+    "test": 13,
+    "val": 11,
+    "holdout(unused)": 25
+   },
+   "wairagkar_only": 62,
+   "b2t_only_by_bit_split": {
+    "train": 9,
+    "val": 1
+   }
+  },
+  {
+   "wairagkar_session": "t15_day153",
+   "day": 153,
+   "date_inferred": "2023-12-17",
+   "b2t_session": "t15.2023.12.17",
+   "wairagkar_trials": 176,
+   "wairagkar_trial_types": {
+    "Training data": 176
+   },
+   "b2t_trials": 195,
+   "overlap": 176,
+   "overlap_by_bit_split": {
+    "train": 129,
+    "holdout(unused)": 22,
+    "val": 12,
+    "test": 13
+   },
+   "wairagkar_only": 0,
+   "b2t_only_by_bit_split": {
+    "train": 6,
+    "val": 2,
+    "test": 3,
+    "holdout(unused)": 8
+   }
+  },
+  {
+   "wairagkar_session": "t15_day165",
+   "day": 165,
+   "date_inferred": "2023-12-29",
+   "b2t_session": "t15.2023.12.29",
+   "wairagkar_trials": 329,
+   "wairagkar_trial_types": {
+    "Training data": 329
+   },
+   "b2t_trials": 298,
+   "overlap": 295,
+   "overlap_by_bit_split": {
+    "train": 197,
+    "holdout(unused)": 50,
+    "test": 27,
+    "val": 21
+   },
+   "wairagkar_only": 34,
+   "b2t_only_by_bit_split": {
+    "train": 1,
+    "test": 2
+   }
+  },
+  {
+   "wairagkar_session": "t15_day172",
+   "day": 172,
+   "date_inferred": "2024-01-05",
+   "b2t_session": null,
+   "wairagkar_trials": 293,
+   "wairagkar_trial_types": {
+    "Evaluation trial": 112,
+    "Evaluation trial (free response)": 7,
+    "Training data": 174
+   },
+   "b2t_trials": 0,
+   "overlap": 0,
+   "overlap_by_bit_split": {},
+   "wairagkar_only": 293,
+   "b2t_only_by_bit_split": {}
+  },
+  {
+   "wairagkar_session": "t15_day174",
+   "day": 174,
+   "date_inferred": "2024-01-07",
+   "b2t_session": null,
+   "wairagkar_trials": 231,
+   "wairagkar_trial_types": {
+    "Training data": 105,
+    "Evaluation trial": 110,
+    "Evaluation trial (free response)": 6,
+    "Evaluation trial (mimed speech)": 10
+   },
+   "b2t_trials": 0,
+   "overlap": 0,
+   "overlap_by_bit_split": {},
+   "wairagkar_only": 231,
+   "b2t_only_by_bit_split": {}
+  },
+  {
+   "wairagkar_session": "t15_day179",
+   "day": 179,
+   "date_inferred": "2024-01-12",
+   "b2t_session": null,
+   "wairagkar_trials": 296,
+   "wairagkar_trial_types": {
+    "Training data": 157,
+    "Evaluation trial": 131,
+    "Evaluation trial (free response)": 8
+   },
+   "b2t_trials": 0,
+   "overlap": 0,
+   "overlap_by_bit_split": {},
+   "wairagkar_only": 296,
+   "b2t_only_by_bit_split": {}
+  },
+  {
+   "wairagkar_session": "t15_day181",
+   "day": 181,
+   "date_inferred": "2024-01-14",
+   "b2t_session": null,
+   "wairagkar_trials": 203,
+   "wairagkar_trial_types": {
+    "Training data": 57,
+    "Evaluation trial": 131,
+    "Evaluation trial (free response)": 6,
+    "Evaluation trial (mimed speech)": 9
+   },
+   "b2t_trials": 0,
+   "overlap": 0,
+   "overlap_by_bit_split": {},
+   "wairagkar_only": 203,
+   "b2t_only_by_bit_split": {}
+  },
+  {
+   "wairagkar_session": "t15_day186",
+   "day": 186,
+   "date_inferred": "2024-01-19",
+   "b2t_session": null,
+   "wairagkar_trials": 319,
+   "wairagkar_trial_types": {
+    "Training data": 138,
+    "Evaluation trial": 132,
+    "Evaluation trial (free response)": 8,
+    "Evaluation trial (mimed speech)": 10,
+    "Evaluation trial (spelling)": 31
+   },
+   "b2t_trials": 0,
+   "overlap": 0,
+   "overlap_by_bit_split": {},
+   "wairagkar_only": 319,
+   "b2t_only_by_bit_split": {}
+  },
+  {
+   "wairagkar_session": "t15_day188",
+   "day": 188,
+   "date_inferred": "2024-01-21",
+   "b2t_session": null,
+   "wairagkar_trials": 311,
+   "wairagkar_trial_types": {
+    "Training data": 162,
+    "Evaluation trial": 132,
+    "Evaluation trial (free response)": 7,
+    "Evaluation trial (mimed speech)": 10
+   },
+   "b2t_trials": 0,
+   "overlap": 0,
+   "overlap_by_bit_split": {},
+   "wairagkar_only": 311,
+   "b2t_only_by_bit_split": {}
+  },
+  {
+   "wairagkar_session": "t15_day193",
+   "day": 193,
+   "date_inferred": "2024-01-26",
+   "b2t_session": null,
+   "wairagkar_trials": 432,
+   "wairagkar_trial_types": {
+    "Training data (50-word vocab)": 313,
+    "Evaluation trial": 86,
+    "Evaluation trial (free response)": 3,
+    "Evaluation trial (mimed speech)": 10,
+    "Training data": 20
+   },
+   "b2t_trials": 0,
+   "overlap": 0,
+   "overlap_by_bit_split": {},
+   "wairagkar_only": 432,
+   "b2t_only_by_bit_split": {}
+  },
+  {
+   "wairagkar_session": "t15_day195",
+   "day": 195,
+   "date_inferred": "2024-01-28",
+   "b2t_session": null,
+   "wairagkar_trials": 305,
+   "wairagkar_trial_types": {
+    "Training data (50-word vocab)": 146,
+    "Evaluation trial": 130,
+    "Evaluation trial (free response)": 7,
+    "Evaluation trial (mimed speech)": 10,
+    "Training data": 12
+   },
+   "b2t_trials": 0,
+   "overlap": 0,
+   "overlap_by_bit_split": {},
+   "wairagkar_only": 305,
+   "b2t_only_by_bit_split": {}
+  }
+ ],
+ "files": {
+  "trials_csv": "wairagkar_overlap_trials.csv",
+  "script": "ops/mechinterp/wairagkar_overlap.py",
+  "work": "results/mechinterp/phase0/_wairagkar_work/ (metadata dumps, match.json, verify.json)"
+ }
+}

@@ -1,0 +1,509 @@
+{
+ "rules": {
+  "m": 3072,
+  "k": 32,
+  "k_aux": 256,
+  "aux_weight": 0.03125,
+  "lr": 0.0003,
+  "batch": 4096,
+  "epochs": 30,
+  "gate_fve": 0.8,
+  "gate_dead": 0.2,
+  "live_rate": 0.001,
+  "auc_phonetic": 0.75,
+  "auc_onset": 0.75,
+  "eta_day": 0.3,
+  "rho_time": 0.3,
+  "eta_trial": 0.5,
+  "claim_gap": 0.1,
+  "sim_frames": 40000,
+  "top_features": 10,
+  "top_sentences": 5
+ },
+ "verdict": {
+  "gate_failures": [
+   "B_ssl_s43 s0",
+   "random s0",
+   "random s1",
+   "ssl s0",
+   "ssl s1"
+  ],
+  "stopped": true,
+  "similarity": {
+   "random s0 -> random s1": 0.15214850008487701,
+   "ssl s0 -> ssl s1": 0.3195224702358246,
+   "A_ssl_s42 s0 -> A_ssl_s42 s1": 0.39908257126808167,
+   "A_ssl_aero-1-audio-diffusion_s42 s0 -> A_ssl_aero-1-audio-diffusion_s42 s1": 0.40013018250465393,
+   "B_ssl_s42 s0 -> B_ssl_s42 s1": 0.20899470150470734,
+   "B_ssl_s42 s0 -> B_ssl_s43 s0": 0.17311757802963257,
+   "A_ssl_s42 s0 -> B_ssl_s42 s0": 0.18501949310302734,
+   "A_ssl_aero-1-audio-diffusion_s42 s0 -> B_ssl_s42 s0": 0.1841576099395752,
+   "random s0 -> B_ssl_s42 s0": 0.07499232143163681,
+   "ssl s0 -> B_ssl_s42 s0": 0.1306651085615158
+  }
+ },
+ "spread": {
+  "random": {
+   "phonetic": 0.02595996301529761,
+   "onset": 0.0,
+   "session": 0.0002625606944551978,
+   "time": 0.0,
+   "trial": 0.0,
+   "unlabelled": 0.026222523709752643
+  },
+  "ssl": {
+   "phonetic": 0.00010964587142846,
+   "onset": 0.0,
+   "session": 0.016654748523534213,
+   "time": 0.0,
+   "trial": 0.0008924567261629889,
+   "unlabelled": 0.015652645925942732
+  },
+  "A_ssl_s42": {
+   "phonetic": 0.009959627736976007,
+   "onset": 0.046776397149341106,
+   "session": 0.0,
+   "time": 0.0009076312714625754,
+   "trial": 0.0,
+   "unlabelled": 0.035909138140902574
+  },
+  "A_ssl_aero-1-audio-diffusion_s42": {
+   "phonetic": 0.03962978506101367,
+   "onset": 0.018006298619426847,
+   "session": 0.0,
+   "time": 0.0038102611726140573,
+   "trial": 0.0,
+   "unlabelled": 0.02543374761420092
+  },
+  "B_ssl_s42": {
+   "phonetic": 0.12357498277184772,
+   "onset": 0.0,
+   "session": 5.6424406450518764e-05,
+   "time": 0.0029577468056244524,
+   "trial": 0.007766935233713779,
+   "unlabelled": 0.1127938763260592
+  }
+ },
+ "runs": {
+  "A_ssl_aero-1-audio-diffusion_s42 s0": {
+   "fve": 0.9079152639889667,
+   "dead": 0.0,
+   "live": 2985,
+   "gate": true,
+   "shares": {
+    "phonetic": 0.38708694839070573,
+    "onset": 0.018006298619426847,
+    "session": 0.0,
+    "time": 0.03171272339082909,
+    "trial": 0.0,
+    "unlabelled": 0.5631940295990383
+   },
+   "minutes": 1.83
+  },
+  "A_ssl_aero-1-audio-diffusion_s42 s1": {
+   "fve": 0.9076148093120876,
+   "dead": 0.0,
+   "live": 3005,
+   "gate": true,
+   "shares": {
+    "phonetic": 0.4267167334517194,
+    "onset": 0.0,
+    "session": 0.0,
+    "time": 0.03552298456344315,
+    "trial": 0.0,
+    "unlabelled": 0.5377602819848374
+   },
+   "minutes": 1.79
+  },
+  "A_ssl_s42 s0": {
+   "fve": 0.903046951288742,
+   "dead": 0.0,
+   "live": 3007,
+   "gate": true,
+   "shares": {
+    "phonetic": 0.37371210409161215,
+    "onset": 0.046776397149341106,
+    "session": 0.0,
+    "time": 0.013947713567527572,
+    "trial": 0.0,
+    "unlabelled": 0.5655637851915191
+   },
+   "minutes": 1.82
+  },
+  "A_ssl_s42 s1": {
+   "fve": 0.9029384972897636,
+   "dead": 0.0,
+   "live": 3022,
+   "gate": true,
+   "shares": {
+    "phonetic": 0.38367173182858816,
+    "onset": 0.0,
+    "session": 0.0,
+    "time": 0.014855344838990148,
+    "trial": 0.0,
+    "unlabelled": 0.6014729233324216
+   },
+   "minutes": 1.79
+  },
+  "B_ssl_s42 s0": {
+   "fve": 0.8348007773811933,
+   "dead": 0.0,
+   "live": 3068,
+   "gate": true,
+   "shares": {
+    "phonetic": 0.2413216307699584,
+    "onset": 0.0,
+    "session": 0.00048806110841849464,
+    "time": 0.00826969080211218,
+    "trial": 0.007766935233713779,
+    "unlabelled": 0.7421536820857971
+   },
+   "minutes": 1.79
+  },
+  "B_ssl_s42 s1": {
+   "fve": 0.8356937786157298,
+   "dead": 0.0,
+   "live": 3068,
+   "gate": true,
+   "shares": {
+    "phonetic": 0.36489661354180614,
+    "onset": 0.0,
+    "session": 0.0004316367019679759,
+    "time": 0.005311943996487728,
+    "trial": 0.0,
+    "unlabelled": 0.6293598057597379
+   },
+   "minutes": 1.76
+  },
+  "B_ssl_s43 s0": {
+   "fve": 0.7993542805177302,
+   "dead": 0.0,
+   "live": 3069,
+   "gate": false,
+   "shares": {
+    "phonetic": 0.12411081790217854,
+    "onset": 0.0,
+    "session": 0.0,
+    "time": 0.007360572937794729,
+    "trial": 0.0,
+    "unlabelled": 0.8685286091600267
+   },
+   "minutes": 1.72
+  },
+  "random s0": {
+   "fve": 0.6534440554275127,
+   "dead": 0.0,
+   "live": 3072,
+   "gate": false,
+   "shares": {
+    "phonetic": 0.018159438388039507,
+    "onset": 0.0,
+    "session": 0.0,
+    "time": 0.0,
+    "trial": 0.0,
+    "unlabelled": 0.9818405616119603
+   },
+   "minutes": 1.79
+  },
+  "random s1": {
+   "fve": 0.6506655186424882,
+   "dead": 0.0,
+   "live": 3072,
+   "gate": false,
+   "shares": {
+    "phonetic": 0.044119401403337116,
+    "onset": 0.0,
+    "session": 0.0002625606944551978,
+    "time": 0.0,
+    "trial": 0.0,
+    "unlabelled": 0.9556180379022077
+   },
+   "minutes": 1.8
+  },
+  "ssl s0": {
+   "fve": 0.7104733844452203,
+   "dead": 0.0,
+   "live": 3052,
+   "gate": false,
+   "shares": {
+    "phonetic": 0.006671752231748974,
+    "onset": 0.0,
+    "session": 0.07156722058283287,
+    "time": 0.0,
+    "trial": 0.006862945101723431,
+    "unlabelled": 0.9148980820836947
+   },
+   "minutes": 1.72
+  },
+  "ssl s1": {
+   "fve": 0.7097916845951533,
+   "dead": 0.0,
+   "live": 3041,
+   "gate": false,
+   "shares": {
+    "phonetic": 0.006562106360320514,
+    "onset": 0.0,
+    "session": 0.08822196910636708,
+    "time": 0.0,
+    "trial": 0.0059704883755604425,
+    "unlabelled": 0.899245436157752
+   },
+   "minutes": 1.68
+  }
+ },
+ "top_sentences": {
+  "B_ssl_s42": {
+   "unlabelled": [
+    {
+     "f": 1163,
+     "weight": 5.6982997696677025,
+     "sentences": [
+      "details of this plot were reported two years ago",
+      "it's actually turning out to be even worse than we thought",
+      "keeping things concise is usually the way to go",
+      "are you pleased with this decision",
+      "social states give more benefits to employees"
+     ]
+    },
+    {
+     "f": 423,
+     "weight": 2.7678365041822537,
+     "sentences": [
+      "we're going to have to do something",
+      "did you have to do that",
+      "who do they need to trade before the deadline",
+      "i don't want to do anything",
+      "everything trump wants to do threatens everything trudeau wants to do"
+     ]
+    },
+    {
+     "f": 1401,
+     "weight": 2.4016681887953792,
+     "sentences": [
+      "it is fine",
+      "it didn't matter",
+      "it is impressive in more than just quantity",
+      "we didn't do it very much",
+      "it comes down to measuring"
+     ]
+    },
+    {
+     "f": 1989,
+     "weight": 1.5880090671982077,
+     "sentences": [
+      "second generation",
+      "mother team system amount texas",
+      "eat your food it's getting cold",
+      "the clock struck to mark the third period",
+      "do you find yourself funny"
+     ]
+    },
+    {
+     "f": 2463,
+     "weight": 1.038564747772411,
+     "sentences": [
+      "a natural gas explosion",
+      "america is losing it",
+      "zoology department",
+      "a restaurant that employs minorities",
+      "either savings or investment"
+     ]
+    },
+    {
+     "f": 714,
+     "weight": 0.8763676222152412,
+     "sentences": [
+      "i guess it's close enough",
+      "it's depressing too",
+      "can you guess what's in this",
+      "these days a chicken leg is a rare dish",
+      "it really helps those people"
+     ]
+    },
+    {
+     "f": 2759,
+     "weight": 0.8220883279600483,
+     "sentences": [
+      "you came out on top",
+      "i've got a two year old and a four year old",
+      "where'd you get the car",
+      "it's not hard to find a job that's part time",
+      "i'm glad to hear that"
+     ]
+    },
+    {
+     "f": 2976,
+     "weight": 0.7287810436049241,
+     "sentences": [
+      "are you a computer hacker",
+      "an apartment or a home",
+      "one thing or the other",
+      "they are so small",
+      "you'll have one or two that are good"
+     ]
+    },
+    {
+     "f": 811,
+     "weight": 0.6966617888170971,
+     "sentences": [
+      "anything on that",
+      "i'm old fashioned",
+      "an apartment or a home",
+      "he's an indoor cat",
+      "in the houston area"
+     ]
+    },
+    {
+     "f": 334,
+     "weight": 0.6662317045703811,
+     "sentences": [
+      "employees should do some field work when they join",
+      "what should we do now",
+      "it's kind of like drawing this line",
+      "i really just started",
+      "yet the president is not wrong to be exasperated and enraged"
+     ]
+    }
+   ],
+   "trial": [
+    {
+     "f": 1979,
+     "weight": 0.8706090692675174,
+     "sentences": [
+      "first of all remember to be nice",
+      "there seems to be some confusion about this",
+      "we're going to have to do something",
+      "i'm trying to think",
+      "this policy mostly sounds right to me"
+     ]
+    },
+    {
+     "f": 1812,
+     "weight": 0.006019866698327509,
+     "sentences": [
+      "but you have friends that have children",
+      "what do you think",
+      "he's an indoor cat",
+      "how often do you go for a walk with him",
+      "there are some awful places in that country"
+     ]
+    }
+   ]
+  },
+  "B_ssl_s43": {
+   "unlabelled": [
+    {
+     "f": 422,
+     "weight": 3.135581820246611,
+     "sentences": [
+      "we're going to have to do something",
+      "what do you like to do this time of year",
+      "did you have to do that",
+      "i don't want to do anything",
+      "everything trump wants to do threatens everything trudeau wants to do"
+     ]
+    },
+    {
+     "f": 1490,
+     "weight": 1.4535137212453375,
+     "sentences": [
+      "not that she will remember them",
+      "not all men pay their employees less",
+      "he won't do that yet",
+      "i would not mind it",
+      "what do you like to do this time of year"
+     ]
+    },
+    {
+     "f": 1769,
+     "weight": 1.3939251229394818,
+     "sentences": [
+      "it didn't matter",
+      "it comes down to measuring",
+      "it is fine",
+      "it is impressive in more than just quantity",
+      "we didn't do it very much"
+     ]
+    },
+    {
+     "f": 1871,
+     "weight": 0.9712557366007242,
+     "sentences": [
+      "and you paint around it",
+      "not too long ago",
+      "america is losing it",
+      "he's never gone away",
+      "then you find it again and lose it again"
+     ]
+    },
+    {
+     "f": 360,
+     "weight": 0.9562837927316412,
+     "sentences": [
+      "it's a personal decision",
+      "i don't know what you think about that",
+      "we have a dog too so that adds to it",
+      "they sent us a little booklet to read",
+      "don't you hate that"
+     ]
+    },
+    {
+     "f": 2791,
+     "weight": 0.8884979558295273,
+     "sentences": [
+      "yet the president is not wrong to be exasperated and enraged",
+      "i don't think it's quite as green",
+      "they can if they want to",
+      "what would you find if you just kept on going",
+      "the ink stain dried on the finished page"
+     ]
+    },
+    {
+     "f": 1520,
+     "weight": 0.6846981468424831,
+     "sentences": [
+      "they was just bad side effects",
+      "her purse was full of useless trash",
+      "not too much soy sauce",
+      "four hours of steady work faced us",
+      "our sleeping bags i guess"
+     ]
+    },
+    {
+     "f": 694,
+     "weight": 0.673093743952729,
+     "sentences": [
+      "i couldn't even think of what you call them",
+      "i can't really think of anything else offhand",
+      "owning on them and making payments on them",
+      "do you go by the ads when you look at them",
+      "and if i'm so blessed by the gods i'll never have to kill again"
+     ]
+    },
+    {
+     "f": 1281,
+     "weight": 0.6208142676378028,
+     "sentences": [
+      "a medical problem",
+      "my daughter is in kindergarten",
+      "second generation",
+      "people from my college were already there",
+      "tax season is certainly interesting"
+     ]
+    },
+    {
+     "f": 2605,
+     "weight": 0.5571164603166218,
+     "sentences": [
+      "the birch canoe slid on the smooth planks",
+      "join the gang",
+      "i'm mostly the easy cooker",
+      "she was the division head in the college",
+      "march the soldiers past the next hill"
+     ]
+    }
+   ],
+   "trial": []
+  }
+ }
+}
