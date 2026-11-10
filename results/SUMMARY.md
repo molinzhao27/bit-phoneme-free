@@ -131,14 +131,19 @@ GradCache, 51 min): best epoch 84 by val top-1.
 
 | Sentence retrieval (rank the trial's sentence among all distinct sentences of the split) | Top-1 | Top-5 | Candidates |
 |---|---|---|---|
-| BIT-val, all trials | 36.2% | 64.1% | 706 |
-| BIT-val, sentences unseen in training | 36.9% | 64.4% | 706 |
-| BIT-test (report only), all trials | 35.8% | 65.2% | 704 |
-| BIT-test (report only), unseen in training | 36.1% | 65.7% | 704 |
+| BIT-val, all trials | 32.3% | 60.3% | 706 |
+| BIT-val, sentences unseen in training | 32.8% | 61.1% | 706 |
+| BIT-test (report only), all trials | 32.3% | 61.2% | 704 |
+| BIT-test (report only), unseen in training | 32.3% | 61.4% | 704 |
 
 Chance top-1 is 0.14%. Retrieval is no better on sentences seen in training, so the alignment generalizes to new
 sentences rather than memorizing training ones.
 Log: `checkpoints/stage1/C_l14_b1024_s42/log.jsonl`.
+
+Corrected 2026-11-02. Each trial is scored on its own, as Stage 2 feeds the encoder. Stage 1's evaluation pads trials
+into batches, and its input smoothing then leaks the pad value into the end of every shorter trial, a cue to the
+trial's length. That inflated the figures reported earlier (val 36.2% / 64.1%, test 35.8% / 65.2%). The checkpoint
+was selected on the inflated val figure. Stage 2 has a padding fix and is unaffected.
 
 ## 4d. Sentence decoding (arm B, Stage 2), done 2026-10-25
 
