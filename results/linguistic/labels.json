@@ -1,0 +1,252 @@
+{
+ "negation": {
+  "level": "grammar",
+  "n_train": 8072,
+  "positive_train": 1194
+ },
+ "question": {
+  "level": "grammar",
+  "n_train": 7812,
+  "positive_train": 702
+ },
+ "past_vs_present": {
+  "level": "grammar",
+  "n_train": 4996,
+  "positive_train": 1061
+ },
+ "positive_vs_negative": {
+  "level": "sentiment",
+  "n_train": 1327,
+  "positive_train": 1053
+ },
+ "kin": {
+  "level": "category",
+  "n_train": 8072,
+  "positive_train": 398
+ },
+ "time": {
+  "level": "category",
+  "n_train": 8072,
+  "positive_train": 478
+ },
+ "place": {
+  "level": "category",
+  "n_train": 8072,
+  "positive_train": 487
+ },
+ "media": {
+  "level": "category",
+  "n_train": 8072,
+  "positive_train": 392
+ },
+ "money_work": {
+  "level": "category",
+  "n_train": 8072,
+  "positive_train": 477
+ },
+ "motion": {
+  "level": "category",
+  "n_train": 8072,
+  "positive_train": 762
+ },
+ "speech_acts": {
+  "level": "category",
+  "n_train": 8072,
+  "positive_train": 438
+ },
+ "cognition": {
+  "level": "category",
+  "n_train": 8072,
+  "positive_train": 943
+ },
+ "body_state": {
+  "level": "category",
+  "n_train": 8072,
+  "positive_train": 256
+ },
+ "praise": {
+  "level": "category",
+  "n_train": 8072,
+  "positive_train": 816
+ },
+ "phoneme_4": {
+  "level": "sound",
+  "n_train": 8072,
+  "positive_train": 2009
+ },
+ "phoneme_15": {
+  "level": "sound",
+  "n_train": 8072,
+  "positive_train": 1931
+ },
+ "phoneme_24": {
+  "level": "sound",
+  "n_train": 8072,
+  "positive_train": 1875
+ },
+ "phoneme_37": {
+  "level": "sound",
+  "n_train": 8072,
+  "positive_train": 2179
+ },
+ "phoneme_7": {
+  "level": "sound",
+  "n_train": 8072,
+  "positive_train": 2199
+ },
+ "phoneme_14": {
+  "level": "sound",
+  "n_train": 8072,
+  "positive_train": 2287
+ },
+ "pseudo_0": {
+  "level": "pseudo",
+  "n_train": 8072,
+  "positive_train": 585
+ },
+ "pseudo_1": {
+  "level": "pseudo",
+  "n_train": 8072,
+  "positive_train": 897
+ },
+ "pseudo_2": {
+  "level": "pseudo",
+  "n_train": 8072,
+  "positive_train": 388
+ },
+ "pseudo_3": {
+  "level": "pseudo",
+  "n_train": 8072,
+  "positive_train": 1853
+ },
+ "pseudo_4": {
+  "level": "pseudo",
+  "n_train": 8072,
+  "positive_train": 911
+ },
+ "pseudo_5": {
+  "level": "pseudo",
+  "n_train": 8072,
+  "positive_train": 1161
+ },
+ "pseudo_6": {
+  "level": "pseudo",
+  "n_train": 8072,
+  "positive_train": 692
+ },
+ "pseudo_7": {
+  "level": "pseudo",
+  "n_train": 8072,
+  "positive_train": 810
+ },
+ "pseudo_8": {
+  "level": "pseudo",
+  "n_train": 8072,
+  "positive_train": 611
+ },
+ "pseudo_9": {
+  "level": "pseudo",
+  "n_train": 8072,
+  "positive_train": 292
+ },
+ "pseudo_10": {
+  "level": "pseudo",
+  "n_train": 8072,
+  "positive_train": 903
+ },
+ "pseudo_11": {
+  "level": "pseudo",
+  "n_train": 8072,
+  "positive_train": 951
+ },
+ "pseudo_12": {
+  "level": "pseudo",
+  "n_train": 8072,
+  "positive_train": 625
+ },
+ "pseudo_13": {
+  "level": "pseudo",
+  "n_train": 8072,
+  "positive_train": 448
+ },
+ "pseudo_14": {
+  "level": "pseudo",
+  "n_train": 8072,
+  "positive_train": 1696
+ },
+ "pseudo_15": {
+  "level": "pseudo",
+  "n_train": 8072,
+  "positive_train": 1082
+ },
+ "pseudo_16": {
+  "level": "pseudo",
+  "n_train": 8072,
+  "positive_train": 547
+ },
+ "pseudo_17": {
+  "level": "pseudo",
+  "n_train": 8072,
+  "positive_train": 589
+ },
+ "pseudo_18": {
+  "level": "pseudo",
+  "n_train": 8072,
+  "positive_train": 1984
+ },
+ "pseudo_19": {
+  "level": "pseudo",
+  "n_train": 8072,
+  "positive_train": 718
+ },
+ "pseudo_20": {
+  "level": "pseudo",
+  "n_train": 8072,
+  "positive_train": 488
+ },
+ "pseudo_21": {
+  "level": "pseudo",
+  "n_train": 8072,
+  "positive_train": 404
+ },
+ "pseudo_22": {
+  "level": "pseudo",
+  "n_train": 8072,
+  "positive_train": 1452
+ },
+ "pseudo_23": {
+  "level": "pseudo",
+  "n_train": 8072,
+  "positive_train": 962
+ },
+ "pseudo_24": {
+  "level": "pseudo",
+  "n_train": 8072,
+  "positive_train": 1325
+ },
+ "pseudo_25": {
+  "level": "pseudo",
+  "n_train": 8072,
+  "positive_train": 674
+ },
+ "pseudo_26": {
+  "level": "pseudo",
+  "n_train": 8072,
+  "positive_train": 2289
+ },
+ "pseudo_27": {
+  "level": "pseudo",
+  "n_train": 8072,
+  "positive_train": 350
+ },
+ "pseudo_28": {
+  "level": "pseudo",
+  "n_train": 8072,
+  "positive_train": 488
+ },
+ "pseudo_29": {
+  "level": "pseudo",
+  "n_train": 8072,
+  "positive_train": 604
+ }
+}

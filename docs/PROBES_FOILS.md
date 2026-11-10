@@ -3,8 +3,11 @@
 **Status (2026-10-22).**
 - The code, configs and CPU tests are ready (`tests/test_probes_foils.py`: 16 passed in BIT's environment; the 8 that
   need no model also pass in the project venv).
-- The foil set is built and ready for review: `data/processed/foils/4ebac2f19f10/`, with `review.md` in it, 4,533
-  foils.
+- The foil set is built: `data/processed/foils/801fcc880e09/`, with `review.md` in it, 6,033 foils. It adds tense,
+  sentence type, antonym, concept and matched meaning-pair foils (2026-10-30) to the first set (`4ebac2f19f10`, 4,533
+  foils). Two independent reviews of an earlier build changed the rules. 4,493 of the first set's rows are unchanged:
+  21 negation foils that left "any" stranded are gone, and 19 synonym foils were dropped or replaced (town / city, which
+  are not synonyms, and "a option").
 - Nothing has run on real neural data. Nothing is committed.
 
 **Tier.** 2 (DESIGN.md §0, "Probes after each stage: phonetic vs semantic content"). The probes and foils never train
@@ -138,9 +141,20 @@ the encoder's frame rate (100 ms patches).
 | order_swap / adjacent | two adjacent different words swapped | 713 | 0.21 | partly reject | reject (sequence) |
 | negation / remove, insert | first negation removed ("don't" → "do"), else "not" after the first copula / modal | 88 + 281 | 0.11 | reject | reject (the extra / missing "not") |
 | number_name / number:\*, name:\* | number word or day / month / place / first name → another of its category, same syllable count where possible; no compounds, "the first …" only, not after "new" | 45 (val + test: 87) | 0.10–0.27 | reject | reject when distinct |
+| tense / to_past, to_present | one verb moved between present and past ("he is" → "he was"), agreeing with its subject; a sentence with a time phrase moves only toward that time; "was raised" and other one-off events stay | 240 + 73 | 0.09 | reject (the time changes) | barely reject |
+| sentence_type / to_question, to_statement | subject and auxiliary inverted with the words already there ("he is here" ↔ "is he here"): no "do" support, no expanded contractions, no first-person negatives, tag questions or second clauses | 129 + 14 | 0.18 | partly accept (same content, different act) | reject (sequence) |
+| antonym / sentiment, opposite | one word → its opposite in context ("good" → "bad", "old car" → "new car", "more jobs" → "fewer jobs"); fixed phrases and degree phrases left alone | 53 + 68 | 0.16 | reject strongly | reject by distance only |
+| concept / pet, building, road_vehicle, … | one noun → another of a narrow category, same syllable count where possible ("dog" → "cat", "car" → "truck"); no near-synonyms, no other senses ("passed the house") | 50 | 0.14 | partly reject | reject by distance only |
+| meaning_pair / same_meaning, opposite_meaning | two foils at the same word of the same sentence ("big" → "large", "big" → "small") | 57 pairs | 0.19 | accept one, reject the other | treat them about alike |
 
-Every test trial has at least one foil (3.2 per trial). number_name is small, so it is also reported on val + test
-pooled.
+Every test trial has at least one foil (4.2 per trial). number_name and concept are small, so they are also reported on
+val + test pooled, for AR runs only: diffusion runs score test alone. Foil types are only ever appended to
+`foils.TYPES`, because a type's index seeds its foils.
+
+Some types lean on a few words, and the readout has to say so: `is`, `was` and `are` make up 39% of tense foils; `house`,
+`car` and `morning` 30% of concept foils; `good` / `bad` 37% of sentiment foils and a third of the meaning pairs' pivot
+words (`good` alone 31 of 121). Concept describes those words, not category membership in general. Sentence type has far
+more questions than statements, so its two directions are reported separately.
 
 ### 4.2 Scores and conditions
 
@@ -187,13 +201,30 @@ pooled.
   - A semantic code: paraphrase is clearly negative (less evidence than its distance predicts); negation and
     number_name are positive.
 
-  This is the single most direct test of meaning beyond sound in the decoder's use of the neural data.
+  This tests meaning beyond sound only as far as one distance measure captures sound. It misses phoneme identity,
+  position and duration, so even a purely phonetic decoder could show type effects. Report a remaining effect as "beyond
+  this distance model", not as proof of meaning.
+- **Matched meaning pairs (`pair_contrast`).** Per trial, the evidence against the opposite-meaning foil minus the
+  evidence against the same-meaning foil, at the same word of the same sentence, with a trial-bootstrap CI. The sentence,
+  position and rough sound change are shared (median gap in distance 0.04), so this is the closest the set comes to
+  meaning alone. It is the headline foil contrast, with 57 test pairs (121 with val, AR runs only). The pair is matched
+  on position, not on phonemes: its distance gap is a covariate, and the two replacement words differ in frequency.
 - **What the pattern means:**
   - The LM prior alone rejects order swaps (they are ungrammatical), whatever the neural data; hence the nulls.
   - A decoder that rejects synonyms as strongly as their phonetic distance predicts, and sound-alikes only weakly,
     is reading phonetics.
   - A decoder that accepts synonyms and rejects sound-alikes is reading meaning.
   - Arm C's `stage1` score is a pure sentence-embedding match, so its pattern is the semantic reference point.
+
+### 4.4 Readout checks
+
+All of these work from `foil_scores.csv` joined to `foils.csv` on the Mac, with no extra GPU time:
+
+- leave one word out for tense, concept and sentiment, since a few words dominate them;
+- raw real and null margins beside their difference, because the null can move too;
+- contraction status and token length as covariates;
+- random-word sentences as a separate group: their foils are odd because the original is;
+- each sentence_type direction on its own.
 
 ## 5. Commands
 
@@ -210,7 +241,7 @@ cache from `prepare_ablations.py labels` (~5 min GPU, shared with the ablations)
 `data/processed/text_targets`.
 
 ```bash
-<bit env>/python -m pytest tests/test_probes_foils.py          # CPU, ~30 s: 16 passed
+<bit env>/python -m pytest tests/test_probes_foils.py          # CPU, ~30 s; the GPU host's env has no pytest, so run this in a pinned copy of it
 <bit env>/python scripts/prepare_ablations.py labels --device cuda
 # smoke (minutes): every part on 16 trials per split
 <bit env>/python scripts/run_probes_foils.py --runs A_ctc B_ssl_s42 --limit 16 --out results/probes_smoke
@@ -263,6 +294,15 @@ parts.
 - **Runs available now** (5 sources + 5 Stage 2 runs; 4 AR, 1 diffusion; 17 representations): **~2.2 GPU hours**.
 - **Each later AR run:** ~12 min. **Each later diffusion run:** ~45 min. `C_ssl_l14_b1024_s42` + `A_ssl_s42`:
   ~25 min.
+- **With the 2026-10-30 foils:** 5.2 sentences per test trial instead of 4.18, so foil scoring costs ~24% more: ~10
+  min per AR run, ~50 min per diffusion run. The ten trained runs of the eraser readout plus the five sources come to
+  ~6.5–7 hours.
+- **Measured (2026-10-31, `--limit 16` on the GPU host, 3.3 min for ten runs):** ~2 s per split for an AR run and
+  45–47 s for a diffusion run on 97 texts, so ~3 min and ~30 min on the full 3,709 + 3,750 texts, and ~4–5 hours for
+  the whole job. This scales from the first 16 trials, which may be shorter than average; features, probe and RSA
+  keep the estimates above. Peak GPU memory 13.6–27.9 GiB. CPU and GPU scores for the same trials agree (margins
+  r ≥ 0.998; same forced choice on ≥ 97.5% of rows, 100% for `loglik` and `denoise`). A diffusion run takes hours on
+  a CPU: 25,025 s for those 97 texts on 4 threads.
 - **Cheaper diffusion option:** `diffusion_draws: 4` halves the diffusion part, at a larger Monte Carlo SE (the
   margins share masks, so the SE of a difference is much smaller than either score's).
 
@@ -297,6 +337,9 @@ parts.
   arm A's model works through Stage 2's pipeline.
 - Probes of the LLM's own hidden states at the neural-token positions are not included (they need the LLM forward
   per trial). That is the next step if the projector-level results leave the question open.
+- Active ↔ passive foils were built and dropped. T15 sentences are short and spoken, and a rule that only rewrites clauses
+  whose object boundary is known reached 5 foils across val and test, all poor. Who-did-what swaps ("dog bit man") had 1–3
+  sentences per split. Either would need a hand-written CSV.
 - The paraphrase foils are single-word synonyms and contractions, not free rewrites. A reviewed set of full
   paraphrases could be added as a CSV of the same columns (variant `curated`) if the synonym results are ambiguous.
 - `wordfreq` and `cmudict` are installed only in the Mac's project venv, so the foil set is built there and copied.

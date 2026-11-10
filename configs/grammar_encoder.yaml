@@ -1,0 +1,21 @@
+# An encoder trained from SSL on grammar labels alone (docs/LINGUISTIC_CLASSIFIERS.md §7). scripts/train_grammar_encoder.py.
+seed: 42
+init: checkpoints/ssl_human/BEST_core      # arm B's start: SSL core, read-in new
+labels_config: configs/linguistic_classifiers.yaml   # the label rules, folds and matching of §2
+labels: [question, past_vs_present, negation]
+head: {dropout: 0.1}
+batch_size: 32
+eval_batch_size: 16
+optimizer:
+  lr_encoder: 1.0e-4                       # as Stage 1
+  lr_head: 1.0e-3
+  weight_decay: 1.0e-5
+  warmup_steps: 50
+  grad_clip: 1.0
+training:
+  max_epochs: 40
+  patience_evals: 8                        # stop when the val AUC has not improved for this many epochs
+  bf16: true
+rule:
+  question_val_floor: 0.75                 # the `all` run's training check
+  null_auc: 0.60                           # §6's random-group null

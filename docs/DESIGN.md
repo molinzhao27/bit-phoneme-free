@@ -143,7 +143,12 @@ contrastive / regression), and after **LLM fine-tuning**, for arms A–E:
   - phonetically similar / different meaning (CMU-dict neighbours);
   - word-order swap;
   - negation insertion;
-  - number / name substitution.
+  - number / name substitution;
+  - tense change;
+  - statement ↔ question;
+  - antonym (sentiment and other opposites);
+  - concept swap (same category, different word);
+  - matched meaning pairs (a synonym and an antonym of the same word in the same sentence).
 
   The pattern of forced-choice accuracies separates phonetic, lexical and semantic coding.
 

@@ -33,10 +33,6 @@ synonyms:
   money: cash
   people: folks
   folks: people
-  town: city
-  city: town
-  towns: cities
-  cities: towns
   store: shop
   stores: shops
   shop: store
@@ -342,6 +338,280 @@ names:
     jennifer, patricia, sarah, karen, nancy, lisa, betty, helen, sandra, donna, carol, ruth, sharon, michelle, laura,
     emily, anna, kate, jane, alice, tom, bob, jim, joe, mike, dave, steve, sam, ben, tim, dan, fred,
     henry, harry, larry, gary, eric, adam, alex, amy, ann, emma, ellen, julie, wayne, jose]
+
+# Shared by tense and sentence_type.
+subject_pronouns: [i, you, he, she, it, we, they]
+third_person: [he, she, it]
+noun_determiners: [the, a, an, my, your, his, her, our, their, this, that, these, those]
+perfect_s_before: [been, got, gotten, had, never, always, already, done, seen, gone]   # "he's never gone": has, not is
+first_person: [i, we]
+# Polarity items need a negation or a question: "i do see any of that" fails on grammar whatever the neural data.
+npi_words: [any, anyone, anybody, anything, anymore, ever, yet]
+
+# tense: one verb moved between present and past. Copulas apply anywhere, "if i were" excepted. A lexical verb, "do" or
+# "have" must directly follow a subject pronoun, with no modal, "to" or "do" just before it ("what should i do", "did you
+# go" stay), not after an inverted auxiliary ("have you made"), and not when it shares a subject with a second verb ("i
+# went home and got it"). A sentence with a time phrase only moves toward that time. Left out: verbs whose past looks
+# like the present (read, put, cut, let, hit) and "used to".
+tense_inverted_after: [am, is, are, was, were, have, has, had, "where'd", "what'd", "how'd", "who'd", "why'd", "when'd",
+  time]    # the word before the subject; "it is time we made" is not past either
+tense_irrealis: [if, wish, wished, unless]     # "i wish i had": a past form, not past time
+tense_coordinators: [and, or, but, then]
+tense_eventive: [raised, born, arrested, kidnapped, seized, delivered, accused, reported, thrown, written, elected, given,
+  fed, cooked, grown]   # "was raised" happened once; "is raised" is a different claim. "was tired" shifts cleanly.
+past_time: [yesterday, ago, previously, formerly, last year, last week, last month, last night, last time, last summer,
+  last winter, last weekend, back then]
+present_time: [tomorrow, tonight, nowadays, right now, these days, next week, next year, next month, next time]
+tense_be: {is: was, are: were, am: was, was: is, were: are}
+tense_contractions:     # present -> past; "it's been" (has) is left alone
+  "i'm": "i was"
+  "you're": "you were"
+  "we're": "we were"
+  "they're": "they were"
+  "he's": "he was"
+  "she's": "she was"
+  "it's": "it was"
+  "that's": "that was"
+  "there's": "there was"
+  "what's": "what was"
+tense_blockers: [to, do, does, did, "don't", "doesn't", "didn't", will, would, can, could, should, shall, may, might,
+  must, "won't", "wouldn't", "can't", cannot, "couldn't", "shouldn't", "i'll", "you'll", "we'll", "they'll", "he'll",
+  "she'll", "it'll"]
+tense_verbs:            # base: [past, third person]
+  do: [did, does]
+  have: [had, has]
+  go: [went, goes]
+  get: [got, gets]
+  make: [made, makes]
+  come: [came, comes]
+  take: [took, takes]
+  see: [saw, sees]
+  know: [knew, knows]
+  think: [thought, thinks]
+  say: [said, says]
+  tell: [told, tells]
+  give: [gave, gives]
+  find: [found, finds]
+  feel: [felt, feels]
+  keep: [kept, keeps]
+  leave: [left, leaves]
+  buy: [bought, buys]
+  pay: [paid, pays]
+  mean: [meant, means]
+  want: [wanted, wants]
+  like: [liked, likes]
+  love: [loved, loves]
+  need: [needed, needs]
+  live: [lived, lives]
+  work: [worked, works]
+  look: [looked, looks]
+  try: [tried, tries]
+  start: [started, starts]
+  call: [called, calls]
+  ask: [asked, asks]
+  help: [helped, helps]
+  play: [played, plays]
+  move: [moved, moves]
+  watch: [watched, watches]
+  talk: [talked, talks]
+  walk: [walked, walks]
+  stay: [stayed, stays]
+
+# sentence_type: subject and auxiliary inverted. Only clauses that invert with the words already there: no "do" support
+# and no expanded contractions, so the phonemes are kept. First-person negatives stay out ("don't i think so" changes
+# the claim as well as the act), as do tag questions and sentences with a second clause.
+demonstrative_subjects: [this, that, there]
+inversion_aux: [am, is, are, was, were, will, would, can, could, should, shall, might, must, have, has, had, "don't",
+  "doesn't", "didn't", "isn't", "aren't", "wasn't", "weren't", "haven't", "hasn't", "hadn't", "won't", "wouldn't",
+  "couldn't", "shouldn't", "can't"]
+perfect_aux: [have, has, had, "haven't", "hasn't", "hadn't"]   # invert only before a participle: "i have got", not "i have a dog"
+clause_joiners: [and, but, or, so, because]
+# To a statement: "do", "does", "did" stay out, since "you do like it" adds emphasis as well as changing the order.
+question_aux: [am, is, are, was, were, will, would, can, could, should, shall, have, has, had, "don't",
+  "doesn't", "didn't", "isn't", "aren't", "wasn't", "weren't", "haven't", "hasn't", "hadn't", "won't", "wouldn't",
+  "couldn't", "shouldn't", "can't"]
+
+# antonym: one word replaced by its opposite, one direction each, both listed where both are safe.
+antonyms:
+  sentiment:
+    good: bad
+    bad: good
+    great: terrible
+    terrible: great
+    better: worse
+    worse: better
+    best: worst
+    worst: best
+    happy: sad
+    sad: happy
+    glad: sorry
+    love: hate
+    loves: hates
+    loved: hated
+    hate: love
+    hates: loves
+    hated: loved
+    like: hate
+    likes: hates
+    liked: hated
+    enjoy: hate
+    enjoyed: hated
+    nice: awful
+    awful: nice
+    wonderful: terrible
+    horrible: wonderful
+    beautiful: ugly
+    ugly: beautiful
+    fun: boring
+    boring: fun
+    interesting: boring
+    lucky: unlucky
+    win: lose
+    lose: win
+    won: lost
+  opposite:
+    hot: cold
+    cold: hot
+    warm: cool
+    cool: warm
+    big: small
+    large: small
+    small: big
+    little: big
+    tall: short
+    long: short
+    short: long
+    high: low
+    low: high
+    fast: slow
+    early: late
+    late: early
+    always: never
+    never: always
+    many: few
+    few: many
+    more: less
+    less: more
+    most: least
+    rich: poor
+    poor: rich
+    strong: weak
+    weak: strong
+    easy: hard
+    hard: easy
+    safe: dangerous
+    dangerous: safe
+    clean: dirty
+    dirty: clean
+    old: young
+    young: old
+    "true": "false"
+    "false": "true"
+    alive: dead
+    dead: alive
+    cheap: expensive
+    expensive: cheap
+    full: empty
+    empty: full
+    dark: bright
+    bright: dark
+    wet: dry
+    dry: wet
+    quiet: loud
+    loud: quiet
+    right: wrong
+    wrong: right
+    agree: disagree
+    remember: forget
+    forget: remember
+    started: stopped
+    stopped: started
+    bought: sold
+    sold: bought
+antonym_verbs: [like, likes, liked, love, loves, loved, hate, hates, hated, enjoy, enjoyed, agree, remember, forget,
+  win, lose, won, started, stopped, bought, sold]    # after a subject pronoun only ("i like it", not "just like it")
+# meaning_pair: extra synonyms for common antonym words, so more sentences have a word with both. Used only by these
+# pairs: added to `synonyms` they would also change the paraphrase foils.
+pair_synonyms: {good: fine, great: excellent, bad: poor, hard: difficult, many: numerous}
+antonym_no_degree: [more, most, less, least]   # "more expensive" -> "more cheap" fails on grammar
+antonym_before_noun: {old: new}      # "old car" -> "new car"; "not that old" stays "young"
+antonym_before_plural: {more: fewer}   # "more jobs" -> "fewer jobs"
+plural_nouns: [people, men, women, children]
+antonym_skip_after:     # the word before
+  little: [a]
+  few: [a]
+  long: [as, how, so, year, day, week, month, life, all]
+  old: [how, year, years, month, months, week, weeks, day, days]
+  more: [once, any, "no", and, some]
+  hard: [worked, work, working, works, try, tried, trying]
+  loud: [out]
+  easy: [it]
+  most: [at]
+  many: [how]
+  right: [all, alright]
+  cool: [so]
+antonym_skip_before:    # the word after
+  right: [now, here, there, away, after, back, before, then, "on", up, in, at, down, over, out, "off", next, across, beside,
+    behind, around]
+  good: [morning, night, afternoon, evening, luck]
+  long: [time, ago, island, beach, run]
+  old: [man, lady, fashioned]
+  many: [a, an]
+  short: [of]
+  full: [decision, time, moon, name, price, size, statement]
+  best: [friend, friends]
+  more: [than, or, and]
+  little: [bit]
+  most: [of, part]
+  late: [night]
+  cold: [war]
+  high: [school]
+  dead: [end]
+  hard: [drive]
+
+# concept: one noun replaced by another of its category, same syllable count where possible. Only words that are
+# rarely verbs or parts of names: no "park", "train", "bear", "fish", "hand", "back", "fall", "spring". Categories hold
+# different things that fit the same sentences: no near-synonyms (man / guy, mother / mom), and narrow enough to avoid
+# testing world knowledge (a boat, not a car, for fishing; a son, not a father, in kindergarten).
+concepts:
+  parent: [mother, father]
+  parent_informal: [mom, dad]
+  spouse: [husband, wife]
+  sibling: [sister, brother]
+  child: [son, daughter]
+  grandparent: [grandmother, grandfather]
+  grandparent_informal: [grandma, grandpa]
+  aunt_uncle: [uncle, aunt]
+  adult: [man, woman]
+  young: [boy, girl]
+  pet: [dog, cat, bird, rabbit, mouse]
+  farm_animal: [horse, cow, pig, sheep]
+  wild_animal: [tiger, lion, elephant, monkey]
+  food: [bread, cheese, meat, rice, soup, apple, cake, pizza, chocolate, sandwich, chicken]
+  drink: [milk, coffee, tea, beer, wine]
+  color: [red, blue, green, black, white, yellow, brown, pink, purple]
+  building: [house, school, church, office, hospital, library, restaurant, hotel, museum]
+  room: [kitchen, bedroom, bathroom]
+  job: [doctor, teacher, lawyer, nurse, farmer, engineer, pilot, soldier, judge, policeman]
+  road_vehicle: [car, truck, bus, taxi, motorcycle, bicycle]
+  craft: [plane, boat]
+  body: [nose, knee, shoulder, stomach, finger, tooth, neck]
+  season: [summer, winter]
+  daypart: [morning, evening, night, afternoon]
+concept_skip_before:    # the word after: compounds and names
+  white: [house]
+  green: [bay]
+  high: [school]
+  school: [board, district]
+  church: [hill]
+concept_skip_after:     # the word before: compounds, and fixed phrases with no article
+  school: [high, middle, grad, nursing, law, medical, elementary]
+  night: [at, last, good, to]
+  house: [white]
+  farmer: [potato, corn, dairy, cattle, wheat]
+concept_skip_sentence:  # any of these in the sentence: another sense of the word
+  house: [passed, senate, congress, representatives, speaker, bill]
+concept_need_determiner: [school, church]   # "go to school" has no article, so "go to house" would fail on grammar
 
 # Words a sound-alike foil never writes (the CMU dictionary is broad).
 blocklist: [ass, damn, hell, crap, piss, shit, fuck, bitch, dick, cock, slut, whore, nigger, fag, rape, nazi, sex,

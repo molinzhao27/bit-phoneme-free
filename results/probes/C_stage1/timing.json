@@ -1,0 +1,8 @@
+{
+ "device": "cuda",
+ "extract_min": 0.15,
+ "probe_min": 0.26,
+ "rsa_min": 1.0,
+ "foils_min": 0.39,
+ "peak_gib": 7.0
+}

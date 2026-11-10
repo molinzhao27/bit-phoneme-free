@@ -1,0 +1,125 @@
+{
+ "source": {
+  "kind": "stage2",
+  "checkpoint": "/workspace/probes-foils/checkpoints/stage2/A_ssl_aero-1-audio-diffusion_s42/BEST",
+  "llm": "aero-1-audio-diffusion",
+  "prompt": null,
+  "ablation": null,
+  "seed": 42,
+  "arm": "A"
+ },
+ "encoder": {
+  "dim": 384,
+  "test": {
+   "n_frames": 110147,
+   "accuracy": 0.8155737332837026,
+   "balanced_accuracy": 0.7157320200956437,
+   "log_loss": 0.6634926199913025,
+   "prior_log_loss": 2.678075836826706,
+   "info_bits": 2.906429216386572,
+   "majority": 0.41173159505025103,
+   "accuracy_ci": [
+    0.8088387844175167,
+    0.8226018602371891
+   ],
+   "info_bits_ci": [
+    2.8589460367120445,
+    2.952150407483173
+   ],
+   "n_trials": 713
+  },
+  "val": {
+   "n_frames": 107525,
+   "accuracy": 0.8252406417112299,
+   "balanced_accuracy": 0.7285492142618124,
+   "log_loss": 0.6258951425552368,
+   "prior_log_loss": 2.673840641436483,
+   "info_bits": 2.9545608152468477,
+   "majority": 0.4127226226458963
+  },
+  "n_train_frames": 199948,
+  "seconds": 6.3,
+  "kind": "linear",
+  "l2": 0.0001,
+  "grid": [
+   {
+    "l2": 1e-05,
+    "val_acc": 0.8215763568878174,
+    "val_loss": 0.6951920390129089
+   },
+   {
+    "l2": 0.0001,
+    "val_acc": 0.8252406120300293,
+    "val_loss": 0.6258946061134338
+   },
+   {
+    "l2": 0.001,
+    "val_acc": 0.8190839290618896,
+    "val_loss": 0.6264157891273499
+   },
+   {
+    "l2": 0.01,
+    "val_acc": 0.7986514568328857,
+    "val_loss": 0.72859787940979
+   }
+  ],
+  "n_classes": 40
+ },
+ "projector": {
+  "dim": 1536,
+  "test": {
+   "n_frames": 110147,
+   "accuracy": 0.8066583747174231,
+   "balanced_accuracy": 0.6980301934050613,
+   "log_loss": 0.7410755753517151,
+   "prior_log_loss": 2.678075836826706,
+   "info_bits": 2.794500671430595,
+   "majority": 0.41173159505025103,
+   "accuracy_ci": [
+    0.7998021955311079,
+    0.8135752287565146
+   ],
+   "info_bits_ci": [
+    2.744072715879434,
+    2.843791754688681
+   ],
+   "n_trials": 713
+  },
+  "val": {
+   "n_frames": 107525,
+   "accuracy": 0.8149174610555685,
+   "balanced_accuracy": 0.7080705084811533,
+   "log_loss": 0.7095516324043274,
+   "prior_log_loss": 2.673840641436483,
+   "info_bits": 2.833870012203387,
+   "majority": 0.4127226226458963
+  },
+  "n_train_frames": 199948,
+  "seconds": 10.7,
+  "kind": "linear",
+  "l2": 0.0001,
+  "grid": [
+   {
+    "l2": 1e-05,
+    "val_acc": 0.8124250173568726,
+    "val_loss": 0.830414354801178
+   },
+   {
+    "l2": 0.0001,
+    "val_acc": 0.8149174451828003,
+    "val_loss": 0.709550678730011
+   },
+   {
+    "l2": 0.001,
+    "val_acc": 0.8056265711784363,
+    "val_loss": 0.7173947691917419
+   },
+   {
+    "l2": 0.01,
+    "val_acc": 0.7873610854148865,
+    "val_loss": 0.8080908060073853
+   }
+  ],
+  "n_classes": 40
+ }
+}

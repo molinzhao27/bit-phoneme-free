@@ -471,6 +471,7 @@ def analyse_foils(scores: pd.DataFrame, cfg: dict) -> dict:
                                                                   seed=cfg["seed"])
                 except (KeyError, np.linalg.LinAlgError, ValueError) as err:
                     res[f"type_effects_{null}"] = {"error": str(err)}
+                res[f"meaning_pair_{null}"] = fo.pair_contrast(key, null, cfg["foils"]["n_boot"], cfg["seed"])
             out[f"{scorer}/{name}"] = res
     return out
 
@@ -523,6 +524,11 @@ def summarize(out_dir: Path) -> Path:
 
 # ---------------------------------------------------------------- main
 
+def limit_labels(labels: dict, n: int) -> dict:
+    """The label cache cut to the first n trials per split, as load_t15 cuts the dataset for --limit."""
+    return {split: {k: v[:n] for k, v in fields.items()} for split, fields in labels.items()}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--runs", nargs="*", default=[])
@@ -545,6 +551,8 @@ def main() -> int:
     config = stage1.bit_sentence_config()
     ds = pf.load_t15(config, args.limit)
     labels = pf.load_labels(na.resolve(cfg["labels"]))[0] if {"probe", "rsa"} & set(args.parts) else None
+    if labels and args.limit:
+        labels = limit_labels(labels, args.limit)
     foil_df = None
     if "foils" in args.parts:
         foil_df, manifest = fo.load_foils(na.resolve(cfg["foil_set"]))
@@ -558,6 +566,8 @@ def main() -> int:
         out = args.out / name
         out.mkdir(parents=True, exist_ok=True)
         timing = {"device": str(device)}
+        if device.type == "cuda":
+            torch.cuda.reset_peak_memory_stats(device)
         src = make_source(name, cfg, stage1.bit_sentence_config(), cfg["seed"]).to(device)
         if {"probe", "rsa"} & set(args.parts):
             t = time.time()
@@ -582,6 +592,8 @@ def main() -> int:
             (out / "foils.json").write_text(json.dumps(jsonable({"source": src.info, "foil_set": manifest["dir"],
                                                                  "results": analyse_foils(scores, cfg)}), indent=1))
             timing["foils_min"] = round((time.time() - t) / 60, 2)
+        if device.type == "cuda":
+            timing["peak_gib"] = round(torch.cuda.max_memory_allocated(device) / 2 ** 30, 2)
         (out / "timing.json").write_text(json.dumps(timing, indent=1))
         say(f"{name} done: {timing}")
     summarize(args.out)

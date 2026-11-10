@@ -1,0 +1,93 @@
+# Small classifiers for linguistic levels on frozen encoders (docs/LINGUISTIC_CLASSIFIERS.md). Used by
+# scripts/linguistic_classifiers.py. Labels are rules on the transcript: T15's sentences are lower case with no
+# punctuation, so a question is recognised by its words.
+seed: 0
+batch_size: 16
+labels: data/processed/phoneme_frames      # scripts/prepare_ablations.py labels (the phonemes of every sentence)
+features_dir: data/processed/linguistic_features   # 10-segment pooled features per source and representation
+probes_config: configs/probes.yaml         # the source definitions (scripts/run_probes_foils.py make_source)
+
+sources:                                   # run: its representations
+  ssl: [encoder]                           # never saw a word or a phoneme
+  A_ssl_s42: [encoder]                     # phoneme-trained: the sound-level reference
+  C_stage1: [encoder]                      # trained only on the sentence embedding
+  C_ssl_l14_b1024_s42: [encoder]
+  B_ssl_phonerased_s42: [encoder, ablated]                                 # the AR control and erased features
+  B_ssl_aero-1-audio-diffusion_ownenc-phonerased_s42: [encoder, ablated]   # the diffusion control and erased features
+
+pairs:                                     # label in the report: [control, erased], source/representation
+  AR: [B_ssl_phonerased_s42/encoder, B_ssl_phonerased_s42/ablated]
+  diffusion: [B_ssl_aero-1-audio-diffusion_ownenc-phonerased_s42/encoder,
+              B_ssl_aero-1-audio-diffusion_ownenc-phonerased_s42/ablated]
+
+sound_reference: A_ssl_s42/encoder         # its median sound-level AUC is the classifier's sensitivity check
+
+classifier:
+  n_segments: 10                           # BIT App. L.1's pooling: linear on it also spans the whole-trial mean
+  pca_dim: 256                             # train PCs, whitened
+  l2_grid: [1.0, 10.0, 100.0, 1000.0, 10000.0]   # chosen by matched AUC on val; test is reported
+matching:
+  word_tolerance: 1                        # a pair: same block, word counts within this
+evaluation:
+  n_boot: 2000                             # block bootstrap, the same resamples for every representation
+  min_positive: 25                         # test trials of each class, or the label is reported as too small
+  min_pairs: 50
+
+phoneme_labels:
+  n: 6                                     # the phonemes whose sentence-level rate is nearest target_rate
+  target_rate: 0.25
+  exclude: [40]                            # SIL
+pseudo_categories:
+  n: 30                                    # random groups of content words, the null for leave-words-out; groups may overlap
+  min_word_count: 10                       # train tokens
+  size_words: 15                           # about a real category's size
+
+negation: [not, never, "no", nothing, nobody, none, neither, nor, cannot, "don't", "doesn't", "didn't", "can't",
+  "won't", "wouldn't", "couldn't", "shouldn't", "isn't", "aren't", "wasn't", "weren't", "haven't", "hasn't", "hadn't"]
+
+question:
+  wh: [what, how, why, who, where, when, which]
+  wh_contracted: ["what's", "who's", "how's", "where's", "when's", "why's"]
+  wh_next: [do, does, did, is, are, was, were, can, could, will, would, should, has, have, had, "don't", "doesn't",
+    "didn't", many, much, long, often, old, far, big]    # "when i was young" is a clause, not a question
+  aux: [do, does, did, is, are, was, were, can, could, will, would, should, have, has, had, "don't", "doesn't",
+    "didn't", "isn't", "aren't", "can't", "won't", "wouldn't", "couldn't"]
+  imperative_aux: [do, have]                # "do it", "have a seat": only a pronoun after these makes a question
+  pronouns: [i, you, he, she, we, they]
+  aux_next: [i, you, he, she, it, we, they, the, a, an, my, your, his, her, our, their, this, that, these, those,
+    there, anyone, anybody, someone, somebody, everyone]
+
+tense:                                     # one side only; a sentence with a modal, or with both, is left out
+  past: [was, were, did, "didn't", "wasn't", "weren't", had, "hadn't", went, got, made, came, took, saw, knew, thought,
+    said, told, gave, found, felt, kept, left, bought, paid, meant, wanted, liked, loved, needed, lived, worked, looked,
+    tried, started, called, asked, helped, played, moved, watched, talked, walked, stayed, enjoyed, heard, grew]
+  present: [is, are, am, "isn't", "aren't", "it's", "that's", "there's", "i'm", "you're", "we're", "they're", "he's",
+    "she's", "what's", do, does, "don't", "doesn't", have, has, "haven't", "hasn't", like, likes, want, wants, need,
+    needs, think, thinks, know, knows, love, loves, feel, feels, seems, seem, enjoy, live, lives, work, works, hope]
+  blockers: [will, would, could, should, can, may, might, must, shall, "can't", "won't", "wouldn't", "couldn't",
+    "shouldn't", "i'll", "you'll", "we'll", "they'll", "he'll", "she'll", "it'll", "i'd", "gonna", "going"]
+
+sentiment:                                 # a sentence with both, or with a negator, is left out
+  positive: [good, great, nice, wonderful, enjoy, enjoyed, enjoying, love, loved, fun, happy, pleasure, joy, success,
+    favorite, best, better, interesting, funny, luck, beautiful, excellent, neat, like, liked, comfortable]
+  negative: [bad, awful, wrong, hate, ridiculous, trouble, problem, problems, difficult, terrible, worse, worst, sad,
+    angry, afraid, death, crime, war, fight, punishment, casualties, drug, drugs, tired, noise, hard]
+
+categories:                                # a sentence holding any of these words vs one holding none
+  kin: [family, families, mother, father, parents, husband, wife, daughter, son, brother, sister, baby, children, child,
+    kids]
+  time: [year, years, day, days, week, weeks, month, morning, night, evening, today, weekend, hour, hours, minutes,
+    tomorrow, tonight]
+  place: [home, house, school, city, college, country, store, church, town, room, apartment, state, texas, dallas,
+    outside, building]
+  media: [music, movie, movies, television, show, shows, game, book, books, story, news, newspaper, sports, baseball,
+    football, band, read, reading]
+  money_work: [money, work, job, company, business, pay, paid, credit, dollars, budget, taxes, tax, cost, employees,
+    buy, sell, sold, working, worked]
+  motion: [go, going, went, come, coming, came, walk, walking, run, drive, driving, moved, move, leave, gone, goes]
+  speech_acts: [say, said, tell, told, talk, talking, talked, call, called, says, saying, speak, listen, hear, heard]
+  cognition: [think, thinking, thought, know, knew, knows, believe, understand, remember, guess, mean, decide, decision,
+    decisions, idea, hope, forget]
+  body_state: [hungry, thirsty, tired, cold, comfortable, sick, hurt, pain, sleep, head, hand, heart, eat, drink]
+  praise: [good, great, nice, wonderful, enjoy, enjoyed, enjoying, love, loved, fun, happy, pleasure, joy, success,
+    favorite, best, better, interesting, funny, luck, beautiful, excellent, neat]

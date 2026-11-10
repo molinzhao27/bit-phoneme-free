@@ -1,0 +1,182 @@
+{
+ "source": {
+  "kind": "stage2",
+  "checkpoint": "/workspace/probes-foils/checkpoints/stage2/B_ssl_aero-1-audio-diffusion_ownenc-phonerased_s42/BEST",
+  "llm": "aero-1-audio-diffusion",
+  "prompt": null,
+  "ablation": "phoneme-erasure-aero-diffusion",
+  "seed": 42,
+  "arm": "B"
+ },
+ "encoder": {
+  "dim": 384,
+  "test": {
+   "n_frames": 110147,
+   "accuracy": 0.6308387881649069,
+   "balanced_accuracy": 0.42443726957485256,
+   "log_loss": 1.262810468673706,
+   "prior_log_loss": 2.678075836826706,
+   "info_bits": 2.041796328176226,
+   "majority": 0.41173159505025103,
+   "accuracy_ci": [
+    0.6235522206642989,
+    0.6384943151961661
+   ],
+   "info_bits_ci": [
+    1.9980446539076433,
+    2.086113173773435
+   ],
+   "n_trials": 713
+  },
+  "val": {
+   "n_frames": 107525,
+   "accuracy": 0.6410137177400604,
+   "balanced_accuracy": 0.43605659929466006,
+   "log_loss": 1.220108985900879,
+   "prior_log_loss": 2.673840641436483,
+   "info_bits": 2.097291450224519,
+   "majority": 0.4127226226458963
+  },
+  "n_train_frames": 199948,
+  "seconds": 6.2,
+  "kind": "linear",
+  "l2": 0.0001,
+  "grid": [
+   {
+    "l2": 1e-05,
+    "val_acc": 0.6391908526420593,
+    "val_loss": 1.2340799570083618
+   },
+   {
+    "l2": 0.0001,
+    "val_acc": 0.6410137414932251,
+    "val_loss": 1.2201088666915894
+   },
+   {
+    "l2": 0.001,
+    "val_acc": 0.6373866200447083,
+    "val_loss": 1.242474913597107
+   },
+   {
+    "l2": 0.01,
+    "val_acc": 0.6143315434455872,
+    "val_loss": 1.3693957328796387
+   }
+  ],
+  "n_classes": 40
+ },
+ "ablated": {
+  "dim": 384,
+  "test": {
+   "n_frames": 110147,
+   "accuracy": 0.41173159505025103,
+   "balanced_accuracy": 0.025,
+   "log_loss": 2.6849238872528076,
+   "prior_log_loss": 2.678075836826706,
+   "info_bits": -0.009879648389494481,
+   "majority": 0.41173159505025103,
+   "accuracy_ci": [
+    0.40924763768593747,
+    0.4144737903425741
+   ],
+   "info_bits_ci": [
+    -0.011768389710187078,
+    -0.00792978055210999
+   ],
+   "n_trials": 713
+  },
+  "val": {
+   "n_frames": 107525,
+   "accuracy": 0.4127226226458963,
+   "balanced_accuracy": 0.025,
+   "log_loss": 2.6799707412719727,
+   "prior_log_loss": 2.673840641436483,
+   "info_bits": -0.00884386463281545,
+   "majority": 0.4127226226458963
+  },
+  "n_train_frames": 199948,
+  "seconds": 4.2,
+  "kind": "linear",
+  "l2": 0.01,
+  "grid": [
+   {
+    "l2": 1e-05,
+    "val_acc": 0.4127226173877716,
+    "val_loss": 2.701667308807373
+   },
+   {
+    "l2": 0.0001,
+    "val_acc": 0.4127226173877716,
+    "val_loss": 2.6983749866485596
+   },
+   {
+    "l2": 0.001,
+    "val_acc": 0.4127226173877716,
+    "val_loss": 2.6888999938964844
+   },
+   {
+    "l2": 0.01,
+    "val_acc": 0.4127226173877716,
+    "val_loss": 2.6799702644348145
+   }
+  ],
+  "n_classes": 40
+ },
+ "projector": {
+  "dim": 1536,
+  "test": {
+   "n_frames": 110147,
+   "accuracy": 0.4577791496817889,
+   "balanced_accuracy": 0.10459088526206459,
+   "log_loss": 2.125434398651123,
+   "prior_log_loss": 2.678075836826706,
+   "info_bits": 0.7972930622456581,
+   "majority": 0.41173159505025103,
+   "accuracy_ci": [
+    0.45325711517057754,
+    0.46198656023668544
+   ],
+   "info_bits_ci": [
+    0.7699916717885753,
+    0.821580938737302
+   ],
+   "n_trials": 713
+  },
+  "val": {
+   "n_frames": 107525,
+   "accuracy": 0.46006975122064636,
+   "balanced_accuracy": 0.10190008611764334,
+   "log_loss": 2.1133480072021484,
+   "prior_log_loss": 2.673840641436483,
+   "info_bits": 0.8086199438646658,
+   "majority": 0.4127226226458963
+  },
+  "n_train_frames": 199948,
+  "seconds": 10.2,
+  "kind": "linear",
+  "l2": 0.001,
+  "grid": [
+   {
+    "l2": 1e-05,
+    "val_acc": 0.45846080780029297,
+    "val_loss": 2.1523220539093018
+   },
+   {
+    "l2": 0.0001,
+    "val_acc": 0.46138107776641846,
+    "val_loss": 2.120265007019043
+   },
+   {
+    "l2": 0.001,
+    "val_acc": 0.4600697457790375,
+    "val_loss": 2.1133477687835693
+   },
+   {
+    "l2": 0.01,
+    "val_acc": 0.4371820390224457,
+    "val_loss": 2.229915142059326
+   }
+  ],
+  "n_classes": 40
+ }
+}
