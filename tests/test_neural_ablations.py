@@ -468,6 +468,17 @@ def test_erasure_end_to_end_and_eval_only(world, inter_size):
     assert check["max_abs_cross_cov"]["after"] < 1e-5 * max(1.0, check["max_abs_cross_cov"]["before"])
     eraser = torch.load(world.root / "abl" / "er" / "eraser.pt", weights_only=True)
     assert eraser["encoder_digest"] == info["encoder_digest"] and eraser["n_classes"] == 40
+    # re-check on "another machine" (no refit): the same probes on this machine's features, its own file
+    sha = na.file_digest(world.root / "abl" / "er" / "eraser.pt")
+    re, _ = prep.recheck_eraser(config, ds, labels, lmeta, na.entry("phoneme-erasure"), "cpu", "host1", batch_size=4,
+                                max_train_frames=10_000)
+    assert na.file_digest(world.root / "abl" / "er" / "eraser.pt") == sha  # not refit
+    assert re["recheck"]["tag"] == "host1" and re["recheck"]["eraser_sha256"] == sha
+    assert re["after"]["linear"]["accuracy"] == pytest.approx(check["after"]["linear"]["accuracy"])
+    assert (world.root / "abl" / "er" / "eraser_check_host1.json").exists()
+    with pytest.raises(RuntimeError, match="label cache"):
+        prep.recheck_eraser(config, ds, labels, lmeta | {"sha256": "x"}, na.entry("phoneme-erasure"), "cpu", "t",
+                            batch_size=4)
 
     model, _ = world.build(seed=0, inter_size=inter_size)
     stage2.load_init(model, world.root / "abl" / "B_fake-encoder")
@@ -490,6 +501,153 @@ def test_erasure_end_to_end_and_eval_only(world, inter_size):
     na.apply(wrong, "phoneme-erasure", None, seed=9)
     with pytest.raises(RuntimeError, match="digest"):
         na.verify(wrong)
+
+
+@needs_bit
+@PROJECTORS
+def test_frozen_core_trains_only_the_read_in(world, inter_size):
+    """frozen_core (arm C's frozen Stage 1 encoder vs the frozen SSL core): the read-in trains through the frozen rest
+    of the encoder, which runs in eval mode and is checked unchanged. A full init keeps its read-in; a core-only init
+    (the SSL core) starts it fresh."""
+    from bit_experiments import stage2
+
+    trained, _ = world.build(seed=4, inter_size=inter_size)  # stands in for arm C's Stage 1 encoder
+    full = world.save_ckpt(trained, world.root / "ckpt" / "C")
+    core = world.root / "ckpt" / "core"
+    core.mkdir(parents=True)
+    state = torch.load(full / "encoder.bin", weights_only=True)
+    torch.save({k: v for k, v in state.items() if not k.startswith(na.READ_IN)}, core / "encoder.bin")
+    world.write_registry({"frozen-core-C": {"kind": "frozen_core", "encoder": "ckpt/C"},
+                          "frozen-core-ssl": {"kind": "frozen_core", "encoder": "ckpt/core"},
+                          "frozen-C": {"kind": "frozen", "encoder": "ckpt/C"}})
+    with pytest.raises(RuntimeError, match="not fully loaded"):  # plain `frozen` refuses a core-only init
+        world.write_registry(yaml.safe_load(world.registry.read_text()) | {"frozen-ssl": {"kind": "frozen",
+                                                                                          "encoder": "ckpt/core"}})
+        m, _ = world.build(seed=0, inter_size=inter_size)
+        stage2.load_init(m, core)
+        na.apply(m, "frozen-ssl", core, seed=0)
+    batch = _batch()
+    for name, init, from_init in (("frozen-core-C", full, True), ("frozen-core-ssl", core, False)):
+        model, _ = world.build(seed=0, inter_size=inter_size)
+        stage2.load_init(model, init)
+        enc = model.neural_encoder.encoder
+        start = {k: v.clone() for k, v in enc.state_dict().items()}
+        rep = na.apply(model, name, init, seed=0)
+        assert rep["read_in"]["from_init"] is from_init and rep["encoder_from_init"]
+        trainable = {k for k, p in enc.named_parameters() if p.requires_grad}
+        assert trainable and all(k.startswith(na.READ_IN) for k in trainable)
+        assert rep["trainable_encoder"] == sum(p.numel() for k, p in enc.named_parameters() if k in trainable)
+        model.train()
+        a, _ = _neural_tokens(model, batch)
+        b, _ = _neural_tokens(model, batch)
+        assert torch.equal(a, b)  # eval mode inside (no dropout) even in train mode
+        assert enc.training  # and the encoder's own mode is restored
+        out = model(**batch)
+        out.loss.backward()
+        grads = {k: p.grad for k, p in enc.named_parameters()}
+        assert all(grads[k] is None for k in grads if k not in trainable)
+        assert any(grads[k] is not None and grads[k].abs().sum() > 0 for k in trainable)  # T15's read-in slot
+        assert all(p.grad is not None for p in model.projector.parameters())
+        opt = torch.optim.SGD([p for p in model.parameters() if p.requires_grad], lr=1.0)
+        opt.step()
+        v = na.verify(model)
+        assert v["encoder_at_start_matches"] and v["frozen"] and v["read_in_trainable"] and v["read_in_changed"]
+        now = enc.state_dict()
+        assert all(torch.equal(now[k], start[k]) for k in now if not k.startswith(na.READ_IN))
+        with torch.no_grad():  # a changed core tensor is caught
+            next(p for k, p in enc.named_parameters() if not k.startswith(na.READ_IN)).add_(1.0)
+        with pytest.raises(RuntimeError, match="digest"):
+            na.verify(model)
+    # a read-in loaded only in part is refused
+    partial = world.root / "ckpt" / "partial"
+    partial.mkdir()
+    drop = next(k for k in state if k.startswith(na.READ_IN))
+    torch.save({k: v for k, v in state.items() if k != drop}, partial / "encoder.bin")
+    world.write_registry({"frozen-core-partial": {"kind": "frozen_core", "encoder": "ckpt/partial"}})
+    model, _ = world.build(seed=0, inter_size=inter_size)
+    stage2.load_init(model, partial)
+    with pytest.raises(RuntimeError, match="partly loaded"):
+        na.apply(model, "frozen-core-partial", partial, seed=0)
+
+
+LOOSE_GATE = {"tol_acc": 1.0, "tol_bits": 99.0, "max_distortion": 99.0, "min_before_gain": -1.0}  # random spikes:
+TINY_TRAIN = {"hidden": 16, "adversary_hidden": 16, "adversaries": 1, "rounds": 1, "adversary_epochs": 1,  # plumbing
+              "eraser_epochs": 1, "batch": 64, "probe_epochs": 2, "probe_batch": 64, "holdout_trials": 0.2,  # only
+              "grid": [{"objective": "confusion", "rec_weight": 1.0}, {"objective": "grl", "rec_weight": 1.0}]}
+
+
+@needs_bit
+@PROJECTORS
+def test_adversarial_eraser_end_to_end_and_eval_only(world, inter_size):
+    """prepare_ablations.py adversarial's own function on synthetic trials (gate loosened: random spikes carry no
+    phonemes), then Stage 2: the LLM's neural tokens are projector(E(h)), the eval-only path, the encoder check."""
+    from bit_experiments import adversarial_eraser as ae
+    from bit_experiments import stage1, stage2
+
+    prep = _script("prepare_ablations")
+    config = stage1.bit_sentence_config()
+    arm_a, _ = world.build(seed=1)
+    a_dir = world.save_ckpt(arm_a, world.root / "ckpt" / "armA", (torch.randn(41, 384), torch.randn(41)))
+    b_trained, _ = world.build(seed=4, inter_size=inter_size)
+    run_best = world.root / "checkpoints" / "stage2" / "B_fake" / "BEST"
+    world.save_ckpt(b_trained, run_best)
+    from safetensors.torch import save_file
+
+    save_file({k: v.detach().contiguous() for k, v in stage2.slim_state(b_trained).items()}, str(run_best / stage2.SLIM))
+    monkey_root = prep.ROOT
+    prep.ROOT = world.root
+    try:
+        info = prep.export_encoder(config, "B_fake", world.root / "abl" / "B_fake-encoder")
+    finally:
+        prep.ROOT = monkey_root
+    world.write_registry({
+        "frozen-B": {"kind": "frozen", "encoder": "abl/B_fake-encoder"},
+        "phoneme-adversarial": {"kind": "phoneme_adversarial", "encoder": "abl/B_fake-encoder",
+                                "eraser": "abl/adv/eraser.pt", "context": 1, "train": TINY_TRAIN, "gate": LOOSE_GATE}})
+    ds = {"train": _records(10, 0), "val": _records(6, 1), "test": _records(4, 2)}
+    path, meta = prep.make_labels(config, ds, a_dir, world.root / "labels", "cpu", batch_size=4, sequences=_seqs)
+    labels, lmeta = pf.load_labels(path)
+    rep, ok = prep.make_adversarial_eraser(config, ds, labels, lmeta, na.entry("phoneme-adversarial"), "cpu",
+                                           batch_size=4)
+    assert ok and rep["pass"] and len(rep["grid"]) == 2 and rep["n_holdout_train_trials"] == 2
+    eraser = torch.load(world.root / "abl" / "adv" / "eraser.pt", weights_only=True)
+    assert eraser["encoder_digest"] == info["encoder_digest"] and eraser["labels_sha256"] == lmeta["sha256"]
+    assert eraser["gate_pass"] is True and eraser["context"] == 1 and len(eraser["holdout_train_trials"]) == 2
+    check = json.loads((world.root / "abl" / "adv" / "adversarial_check.json").read_text())
+    assert check["eraser_sha256"] == na.file_digest(world.root / "abl" / "adv" / "eraser.pt")
+
+    model, _ = world.build(seed=0, inter_size=inter_size)
+    stage2.load_init(model, world.root / "abl" / "B_fake-encoder")
+    rng = torch.random.get_rng_state()
+    rep2 = na.apply(model, "phoneme-adversarial", world.root / "abl" / "B_fake-encoder", seed=0)
+    assert torch.equal(rng, torch.random.get_rng_state())  # the global stream continues as without the ablation
+    assert rep2["eraser"]["kind"] == "residual_mlp" and rep2["eraser"]["gate_pass"] is True
+    assert "projector_resized" not in rep2 and rep2["encoder_from_init"]
+    assert not any(p.requires_grad for p in model.neural_ablation.parameters())
+    assert not any(k.startswith("neural_ablation") for k in model.state_dict())  # non-persistent: checkpoints unchanged
+    batch = _batch()
+    model.train()  # the frozen encoder still runs in eval mode
+    enc = model.neural_encoder.encoder
+    enc.eval()
+    h, *_ = enc(batch["spikes"], batch["spikes_mask"], batch["spikes_timestamp"], batch["dataset_name"],
+                force_mask=False)
+    enc.train()
+    expect = model.projector(ae.apply_export(eraser, h))
+    assert torch.allclose(_neural_tokens(model, batch)[0], expect, atol=1e-5)
+
+    ev, _ = world.build(seed=9, inter_size=inter_size)
+    na.apply(ev, "phoneme-adversarial", None, seed=9)
+    stage2.load_model_state(ev, run_best)
+    assert na.verify(ev)["expect_encoder_matches"]
+    wrong, _ = world.build(seed=9, inter_size=inter_size)
+    na.apply(wrong, "phoneme-adversarial", None, seed=9)
+    with pytest.raises(RuntimeError, match="digest"):
+        na.verify(wrong)
+    # an eraser trained for another context is refused
+    world.write_registry({"phoneme-adversarial": {"kind": "phoneme_adversarial", "encoder": "abl/B_fake-encoder",
+                                                  "eraser": "abl/adv/eraser.pt", "context": 2}})
+    with pytest.raises(ValueError, match="context"):
+        na.apply(world.build(seed=0, inter_size=inter_size)[0], "phoneme-adversarial", None, seed=0)
 
 
 @needs_bit
@@ -643,3 +801,14 @@ def test_eraser_pair_with_aero_block_diffusion(world, inter_size):
         na.apply(wrong, "phoneme-erasure", None, seed=9)
         stage2.load_model_state(wrong, d_best)
         na.verify(wrong)
+
+
+@needs_bit
+def test_prepare_ablations_refuses_an_incomplete_dataset(monkeypatch, capsys):
+    prep = _script("prepare_ablations")
+    monkeypatch.setattr(pf, "load_t15", lambda config, limit=None: {"train": _records(3, 0), "val": _records(2, 1),
+                                                                    "test": _records(2, 2)})
+    monkeypatch.setattr(sys, "argv", ["prepare_ablations.py", "labels", "--device", "cpu"])
+    assert prep.main() == 6 and "DATASET INCOMPLETE" in capsys.readouterr().out
+    monkeypatch.setattr(sys, "argv", ["prepare_ablations.py", "labels", "--device", "cpu", "--expect-sizes", "3,2,9"])
+    assert prep.main() == 6

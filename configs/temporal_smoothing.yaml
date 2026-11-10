@@ -1,0 +1,22 @@
+# Temporal-smoothing retraining ablation (docs/TEMPORAL_SMOOTHING.md): `train_stage2.py --temporal-smoothing NAME`.
+# Each entry low-passes the binned T15 input features (20 ms bins) at window_ms and decimates them to one sample per
+# window, before the encoder (src/bit_experiments/temporal_smoothing.py). Defaults: filter boxcar (the window mean),
+# phase random (per trial, seeded by --seed and the trial's identity, fixed across epochs and evaluation), hold 5
+# (each sample fills one NDT patch token, so the encoder's tokens are windows). `tag` goes into the run names.
+
+smooth-300ms:          # proposed first: arms B and C x AR and diffusion (docs/TEMPORAL_SMOOTHING.md §3)
+  tag: smooth300ms
+  window_ms: 300
+
+smooth-1s:             # later sweep point
+  tag: smooth1s
+  window_ms: 1000
+
+smooth-2s:             # later sweep point
+  tag: smooth2s
+  window_ms: 2000
+
+smooth-300ms-gauss:    # configured, not proposed: Gaussian low-pass (FWHM 300 ms) read out at the window centres
+  tag: smooth300msgauss
+  window_ms: 300
+  filter: gaussian

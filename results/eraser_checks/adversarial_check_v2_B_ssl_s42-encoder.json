@@ -1,0 +1,307 @@
+{
+ "context": 2,
+ "n_frames": {
+  "train": 1272316,
+  "train_labelled": 1046365,
+  "probe_train": 118533,
+  "val_a": 50000,
+  "val_b": 50000
+ },
+ "n_trials": {
+  "train": 7265,
+  "holdout": 807,
+  "val_a": 356,
+  "val_b": 357
+ },
+ "settings": {
+  "context": 2,
+  "hidden": 1024,
+  "layers": 2,
+  "adversary_hidden": 1024,
+  "adversary_layers": 2,
+  "adversaries": 3,
+  "rounds": 30,
+  "adversary_epochs": 3,
+  "eraser_epochs": 2,
+  "batch": 4096,
+  "lr": 0.0003,
+  "adversary_lr": 0.001,
+  "adversary_steps": 3,
+  "holdout_trials": 0.1,
+  "probe_epochs": 40,
+  "probe_patience": 4,
+  "probe_batch": 1024,
+  "max_probe_frames": 150000,
+  "max_val_frames": 100000
+ },
+ "gate": {
+  "tol_acc": 0.02,
+  "tol_bits": 0.05,
+  "max_distortion": 0.8,
+  "min_before_gain": 0.05
+ },
+ "grid": [
+  {
+   "objective": "grl",
+   "rec_weight": 1.0,
+   "distortion_val": 0.38598068082438014,
+   "window_mlp_val_a": {
+    "accuracy": 0.4459,
+    "majority": 0.41266,
+    "info_bits": 0.5022274399748682
+   },
+   "window_mlp_val_b": {
+    "accuracy": 0.44952,
+    "majority": 0.41336,
+    "info_bits": 0.5475943772753369
+   },
+   "pass_val_a": false,
+   "train_history": {
+    "round": 30,
+    "adversary_ce_fresh": 0.8633186022440593,
+    "rec": 0.40697047708090395,
+    "erase_loss": 1.8574434906477109,
+    "adversary_ce": 1.9885016263384998,
+    "seconds": 713.2
+   }
+  },
+  {
+   "objective": "grl",
+   "rec_weight": 0.6,
+   "distortion_val": 0.5428009394464349,
+   "window_mlp_val_a": {
+    "accuracy": 0.44142,
+    "majority": 0.41266,
+    "info_bits": 0.4229823060062084
+   },
+   "window_mlp_val_b": {
+    "accuracy": 0.4392,
+    "majority": 0.41336,
+    "info_bits": 0.42919945662956904
+   },
+   "pass_val_a": false,
+   "train_history": {
+    "round": 30,
+    "adversary_ce_fresh": 0.860887626806895,
+    "rec": 0.5877481214702129,
+    "erase_loss": 1.998543321096804,
+    "adversary_ce": 2.1254131181825264,
+    "seconds": 716.4
+   }
+  },
+  {
+   "objective": "grl",
+   "rec_weight": 0.3,
+   "distortion_val": 0.8428980335620966,
+   "window_mlp_val_a": {
+    "accuracy": 0.42508,
+    "majority": 0.41266,
+    "info_bits": 0.22668130831139863
+   },
+   "window_mlp_val_b": {
+    "accuracy": 0.42248,
+    "majority": 0.41336,
+    "info_bits": 0.2062593782120154
+   },
+   "pass_val_a": false,
+   "train_history": {
+    "round": 30,
+    "adversary_ce_fresh": 0.8389590382575989,
+    "rec": 0.8772171653108671,
+    "erase_loss": 2.1417233010870405,
+    "adversary_ce": 2.2532852173123206,
+    "seconds": 715.5
+   }
+  },
+  {
+   "objective": "grl",
+   "rec_weight": 0.1,
+   "distortion_val": 1.3981481963234705,
+   "window_mlp_val_a": {
+    "accuracy": 0.40812,
+    "majority": 0.41266,
+    "info_bits": 0.02437020489953714
+   },
+   "window_mlp_val_b": {
+    "accuracy": 0.40294,
+    "majority": 0.41336,
+    "info_bits": 0.03955762662660016
+   },
+   "pass_val_a": false,
+   "train_history": {
+    "round": 30,
+    "adversary_ce_fresh": 1.7878079811731973,
+    "rec": 1.422838418977335,
+    "erase_loss": 2.4273813019972295,
+    "adversary_ce": 2.484326097959031,
+    "seconds": 712.6
+   }
+  },
+  {
+   "objective": "grl",
+   "rec_weight": 0.03,
+   "distortion_val": 2.1084391150305546,
+   "window_mlp_val_a": {
+    "accuracy": 0.39332,
+    "majority": 0.41266,
+    "info_bits": -0.019515983982332646
+   },
+   "window_mlp_val_b": {
+    "accuracy": 0.39512,
+    "majority": 0.41336,
+    "info_bits": -0.024799657187469737
+   },
+   "pass_val_a": false,
+   "train_history": {
+    "round": 30,
+    "adversary_ce_fresh": 1.8884734710057574,
+    "rec": 2.1992128542624414,
+    "erase_loss": 2.5260595015715808,
+    "adversary_ce": 2.5639948418829586,
+    "seconds": 710.3
+   }
+  }
+ ],
+ "before": {
+  "window_mlp": {
+   "n_frames": 50000,
+   "accuracy": 0.67626,
+   "balanced_accuracy": 0.4508922243774062,
+   "log_loss": 1.1045209169387817,
+   "prior_log_loss": 2.6689054252735858,
+   "info_bits": 2.256929772218141,
+   "majority": 0.41336,
+   "accuracy_ci": [
+    0.6663469641665589,
+    0.6862827182283274
+   ],
+   "info_bits_ci": [
+    2.1902298367172643,
+    2.3220350761165762
+   ],
+   "n_trials": 357,
+   "kind": "mlp",
+   "val_loss": 1.1605968475341797,
+   "n_classes": 40
+  },
+  "window_linear": {
+   "n_frames": 50000,
+   "accuracy": 0.64714,
+   "balanced_accuracy": 0.4256306665296014,
+   "log_loss": 1.2155117988586426,
+   "prior_log_loss": 2.6689054252735858,
+   "info_bits": 2.096803777288465,
+   "majority": 0.41336,
+   "accuracy_ci": [
+    0.6373178345064799,
+    0.6567339164799071
+   ],
+   "info_bits_ci": [
+    2.0330603635021305,
+    2.1567372127871316
+   ],
+   "n_trials": 357,
+   "kind": "linear",
+   "l2": 0.001,
+   "grid": [
+    {
+     "l2": 1e-05,
+     "val_acc": 0.6037200093269348,
+     "val_loss": 1.8846182823181152
+    },
+    {
+     "l2": 0.0001,
+     "val_acc": 0.6274600028991699,
+     "val_loss": 1.4450032711029053
+    },
+    {
+     "l2": 0.001,
+     "val_acc": 0.6392999887466431,
+     "val_loss": 1.2553744316101074
+    },
+    {
+     "l2": 0.01,
+     "val_acc": 0.6335200071334839,
+     "val_loss": 1.2555872201919556
+    }
+   ],
+   "n_classes": 40
+  },
+  "frame_linear": {
+   "n_frames": 50000,
+   "accuracy": 0.62994,
+   "balanced_accuracy": 0.39051529301895965,
+   "log_loss": 1.2715708017349243,
+   "prior_log_loss": 2.6689054252735858,
+   "info_bits": 2.0159277318416735,
+   "majority": 0.41336,
+   "accuracy_ci": [
+    0.6202726682921033,
+    0.639114532077188
+   ],
+   "info_bits_ci": [
+    1.9592133023637945,
+    2.067065094582149
+   ],
+   "n_trials": 357,
+   "kind": "linear",
+   "l2": 0.001,
+   "grid": [
+    {
+     "l2": 1e-05,
+     "val_acc": 0.6050999760627747,
+     "val_loss": 1.5069795846939087
+    },
+    {
+     "l2": 0.0001,
+     "val_acc": 0.6145399808883667,
+     "val_loss": 1.3844457864761353
+    },
+    {
+     "l2": 0.001,
+     "val_acc": 0.6212999820709229,
+     "val_loss": 1.313132643699646
+    },
+    {
+     "l2": 0.01,
+     "val_acc": 0.6059799790382385,
+     "val_loss": 1.3858352899551392
+    }
+   ],
+   "n_classes": 40
+  },
+  "frame_mlp": {
+   "n_frames": 50000,
+   "accuracy": 0.66792,
+   "balanced_accuracy": 0.45712283107330054,
+   "log_loss": 1.1163153648376465,
+   "prior_log_loss": 2.6689054252735858,
+   "info_bits": 2.2399139807244257,
+   "majority": 0.41336,
+   "accuracy_ci": [
+    0.6583767545061795,
+    0.6777136300595266
+   ],
+   "info_bits_ci": [
+    2.179810660246323,
+    2.2965544523255876
+   ],
+   "n_trials": 357,
+   "kind": "mlp",
+   "val_loss": 1.1628459692001343,
+   "n_classes": 40
+  },
+  "distortion_val": 0.0
+ },
+ "seconds": 3587.9,
+ "chosen": null,
+ "pass": false,
+ "why": "no grid setting passed the gate on val half A",
+ "encoder": "checkpoints/ablations/B_ssl_s42-encoder",
+ "encoder_digest": "7a3d8999bfbcaad3626f00a669cc2c09fe452a2ef533048de04e0ad4f4642db9",
+ "labels_sha256": "f4c4b15b8510d3cab154f50e5f48cd5b6e1f981e6f1dc77b7cece4511f96210a",
+ "device": "cuda",
+ "autocast": "torch.bfloat16",
+ "seed": 0,
+ "n_holdout_train_trials": 807
+}

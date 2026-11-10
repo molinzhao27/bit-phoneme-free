@@ -32,3 +32,90 @@ phoneme-erasure-aero-diffusion:   # (b) at decode time only, on B_ssl_aero-1-aud
   offsets: [0]
 frozen-evalonly:              # --eval-only only, any trained checkpoint: the encoder runs through the ablation hook
   kind: frozen                # (eval mode, no_grad) and nothing else changes; must reproduce the run's own summary.json
+phoneme-adversarial:          # (b, non-linear) the same frozen encoder, then a fixed residual-MLP eraser trained against
+  kind: phoneme_adversarial   # contextual phoneme adversaries (prepare_ablations.py adversarial; RETRAINING_ABLATIONS.md §10)
+  encoder: checkpoints/ablations/B_ssl_s42-encoder
+  eraser: checkpoints/ablations/phoneme-adversarial/eraser.pt
+  context: 2                  # the adversaries and the gate's fresh probe read tokens t-2..t+2 (5 x 100 ms)
+  train:                      # bit_experiments.adversarial_eraser.DEFAULTS, written out (seeded with --seed)
+    hidden: 1024              # the eraser: residual MLP, 2 hidden layers of 1024 (GELU), last layer zero-init
+    layers: 2
+    adversary_hidden: 1024    # each adversary (and the gate probe): 2 hidden layers of 1024 on the 5-token window
+    adversary_layers: 2
+    adversaries: 3            # a fresh ensemble per round
+    rounds: 10
+    adversary_epochs: 3       # per round: the fresh ensemble first trains on the current eraser's outputs
+    eraser_epochs: 2          # then the eraser trains against it (epochs = passes over the labelled train frames)
+    adversary_steps: 3        # adversary steps per eraser step
+    lr: 3.0e-4                # the eraser's (below the adversaries': they stay ahead)
+    adversary_lr: 1.0e-3
+    batch: 4096
+    grid:                     # every setting is trained; the least-distorting one that passes on val half A is kept
+      - {objective: confusion, rec_weight: 3.0}
+      - {objective: confusion, rec_weight: 1.0}
+      - {objective: confusion, rec_weight: 0.3}
+      - {objective: confusion, rec_weight: 0.1}
+      - {objective: grl, rec_weight: 1.0}
+      - {objective: grl, rec_weight: 0.3}
+    holdout_trials: 0.1       # of the train split, never seen by the eraser: the gate's probes train on them
+    probe_epochs: 40
+    probe_patience: 4
+    probe_batch: 1024
+    max_probe_frames: 150000
+    max_val_frames: 100000
+  gate:                       # on val half B, the fresh window MLP probe: accuracy <= majority + tol_acc and
+    tol_acc: 0.02             # information <= tol_bits, at distortion (variance removed) <= max_distortion;
+    tol_bits: 0.05            # and the same probe on the unerased features beats majority by min_before_gain
+    max_distortion: 0.8
+    min_before_gain: 0.05
+frozen-B-diffusion:           # own-encoder check (2026-10-29): B_ssl_aero-1-audio-diffusion_s42's trained encoder, frozen,
+  kind: frozen                # no eraser (the diffusion control on B_ssl_s42's encoder memorised)
+  encoder: checkpoints/ablations/B_ssl_aero-1-audio-diffusion_s42-encoder
+phoneme-adversarial-v2:       # stronger search (2026-10-29): phoneme-adversarial failed its gate on this encoder (best: GRL,
+  kind: phoneme_adversarial   # rec 0.3, fresh probe 47.1% vs majority 41.3% at distortion 0.92, still falling at round 10;
+  encoder: checkpoints/ablations/B_ssl_s42-encoder   # confusion stuck at 56-57%). GRL only, 30 rounds, lower rec
+  eraser: checkpoints/ablations/phoneme-adversarial-v2/eraser.pt   # weights; everything else and the gate unchanged
+  context: 2
+  train: &adversarial_v2_train
+    hidden: 1024
+    layers: 2
+    adversary_hidden: 1024
+    adversary_layers: 2
+    adversaries: 3
+    rounds: 30                # was 10
+    adversary_epochs: 3
+    eraser_epochs: 2
+    adversary_steps: 3
+    lr: 3.0e-4
+    adversary_lr: 1.0e-3
+    batch: 4096
+    grid:                     # was 4 confusion settings + GRL 1.0 / 0.3; distortion rises as rec_weight falls (GRL 1.0: 0.32,
+      - {objective: grl, rec_weight: 1.0}    # 0.3: 0.92 at 10 rounds), so 1.0 / 0.6 can meet max_distortion; 0.1 / 0.03
+      - {objective: grl, rec_weight: 0.6}    # show whether a fresh probe can be pushed to majority at all
+      - {objective: grl, rec_weight: 0.3}
+      - {objective: grl, rec_weight: 0.1}
+      - {objective: grl, rec_weight: 0.03}
+    holdout_trials: 0.1
+    probe_epochs: 40
+    probe_patience: 4
+    probe_batch: 1024
+    max_probe_frames: 150000
+    max_val_frames: 100000
+  gate: &adversarial_v2_gate  # the same gate as phoneme-adversarial
+    tol_acc: 0.02
+    tol_bits: 0.05
+    max_distortion: 0.8
+    min_before_gain: 0.05
+phoneme-adversarial-v2-aero-diffusion:   # the same search on B_ssl_aero-1-audio-diffusion_s42's encoder (the diffusion
+  kind: phoneme_adversarial              # pair's, since 2026-10-29)
+  encoder: checkpoints/ablations/B_ssl_aero-1-audio-diffusion_s42-encoder
+  eraser: checkpoints/ablations/phoneme-adversarial-v2-aero-diffusion/eraser.pt
+  context: 2
+  train: *adversarial_v2_train
+  gate: *adversarial_v2_gate
+frozen-core-C:                # arm C (docs/ARM_C.md): its Stage 1 encoder (contrastive alignment to Aero's layer-14 sentence
+  kind: frozen_core           # states), frozen except the read-in, so word loss can't put phonemes back; its projector
+  encoder: checkpoints/stage1/C_l14_b1024_s42/best   # starts from Stage 1's, as arm C's does
+frozen-core-ssl:              # its control: the SSL core, frozen except a fresh read-in and projector (arm B's start)
+  kind: frozen_core
+  encoder: checkpoints/ssl_human/BEST_core

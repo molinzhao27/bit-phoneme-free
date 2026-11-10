@@ -1,0 +1,397 @@
+{
+ "args": {
+  "name": "B_ssl_aero-1-audio-diffusion_s42_evalonly-smooth1s",
+  "arm": "B",
+  "init": "none",
+  "eval_only": "/workspace/KunzDecoder/checkpoints/stage2/B_ssl_aero-1-audio-diffusion_s42/BEST",
+  "seed": 42,
+  "epochs": null,
+  "eval_every": 5,
+  "label_fraction": 1.0,
+  "limit": null,
+  "null_decodings": [
+   "greedy"
+  ],
+  "no_train": false,
+  "llm": "aero-1-audio-diffusion",
+  "prompt": null,
+  "ablation": null,
+  "temporal_smoothing": "smooth-1s"
+ },
+ "init_report": {
+  "init": null
+ },
+ "padding": {
+  "smoothing": "pad-masked",
+  "smoothing_taps": 13,
+  "noise": false,
+  "merge": "packed"
+ },
+ "n": {
+  "train": 8072,
+  "val": 713,
+  "test": 713
+ },
+ "n_seen": {
+  "val": 81,
+  "test": 81
+ },
+ "config": {
+  "seed": 42,
+  "savestring": "B_ssl_aero-1-audio-diffusion_s42_evalonly-smooth1s",
+  "wandb_project": "bci",
+  "log_to_wandb": false,
+  "verbosity": 0,
+  "dirs": {
+   "checkpoint_dir": "/workspace/smoothing-check/checkpoints/stage2",
+   "log_dir": "/workspace/KunzDecoder/logs/bit",
+   "data_dir": "/workspace/KunzDecoder/data/raw"
+  },
+  "training": {
+   "num_epochs": 150,
+   "train_batch_size": 8,
+   "test_batch_size": 8,
+   "shuffle_test_dataloader": false,
+   "save_every": null,
+   "eval_every": 5,
+   "drop_last_test_dataloader": false,
+   "drop_last_train_dataloader": false,
+   "mixed_precision": "bf16"
+  },
+  "model": {
+   "model_class": "BCI_DiffusionLLM",
+   "from_pt": null,
+   "projector": {
+    "stacking": 1,
+    "inter_size": 1024,
+    "embed_size": 768,
+    "bias": true,
+    "act": "relu"
+   },
+   "encoder": {
+    "model_class": "NDT",
+    "encoder": {
+     "from_pt": null,
+     "context": {
+      "forward": -1,
+      "backward": -1
+     },
+     "smooth_and_noise": {
+      "noise": true,
+      "smooth_sd": 2,
+      "white_noise_sd": 0.2,
+      "constant_offset_sd": 0.05
+     },
+     "embedder": {
+      "stitch": true,
+      "patch_size": 5,
+      "masker": {
+       "active": false,
+       "ratio": 0.0,
+       "expand_prob": 1.0,
+       "max_timespan": 15
+      },
+      "max_F": 2500,
+      "max_channels": 512,
+      "input_dim": 256,
+      "pos": false,
+      "act": "softsign",
+      "bias": true,
+      "dropout": 0.2
+     },
+     "transformer": {
+      "n_layers": 7,
+      "hidden_size": 384,
+      "use_rope": true,
+      "rope_theta": 10000.0,
+      "n_heads": 6,
+      "attention_bias": true,
+      "act": "gelu",
+      "inter_size": 512,
+      "mlp_bias": true,
+      "dropout": 0.4,
+      "fixup_init": true
+     },
+     "factors": {
+      "active": false,
+      "size": 384,
+      "act": "relu",
+      "bias": true,
+      "dropout": 0.0,
+      "fixup_init": false,
+      "init_range": 0.1
+     }
+    },
+    "decoder": {
+     "from_pt": null
+    }
+   }
+  },
+  "data": {
+   "dataset_class": "sl",
+   "hf_dataset_name": null,
+   "json_dataset_name": null,
+   "train_name": "train",
+   "test_name": "test",
+   "train_len": null,
+   "test_len": null,
+   "dataset": {
+    "zscore_day": false,
+    "zscore_block": false,
+    "day_idxs": null,
+    "area_start": 0,
+    "area_end": 256,
+    "features": [
+     "tx1",
+     "spikePow"
+    ],
+    "data_dir": "/workspace/KunzDecoder/data/raw/brandman_2024_text"
+   },
+   "tokenizer_path": "/workspace/smoothing-check/checkpoints/hf/Aero-1-Audio",
+   "prompt": "<|neural_activity|>#<|/neural_activity|> decode the above neural activity into an English sentence:",
+   "val_name": "val",
+   "val_len": null
+  },
+  "method": {
+   "model_kwargs": {
+    "method_name": "endtoend",
+    "load_ndt_from_pt": null,
+    "llm_path": "/workspace/smoothing-check/checkpoints/hf/Aero-1-Audio",
+    "project_to_audio": false,
+    "freeze_llm": false,
+    "freeze_ndt": false,
+    "use_contrastive": true,
+    "lora": {
+     "r": 8,
+     "alpha": 32,
+     "dropout": 0.2,
+     "target_modules": [
+      "q_proj",
+      "v_proj",
+      "k_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+     ],
+     "modules_to_save": []
+    },
+    "vocab_size": 41,
+    "blank_id": 0,
+    "zero_infinity": true,
+    "diffusion_sampler": {
+     "block_size": 32,
+     "small_block_size": 8,
+     "threshold": 0.9,
+     "mask_id": 151665
+    }
+   },
+   "dataset_kwargs": {
+    "dataset_name": "brandman_2024_text",
+    "targets_name": "labels",
+    "batch_size": 1
+   },
+   "dataloader_kwargs": {
+    "pad_dict": {
+     "spikes": [
+      {
+       "dim": 0,
+       "side": "right",
+       "value": -100,
+       "truncate": null,
+       "min_length": null,
+       "max_length": null
+      }
+     ],
+     "spikes_mask": [
+      {
+       "dim": 0,
+       "side": "right",
+       "value": 0,
+       "truncate": null,
+       "min_length": null,
+       "max_length": null
+      }
+     ],
+     "spikes_timestamp": [
+      {
+       "dim": 0,
+       "side": "right",
+       "value": 0,
+       "truncate": null,
+       "min_length": null,
+       "max_length": null
+      }
+     ],
+     "targets": [
+      {
+       "dim": 0,
+       "side": "right",
+       "value": -100,
+       "truncate": null,
+       "min_length": null,
+       "max_length": null
+      }
+     ],
+     "targets_mask": [
+      {
+       "dim": 0,
+       "side": "right",
+       "value": 0,
+       "truncate": null,
+       "min_length": null,
+       "max_length": null
+      }
+     ],
+     "input_ids": [
+      {
+       "dim": 0,
+       "side": "right",
+       "value": 0,
+       "truncate": null,
+       "min_length": null,
+       "max_length": null
+      }
+     ],
+     "attention_mask": [
+      {
+       "dim": 0,
+       "side": "right",
+       "value": 0,
+       "truncate": null,
+       "min_length": null,
+       "max_length": null
+      }
+     ]
+    }
+   },
+   "metric_kwargs": {
+    "metric_name": "WER",
+    "n_print": 0,
+    "n_beams": 1
+   }
+  },
+  "optimizer": {
+   "gradient_accumulation_steps": 1,
+   "lr": 5e-05,
+   "wd": 1e-05,
+   "eps": 1e-08,
+   "scheduler": "cosine",
+   "warmup_pct": 0.0,
+   "gamma": 0.95,
+   "div_factor": 25
+  },
+  "wandb_entity": null
+ },
+ "torch": "2.7.1+cu128",
+ "temporal_smoothing": {
+  "name": "smooth-1s",
+  "entry": {
+   "bin_ms": 20,
+   "filter": "boxcar",
+   "phase": "random",
+   "hold": 5,
+   "tag": "smooth1s",
+   "window_ms": 1000,
+   "name": "smooth-1s"
+  },
+  "window_bins": 50,
+  "seed": 42,
+  "patch_size": 5,
+  "windows_per_token": 1.0,
+  "splits": {
+   "train": {
+    "n_trials": 8072,
+    "bins_before": {
+     "mean": 874.8405599603568,
+     "median": 836.0,
+     "min": 138,
+     "max": 2475
+    },
+    "samples_after": {
+     "mean": 92.40275024777007,
+     "median": 90.0,
+     "min": 15,
+     "max": 255
+    },
+    "encoder_tokens_before": {
+     "mean": 175.36669970267593,
+     "median": 168.0,
+     "min": 28,
+     "max": 495
+    },
+    "encoder_tokens_after": {
+     "mean": 18.480550049554015,
+     "median": 18.0,
+     "min": 3,
+     "max": 51
+    },
+    "digest": "bfd457932e2d525cd92cb2e279176f4605d6ad623fb7e737060f6a4239c04ac8"
+   },
+   "val": {
+    "n_trials": 713,
+    "bins_before": {
+     "mean": 905.4165497896213,
+     "median": 880.0,
+     "min": 297,
+     "max": 2169
+    },
+    "samples_after": {
+     "mean": 95.47685834502104,
+     "median": 90.0,
+     "min": 35,
+     "max": 220
+    },
+    "encoder_tokens_before": {
+     "mean": 181.507713884993,
+     "median": 176.0,
+     "min": 60,
+     "max": 434
+    },
+    "encoder_tokens_after": {
+     "mean": 19.09537166900421,
+     "median": 18.0,
+     "min": 7,
+     "max": 44
+    },
+    "digest": "bc8d1c5bae50f1cb0fd7db249575294e911009ffe93deb59f49b8788f7712fbf"
+   },
+   "test": {
+    "n_trials": 713,
+    "bins_before": {
+     "mean": 938.8401122019635,
+     "median": 903.0,
+     "min": 334,
+     "max": 2382
+    },
+    "samples_after": {
+     "mean": 98.73772791023843,
+     "median": 95.0,
+     "min": 40,
+     "max": 245
+    },
+    "encoder_tokens_before": {
+     "mean": 188.1570827489481,
+     "median": 181.0,
+     "min": 67,
+     "max": 477
+    },
+    "encoder_tokens_after": {
+     "mean": 19.747545582047685,
+     "median": 19.0,
+     "min": 8,
+     "max": 49
+    },
+    "digest": "655fd72a8707153b423216131addd21f4efb39a85f0d5ea311ac1280d879335e"
+   }
+  }
+ },
+ "eval_checkpoint": {
+  "dir": "/workspace/KunzDecoder/checkpoints/stage2/B_ssl_aero-1-audio-diffusion_s42/BEST",
+  "load": {
+   "file": "slim.safetensors",
+   "missing_base_llm": 339,
+   "unexpected": 0
+  }
+ }
+}

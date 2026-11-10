@@ -1,0 +1,36 @@
+# The articulation-residual check (docs/ARTICULATION_RESIDUAL.md). Used by scripts/articulation_residual.py.
+seed: 0
+labels: data/processed/phoneme_frames            # prepare_ablations.py labels: one phoneme label per 5-bin patch
+linguistic_config: configs/linguistic_classifiers.yaml   # the pooled classifiers (labels, matching, evaluation)
+folds: 3                                         # cross-fitting folds of the train trials, by sentence
+
+encoding:                                        # per-bin Gaussian mean and log-variance from the patch labels
+  hidden: 256
+  kernel: 3
+  dilations: [1, 2, 4, 3]                        # receptive field ±(1 + 2 + 4 + 3) = ±10 patches = ±1 s
+  dropout: 0.1
+  logvar_range: [-6.0, 4.0]
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  batch_trials: 32
+  max_epochs: 30
+  patience: 3                                    # epochs without a better val NLL
+
+readers:                                         # fresh phoneme readers: linear and conv, over bins around a patch
+  radius_bins: 25                                # ±500 ms around the patch's centre bin, inside the model's ±1 s
+  conv_layers: [[5, 1], [5, 2], [5, 4], [5, 4], [7, 1]]   # (kernel, dilation): ±(2 + 4 + 8 + 8 + 3) = ±25 bins
+  hidden: 256
+  dropout: 0.1
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  batch_trials: 32
+  max_epochs: 30
+  patience: 3
+  n_boot: 1000
+
+rule:                                            # fixed before any result (docs/ARTICULATION_RESIDUAL.md §3)
+  max_rounds: 3
+  sensitivity_pp: 0.10                           # input: each reader beats the majority rate by at least this
+  tol_acc: 0.02                                  # at chance: accuracy <= majority + tol_acc, for both readers
+  tol_bits: 0.05                                 # and information <= tol_bits per patch (the adversarial gate's)
+  words_ci_above: 0.5                            # words readable: the random word groups' mean plain AUC, CI lower bound

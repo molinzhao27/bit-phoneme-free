@@ -1,0 +1,33 @@
+speech frames 63147 majority 0.08359858742299714
+LDA held-out accuracy, 39 phonemes, speech frames, by number of top PCs kept (balanced in brackets)
+                   2           3           5          10          20          50         100         200         384
+Arm A    10.1 ( 3.7) 12.8 ( 5.7) 24.0 (13.3) 45.8 (34.7) 65.8 (58.9) 72.7 (71.8) 73.4 (72.9) 74.0 (73.0) 74.4 (73.2)
+B AR      9.9 ( 4.3) 14.4 ( 7.9) 21.7 (13.9) 31.5 (24.5) 38.3 (33.3) 41.5 (38.8) 43.3 (40.5) 43.7 (40.8) 44.6 (41.1)
+B diff    9.3 ( 4.2) 12.1 ( 6.4) 19.6 (12.2) 27.8 (21.5) 36.2 (31.7) 42.2 (38.4) 44.1 (40.2) 45.1 (41.6) 45.4 (41.1)
+
+Share of between-phoneme variance inside the top-k PCs (speech frames, all val)
+              2      3      5     10     20     50    100    200    384
+Arm A       3.7   10.1   25.3   49.6   78.4   98.5   99.6   99.9  100.0
+B AR       15.4   30.1   51.4   78.4   93.2   98.4   99.4   99.9  100.0
+B diff     16.5   29.5   48.9   71.6   90.7   97.8   99.2   99.8  100.0
+
+Discriminant strength: eigenvalues of Sw^-1 Sb (train half), then held-out variance ratio on the top axes
+Arm A    train top 1,2,3,10,38: 3.955 3.161 2.656 1.322 0.204   held-out: 4.044 2.961 2.454 1.184 0.136   sum train 39.56 held-out 35.17
+B AR     train top 1,2,3,10,38: 1.542 1.199 1.066 0.384 0.030   held-out: 1.220 1.013 0.971 0.279 0.014   sum train 11.75 held-out 8.19
+B diff   train top 1,2,3,10,38: 1.358 1.201 1.013 0.367 0.029   held-out: 1.110 1.071 0.908 0.279 0.016   sum train 10.64 held-out 7.50
+
+LDA held-out accuracy at label lag L (the frame t is scored against the label at t + L), speech frames, all PCs
+            -8    -6    -4    -3    -2    -1     0     1     2     3     4     6     8
+Arm A     45.6  53.7  60.7  64.2  67.3  70.6  74.4  70.9  66.6  62.7  58.7  50.1  42.9
+B AR      31.5  36.5  40.6  41.9  43.2  44.0  44.6  44.7  43.9  43.0  41.7  37.8  33.1
+B diff    28.9  34.7  39.7  42.0  43.6  44.7  45.4  45.1  44.5  43.5  42.2  39.7  36.3
+
+Frame-to-frame change: lag-1 autocorrelation averaged over feature variance, and share of variance slower than a phoneme
+Arm A lag-1 0.872 lag-3 0.5
+B AR lag-1 0.963 lag-3 0.839
+B diff lag-1 0.96 lag-3 0.838
+
+           R2 own  +-200ms     +-1s  | LDA acc:   plain  -trial   hp 2s   hp 1s  5frames
+Arm A        25.4     39.1     50.0  |             74.4    73.0    66.8    61.4     76.1
+B AR         11.7     17.5     24.5  |             44.6    44.7    39.5    33.4     46.5
+B diff        9.5     14.2     20.9  |             45.4    44.5    37.2    29.0     47.8

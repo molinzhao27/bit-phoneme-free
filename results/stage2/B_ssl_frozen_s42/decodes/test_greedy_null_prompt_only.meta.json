@@ -1,0 +1,14 @@
+{
+ "model": "stage2 B_ssl_frozen_s42",
+ "arm": "B",
+ "seed": 42,
+ "split": "brandman_2024_text:test",
+ "decoding": "greedy",
+ "condition": "null_prompt_only",
+ "init": "/workspace/eraser-diffusion/checkpoints/ablations/B_ssl_s42-encoder",
+ "checkpoint": "/workspace/eraser-diffusion/checkpoints/stage2/B_ssl_frozen_s42/BEST",
+ "label_fraction": 1.0,
+ "llm": "aero-1-audio",
+ "prompt": "<|neural_activity|>#<|/neural_activity|> decode the above neural activity into an English sentence:",
+ "ablation": "frozen-B"
+}

@@ -1,0 +1,34 @@
+{
+ "step": "frozen",
+ "name": "B_ssl_aero-1-audio-diffusion_ownenc-frozen_s42",
+ "args": [
+  "--name",
+  "B_ssl_aero-1-audio-diffusion_ownenc-frozen_s42",
+  "--arm",
+  "B",
+  "--seed",
+  "42",
+  "--init",
+  "checkpoints/ablations/B_ssl_aero-1-audio-diffusion_s42-encoder",
+  "--ablation",
+  "frozen-B-diffusion",
+  "--llm",
+  "aero-1-audio-diffusion"
+ ],
+ "start": "2026-10-30T10:19:27Z",
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+ "code_md5": {
+  "scripts/train_stage2.py": "75918b2d3390177d2983d8e68222496e",
+  "src/bit_experiments/neural_ablations.py": "a11854d70af2240a2e1cb8dc34b58d1c",
+  "configs/ablations.yaml": "f2eefab388246cca92dfb3574970a4cd"
+ },
+ "encoder": "checkpoints/ablations/B_ssl_aero-1-audio-diffusion_s42-encoder",
+ "encoder_digest": "f1d12ae5d8c4c55db70d41bca50d91413353db30c238640b50bf5e6ebdf2dfed",
+ "eraser_sha256": null,
+ "guard": "ok",
+ "trainable": 14262529,
+ "epoch5_wer": 0.27358288770053474,
+ "rc": 0,
+ "outcome": "finished",
+ "end": "2026-10-31T16:22:28Z"
+}

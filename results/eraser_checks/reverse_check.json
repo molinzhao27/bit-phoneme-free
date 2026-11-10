@@ -1,0 +1,66 @@
+{
+ "step": "reverse",
+ "name": "B_ssl_frozendiffenc-check_s42",
+ "args": [
+  "--name",
+  "B_ssl_frozendiffenc-check_s42",
+  "--arm",
+  "B",
+  "--seed",
+  "42",
+  "--init",
+  "checkpoints/ablations/B_ssl_aero-1-audio-diffusion_s42-encoder",
+  "--ablation",
+  "frozen-B-diffusion"
+ ],
+ "start": "2026-10-30T08:02:50Z",
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+ "code_md5": {
+  "scripts/train_stage2.py": "75918b2d3390177d2983d8e68222496e",
+  "src/bit_experiments/neural_ablations.py": "a11854d70af2240a2e1cb8dc34b58d1c",
+  "configs/ablations.yaml": "f2eefab388246cca92dfb3574970a4cd"
+ },
+ "encoder": "checkpoints/ablations/B_ssl_aero-1-audio-diffusion_s42-encoder",
+ "encoder_digest": "f1d12ae5d8c4c55db70d41bca50d91413353db30c238640b50bf5e6ebdf2dfed",
+ "eraser_sha256": null,
+ "rule": {
+  "readable_at_or_below": 0.55,
+  "not_readable_at_or_above": 0.75,
+  "collapse_val_loss": 2.5
+ },
+ "reference": {
+  "ar_own_frozen": {
+   "5": [
+    0.3219,
+    0.891
+   ],
+   "10": [
+    0.3114,
+    0.937
+   ]
+  },
+  "ar_joint": {
+   "5": [
+    0.4424,
+    1.1625
+   ],
+   "10": [
+    0.3983,
+    1.1235
+   ]
+  }
+ },
+ "guard": "ok",
+ "trainable": 16228609,
+ "evals": {
+  "5": {
+   "val_wer": 0.3172192513368984,
+   "val_loss": 0.981538747221116,
+   "minutes": 15.56
+  }
+ },
+ "verdict": "readable (one-way)",
+ "rc": 0,
+ "outcome": "stopped as planned at epoch 5: val WER 31.7%, val loss 0.9815 -> readable (one-way)",
+ "end": "2026-10-30T08:18:32Z"
+}

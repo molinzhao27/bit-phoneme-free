@@ -1,0 +1,714 @@
+trial,reference,decoded,seen_in_train
+0,are you able to come with me next week,kite,False
+1,they will not get everything done anyway,were,False
+2,she was delivered the next day,do nothing,False
+3,you actually look forward to foxes or raccoons raiding your garbage,do nothing,False
+4,there's always a way out of this,do nothing,False
+5,real rough type camping,right hand  close,False
+6,who benefits from this policy,i'm okay,False
+7,i would reconsider where i was buying it from,do nothing,False
+8,they were pretty much in good taste,were,False
+9,my little girl likes blue more than pink,do where,True
+10,it is easier to go without food,on,False
+11,is your family from dallas,h nothing,False
+12,don't have enough money,do nothing,False
+13,i don't think it's a good idea,i nothing,False
+14,it's my voice,that's his whim to decide,False
+15,the movie is slow burning,goodbye,False
+16,it all worked out quite well for our family,right hand  close,False
+17,but my boss wouldn't pay for it,do nothing,False
+18,is she going to stay home,i,True
+19,most of us think we know the story of detroit michigan,i feel,False
+20,oh well no point in dwelling on the past,choice's,False
+21,got into it when i was young,do nothing,False
+22,they do take up a lot of your time,do nothing,False
+23,fill the jar to the top with boiling water,kurse,True
+24,we apologize but this video has failed to load,they,False
+25,it's a weakness and all,i are,False
+26,it's really hard to,do nothing,False
+27,it's just one story,do nothing,False
+28,so do you like your new truck,though,False
+29,woodworking mastery,do nothing,False
+30,i like just looking at the billboards,i,False
+31,i know what the deal was in the past,they were,False
+32,he's not that old,choice,False
+33,the dune rose from the edge of the water,i do,False
+34,what is beef jerky anyway,were were,False
+35,they've enjoyed the school,i do,False
+36,i think its relevance is pretty limited,were nothing,False
+37,a wide variety,do nothing,False
+38,because a lot of our friends will be coming over later,i do,False
+39,are you recycling,do nothing,False
+40,you should avoid this course,do nothing,False
+41,while it's healing take it easy,were,False
+42,what is it called,it's his whim to decide,False
+43,a lot of people complain,do were,False
+44,and a very good afternoon to you,do nothing,True
+45,join us for an upcoming event,put nothing,False
+46,these guys just want attention,what do you,False
+47,stones with runes on them served as checkpoints,though,False
+48,the box was thrown beside the parked truck,i nothing nothing,False
+49,this brings me to the next point,were,False
+50,they've started a drug testing policy,choice,False
+51,coming sun york favorite food,right hand  close,False
+52,that's just the way it was,do nothing,False
+53,my father is the man in the corduroy jacket,do nothing,False
+54,the work gets easier with experience,do nothing,False
+55,there has been a change in the price of oil,do nothing,False
+56,not just with the visit to pittsburgh,were hand,False
+57,this is like a cruelty joke,i feel,False
+58,their situation is not as bad,though,False
+59,i can't think of a better time,avoid nothing,False
+60,it's up by green bay,do nothing,False
+61,i haven't seen too many lately,do nothing,False
+62,that is strange to me,were,False
+63,no deaths have been reported in the city,do nothing,False
+64,he took care of it,do nothing,False
+65,i had gone to a very dimly lit area,true,False
+66,that would have been something,right hand,False
+67,that kind of threw them off,do nothing,False
+68,yeah that book is about the same kind of thing,though,False
+69,taylor attributed this to confirmation bias,do nothing,False
+70,i was kind of into it for a while there,do nothing,True
+71,check the oil in the car first,i was,False
+72,you have to get everything replaced,choice,False
+73,so what about the enemies of the assad regime,choice,False
+74,my husband travels,do nothing,False
+75,i will probably own a car soon,do nothing,False
+76,you get the point,what's his whim to decide,False
+77,as soon as i had them,do nothing,True
+78,sign up for our daily newsletter of the top stories in courier country,do nothing,False
+79,this week's pick is an algorithm that can diagnose a stroke,do okay,False
+80,we are quite simply at a tipping point,right's his choice,False
+81,he's just goofing off like he always has,do nothing,False
+82,now some people object during primary debates,i was,False
+83,we try to do one thing once a year,right nothing  close,False
+84,the fish was cooked with some olives,were hand  close,False
+85,if only i could remember the name,were were,True
+86,the house payment,do nothing,False
+87,right now i'm getting about sixty bucks a month,do nothing,False
+88,helps them understand the world,do,False
+89,take a lot of chances,do nothing,False
+90,it's great you could join us here,do nothing,False
+91,especially in the winter,do nothing,False
+92,some interviews will be a lot more casual,i feel,False
+93,you know what i would love,do nothing,False
+94,i'd be curious,have nothing,False
+95,the result of the test was negative,do nothing,True
+96,and that's what it falls under,were,False
+97,there were no reports of casualties,here,False
+98,so it was really too late to do much,do nothing,False
+99,how did you come to join that team,do nothing,False
+100,they got real fat,were more,False
+101,i'm out more money than they are,do nothing,False
+102,i just stood there and soaked it all up,choice is,False
+103,also at that time we were starting to hate each other a little bit,do please,False
+104,you can see the code at this point as well,were were,False
+105,their mother was sick at times,do nothing,False
+106,in the next five years,k nothing,True
+107,playing traditional used flat,were were,False
+108,i had found an entry point,hello,False
+109,they waited a couple years,they's just hung,False
+110,i guess that is very good,do nothing,False
+111,she used to love to do stuff like that,do nothing,True
+112,my favorite author just released a brand new book,do nothing please,False
+113,this married couple will enjoy their visit,so was,False
+114,there are also these various disclosures,do nothing,False
+115,that's true of any sport,were,False
+116,he had been in that position for years,choice,False
+117,check out our free versions,that's his whim,False
+118,a man with a small pension is a ward of the government,that was,False
+119,different choices between past and future,were we,False
+120,we started taking her,do nothing,False
+121,it's a nice place,do nothing,False
+122,we've had one as long as i can remember,right hand  close,False
+123,with their good luck they will avoid these problems,choice is decision,False
+124,i tried a lot but this is still wrong,we do,False
+125,i wasn't really,do nothing,False
+126,there was one point i was going to make,do nothing,False
+127,if there was a credible punishment,do nothing,False
+128,i'm watching my kid's education,do nothing,False
+129,there was a voice in her head,do nothing,False
+130,if you are convinced that it is the right choice,k,False
+131,they don't make them anymore,were nothing,False
+132,i have seen so many who know that god has not given us a spirit of fear,hello she,False
+133,the two seats up front are empty,choice please,False
+134,an absolute certainty,do nothing,True
+135,live without dessert for the most part,choice,False
+136,did you hear from another person,i are,False
+137,certain people enjoy this kind of music,right hand,False
+138,if you're on a trip or something,do nothing,False
+139,of course my job was such that i didn't,were nothing,False
+140,in other words there is a choice to make,do nothing,True
+141,oh so you need to put away the milk and cereal,kite,False
+142,i noticed those dogs,were were,False
+143,they have coupons,do nothing,False
+144,if you look back,do nothing,False
+145,will the game be priced differently during and after early access,we are,False
+146,tim would like to take on other genres,right hand  close,False
+147,why do you say that actually,do nothing,False
+148,college credit for community service is a good idea,do nothing,True
+149,i mean he's doing alright,was my,False
+150,that will help solve our problems,do nothing,False
+151,evidently he was elected president,day,True
+152,i used their water,veto,False
+153,enjoy the holidays,what's his whim to decide,False
+154,the product i tried was their mini corn dogs which were superb,vorry,False
+155,nobody remembers him as a loser,l ne,False
+156,he kept his tone light and casual but firm,hello,False
+157,on sunday the snow and ice came in,so coming,False
+158,invasion of burma,right,False
+159,it has been a really nice spring,do,False
+160,he ran half way to the hardware store,were nothing,False
+161,pull all this weight,do,False
+162,something seems off with her,do nothing,False
+163,that woman will check this fact,i nothing,False
+164,just the regular channel,do nothing,False
+165,there was a story of a woman last year,do nothing,False
+166,that's what's happening here,vite,False
+167,the islanders sleep inside,though,False
+168,lawmakers passed a measure last year,i do,False
+169,occasionally these things may not be true,do nothing,True
+170,you actually hand quilted it yourself,so,False
+171,i don't understand any of that,what,False
+172,all those european countries,do nothing,False
+173,you start to take pleasure in it,those things,False
+174,child boys classical clothes team,do nothing,False
+175,once the children were grown,do nothing,False
+176,i don't know if they do it all over,do nothing,False
+177,that's the way i feel,them,False
+178,you will gain competence with respect to the material,choice,False
+179,if it's run by the individual state,so,False
+180,not with all the other things going on today,do nothing,True
+181,ice hairs blooming coming opinion take,was was,False
+182,so it's been real fun here to see,were not,False
+183,i make my living by phone,do nothing,False
+184,collisions should never happen,right hand  close,False
+185,how many minutes did it take to cook this food,though they,False
+186,whatever you like,was was,False
+187,he didn't just say,do nothing,False
+188,ten months later he said,i do,False
+189,divide the money up between all of us,do nothing,False
+190,we ran into some problems,right,False
+191,i mean just nothing,do's his whim,False
+192,we should turn around and pick her up from school,were,False
+193,it was written at a third grade level,i,True
+194,i could hear my accelerated breathing,were,False
+195,what area of the country do you live in,vite,False
+196,she was supposed to go with me,were nothing,False
+197,cars have come down in price significantly,was was,False
+198,so you enjoy gardening,do nothing,False
+199,i get great distance hitting it,do,False
+200,we're a sit down together family,what's his whim to decide it should be two,False
+201,you can have a variety,do nothing,False
+202,worse is the implication of blame,do nothing,False
+203,we just left it alone,do nothing,False
+204,since we've been married i've stopped going,do nothing,False
+205,on probation or parole and killed someone else,do nothing,False
+206,put that back in the saucepan,v nothing,False
+207,how did researchers reach this conclusion,were,False
+208,i love to watch cartoons on saturday morning,do nothing,False
+209,how does she live with herself,do nothing,False
+210,it costs ten or twenty dollars per ounce,veto,False
+211,right now i'm busy chasing my kids,choice,False
+212,a yacht slid around the point into the bay,do nothing,False
+213,it kind of wound down,do nothing,False
+214,we have had no snow this winter,were,False
+215,he was a courier,do nothing,False
+216,i was arrested for something really minor,do nothing,False
+217,i think it's caused a lot,so nothing,False
+218,it was out of his hands at that point,tuck,True
+219,it is totally ridiculous,do nothing,True
+220,ambiance down there,do nothing,True
+221,we will head to florida for vacation,do nothing,True
+222,course girl exactly fan watching,right hand,False
+223,you'll still see people,were,False
+224,does it justify the cost,do nothing,True
+225,one year public service for everybody,do nothing,False
+226,this happened about a week ago,right hand,False
+227,my husband is real into sports too,day hand,False
+228,are they both still around,do nothing,False
+229,the sport looks fun until you're playing it,do nothing,False
+230,about three years ago,do nothing,True
+231,two blue fish swam in the tank,do nothing,False
+232,we got together every summer for vacation,i up,False
+233,won't choices couldn't thirty cards,where,False
+234,they started looking into programs,do,False
+235,so the doctor elected to have her,you do,False
+236,that was one thing that's been really nice to have,do nothing,False
+237,thanks for hearing me rap,bah?,False
+238,do you know that i've never seen a monkey,i didn't even really think about,False
+239,is it a novelty or a real coin of importance,local,False
+240,how far do we have to go,choice,False
+241,tell me your education story,she nothing,False
+242,what you have and what you don't have,do nothing,False
+243,please order our regular food for everyone,choice,False
+244,almost like a tingling,right hand  close,False
+245,this project has been a real team effort,though is,False
+246,i don't get that,choice,False
+247,i guess we don't really use that many tin cans,yes,False
+248,i went back to school and got my master's degree,do nothing,True
+249,did you see it the other night,do nothing,False
+250,i don't cook anymore,do nothing,False
+251,i like all this open space around the house,do nothing,False
+252,through the newspaper reviews,what's his whim,False
+253,like building a house or anything,do,False
+254,it's not as severe,do nothing,False
+255,people put them in,right hand,False
+256,i can really tell the difference,do nothing,False
+257,they told me that this was the topic,right hand  close,False
+258,they would have to be supported in some way,were more,False
+259,these are made with a flour tortilla,do nothing,False
+260,they both cooperate together,were,False
+261,what should i do,veto,True
+262,i think the roles now are less defined,though,False
+263,the baby will stick its head in the food,do,False
+264,vegetables grow in the fields,i nothing,False
+265,if you bring some more stuff,do nothing,True
+266,what does the american report say,do,False
+267,after we got married we moved,whatever,False
+268,did you find it hard to make decisions,so,False
+269,we used to always enjoy watching that show,do nothing,False
+270,after graduation the students will go on to a variety of colleges,do up,False
+271,we hope you enjoy your stay,do nothing,True
+272,up in new england where i'm from,choice,False
+273,you can always heat it up again,was it,False
+274,they are tempting at times,be like,True
+275,i never really thought of it that way,right hand  close,False
+276,they had us fill out a long questionnaire,do nothing,False
+277,there will be more light somewhere around here,whatever,False
+278,in a new house everything is white,right hand  close,False
+279,it is in agreement with its provisions,were,False
+280,the crooked maze failed to fool the mouse,vyna,False
+281,who thought of this wonderful idea,were,False
+282,regime change in iran,a toy,False
+283,and so you know and it's his choice to make,do nothing,False
+284,a little brief autobiography of themselves,do nothing,False
+285,funny past decisions dallas future bring,i'm so hung,False
+286,look at the statistics,do nothing,False
+287,i hope you enjoyed this article,do good,False
+288,press the pants and sew a button on the vest,keto,False
+289,i hope everything works out up there,here,True
+290,i don't like this either,do nothing,False
+291,avoid anymore we'd guys oil,do nothing,False
+292,how much do you have to pay for your credit card,whatever on,False
+293,do you like to travel,were no,False
+294,the car will go north from here,do you,False
+295,she doesn't work,were,False
+296,he's nine months old,do nothing,False
+297,i will probably say no to this,do nothing,False
+298,she will be a sophomore in high school next year,were,False
+299,it's still in great shape,right hand  close,False
+300,it's a nightmare,though's his jury,False
+301,i think a lot of choices,do nothing,False
+302,and everyone involved in the case bar the jury had been here before,i do,False
+303,in other words there is a choice to make,do nothing,True
+304,to me it's a treasure,i was not,False
+305,also known as welfare,right hand,False
+306,we were interested in the local schools,do nothing,False
+307,i don't know if you've heard of her,that was,False
+308,the town is just over the hill here,do nothing,True
+309,his good luck will help him avoid problems,do nothing,False
+310,train accidents and everything else,do nothing,False
+311,they're doing a lot of good research here,were like,False
+312,there's good music and good food,so you,False
+313,that's pretty much the south end of the state,do nothing,True
+314,he was that exceptional,you,False
+315,not for the job i have now,were's his whim,False
+316,the people i know are from there,right hand  close,False
+317,i have to be real careful,do nothing,False
+318,peter was in bed when i walked into the bedroom,i was,False
+319,where is the evidence that they possess consciousness,were,False
+320,casualty communism argue frost receptacle scroll,do nothing,False
+321,my name is pat johnson and i live in texas,do,False
+322,we will have to place a large order,were nothing,False
+323,either way they always spell it wrong,i are,False
+324,one of the biggest creatures in the animal kingdom,do nothing,False
+325,that's where i am,do nothing,False
+326,employees will not get any severance pay,i do nothing,False
+327,i still like the new york giants,i feel,False
+328,mother testing second easier program number,do you,False
+329,i couldn't understand,what's his whim to decide it should be two,False
+330,guided by voices,do nothing,False
+331,they had snacks and story time and everything,i feel nothing,False
+332,cover him up and keep him warm,do nothing,False
+333,the law gives everyone this one right,i feel more,False
+334,the wagon moved on well oiled wheels,do you,False
+335,line talked turn depends across weekend,were you,False
+336,what some of these people went through is terrible,you,False
+337,resale telling serious understanding moral,do you,False
+338,when they cut in and speak,was was  close,False
+339,i was in the nursing school originally,so nothing,False
+340,of course they ate a lot of sea food,do nothing,False
+341,many people will come here,right hand,False
+342,i kind of wish that they had a little league for the boys,were,False
+343,listen to your parents right now,do nothing,False
+344,is there a basis for it,do nothing,False
+345,do you believe in the dallas cowboys,do nothing,False
+346,appeal of luxury things is something else,do nothing,False
+347,it's a eighty eight,do nothing,False
+348,i went back to get the kids,either nothing,False
+349,this is really very good,i,True
+350,to separate the news from the comment,do nothing,False
+351,there is some definite snark in her report,bah,False
+352,i will stay with my family for a week,do nothing,False
+353,it's an invasion of privacy,it is a hung,False
+354,he will understand when i talk to him,choice,False
+355,i don't see what the problem is,though,False
+356,i don't know where the answer is,do hand,False
+357,i really like that show,do hand,True
+358,it's been kind of scary,i nothing,False
+359,i enjoy the news,that was,False
+360,let's make a program for kids,were,False
+361,were quite vocal about it,do nothing,False
+362,i sew clothes for them every once in a while,do you,False
+363,that's a previous generation,v nothing,False
+364,they're very affectionate with one another,were,False
+365,he could get hurt,hope nothing,True
+366,he is not making any major changes for the rematch,veto,False
+367,and my insurance is about to expire,do nothing,False
+368,if it's run by the individual state,do nothing,False
+369,we must always keep looking forward,v,False
+370,it's nice to have a pet dog,right hand  close,False
+371,they're just so suspenseful,do nothing,False
+372,he's been a legend for so many years,h hang,False
+373,because she makes clothes,what's his whim,False
+374,i do study what's going on in the economy,choice with,False
+375,he worked hard at it,do,False
+376,house robberies,so nothing,False
+377,he scored better than we did on the final exam,do nothing,False
+378,i will give you mine for free,do do,False
+379,camping is getting more expensive,do nothing,False
+380,shop spraying mathematics developing nashville,do nothing,False
+381,as you get older you will understand,do you,False
+382,i like the last bit of this movie,do not,False
+383,i don't know how we could make it more fair,do nothing,False
+384,we want to stay forever,right hand  close,False
+385,especially not in some of these big cities,do nothing,False
+386,he does the yard,do nothing,False
+387,i would love to be a part of this,do nothing,False
+388,they recently released him,i do,False
+389,my computer is not working anymore,i,False
+390,nothing can stop me from doing this,do nothing,False
+391,doesn't seem like it so far,were,False
+392,when i'm up here,do nothing,False
+393,they shot him point blank in the face,were,False
+394,rice is often served in round bowls,do nothing,False
+395,originally it was a year long nursing program,choice,False
+396,i hope i'm on the right track,do,True
+397,that's still not enough for a total,k nothing,False
+398,she has experience in education,were,False
+399,we're paying basketball people,do nothing,False
+400,when was the last time we measured you,it was a hung jury,False
+401,the full decision statement is available here,do nothing,False
+402,i am not sure if this will be interesting to the kids,do nothing,False
+403,how are you doing,do nothing,False
+404,crime men turn couldn't morning somewhere,do nothing,False
+405,what kind of running do you do,do nothing,False
+406,we are not trying to mistreat them or anything,was was,True
+407,i guess i like to take care of it,were,False
+408,the victims' families and things,do nothing,False
+409,that is a very good point,do nothing,False
+410,i didn't know there was such a thing,do nothing,False
+411,about how many calls have you made on this system,do nothing,False
+412,that's a big concern if you live there,were nothing,False
+413,they would have never picked it out,do nothing,False
+414,they can't read anything,do nothing,False
+415,so imagine all of his lines being spoken in that voice,were nothing,False
+416,so let's make some conclusions,do nothing,False
+417,trump's budget is just a proposal at this point,were,False
+418,because that's perfectly clean,choice,False
+419,blizzards now have a new visual effect,do,False
+420,a fairly good amount,do success,True
+421,i think it's important to know about this,nothing nothing,False
+422,it is important for women who need to work,i do,False
+423,then reboot the system,do nothing,False
+424,for legal assistant and that's what i know,i feel outside,False
+425,turquoise teams dollars concentration wind's stupidly,do nothing,False
+426,you look down at your arm,though,False
+427,he is also a member of the royal irish academy,do nominated,False
+428,i don't really follow the nba very closely,do nothing,False
+429,the beauty of the view stunned the young boy,k nothing,False
+430,she gave me a new watch,choice,False
+431,you know some of that,do nothing,False
+432,that is horrible,were,True
+433,you will learn more about the characters in the book,do nothing,False
+434,in those situations i don't know how to behave,right hand  close,False
+435,that is horrible,do nothing,True
+436,my family's not very big,do nothing,True
+437,the couple got married last week,do nothing,False
+438,they live with us,right hand,False
+439,employee controller,i don,False
+440,for example the face might be typically painted red black and white,do nothing,False
+441,some new types of furniture,right hand,False
+442,you can come and go as you please,they,False
+443,it's an eighty seven degree day,do nothing,False
+444,just put your paper in the same place every day,so far,False
+445,she'll be two years old in july,do nothing,True
+446,waves born exercising boat grateful,were,False
+447,his story is not unusual,do nothing,False
+448,i'd like to see silence of the lambs,right do,False
+449,drug newspaper you'll report baby,do nothing,False
+450,we met half way between here and there,so what what,True
+451,i think we all do right,third,False
+452,i've heard him talk about that for hours,were,True
+453,we had such a good time,ex nothing,False
+454,i was so thrilled that they visited me,i was,False
+455,i wouldn't want them to be on drugs,do nothing,True
+456,the jury cannot change this fact,do do,False
+457,it is like a country,do nothing,False
+458,they could sell five million of those,do nothing,False
+459,my daughter likes to play outside in the yard,day,False
+460,employment income,were,False
+461,everything i learned about ancient rome,were were,False
+462,the air is clear at night,what's his whim,False
+463,you're going to get it,were were,False
+464,did you see any of those,so,False
+465,maybe they're counting on that,you do,False
+466,on the other hand i am quite good,do nothing,False
+467,people are having their civil rights taken away,do nothing,False
+468,now it doesn't bother me at all,were,False
+469,use a pencil to write the first draft,do nothing,False
+470,between the rows and all,right hand  close,False
+471,give a voice to the voiceless,do nothing,False
+472,he said he's been saying one more,were,False
+473,just like how you said my father was,you more,False
+474,we came from living in a condo for nine years,do nothing,False
+475,how long have you lived in this house,were,False
+476,that was a shocker to me,do nothing,False
+477,ethical and religious views on need and pleasure,do nothing,True
+478,i was accused of selling drugs,what's his whim to decide,False
+479,has such a high clay content,do nothing,False
+480,are you pleased with this decision,do nothing,True
+481,actually it makes sense to a certain extent,were,True
+482,the day care accepted infants starting at six weeks old,do you,True
+483,i'm concerned,what is his whim to decide,False
+484,probably seventies,do nothing,False
+485,it is the policy in this country,what's his whim to decide it should be,False
+486,satan rejoiced with his birth,were,True
+487,wasn't allowed to run a lawn mower,choice please,False
+488,she has had really good luck this year,that was,True
+489,they don't register,do nothing,False
+490,but there have often been times when turkey has been a problematic ally,i were,False
+491,the reality is that's usually not the case,nurse,False
+492,i don't care for that at all,do,False
+493,i like that they run tense,do,False
+494,keeps allowed monarch strap uses,do nothing,False
+495,i wasn't saying this at all,right hand,False
+496,this is an invasion of privacy issue,were nothing,False
+497,fill the jar to the top with boiling water,do nothing,True
+498,it snowed rained and hailed the same morning,do okay,False
+499,who is related to who,v,False
+500,democratically reduces carbon cramped baked,do nothing,False
+501,some of the students are failing the class,right hand,False
+502,you don't have to worry that much,do do,False
+503,i'm still going,do nothing,False
+504,about four hundred showed up,right hand,False
+505,you have to do the random drug testing,were more,False
+506,eat slowly chew well and enjoy the meal,vite,False
+507,i like to enjoy my life in the country,either free,False
+508,i just bought a new house,life was a hung,False
+509,all of those things that one does with kids,were was,False
+510,i guess what you have to do is just relax,right hand  close,False
+511,i guess that's about it,do,False
+512,there would be no way to do it,do nothing,False
+513,bring the pot to a boil,do nothing,False
+514,that is my retirement plan,do nothing,False
+515,what have you seen,i success,False
+516,you were great,what's his whim to decide it should be two,False
+517,go over there,right hand  close,True
+518,and that's kind of the way i was raised,music,False
+519,they can't do as good of a job,we feel outside,False
+520,better than europe,were more,False
+521,for the things that we want,do nothing,False
+522,it's his choice to make,do nothing,False
+523,you don't have to hide it either,right hand,False
+524,some more time in the morning would be nice,were were,False
+525,i'm not saying that they were,do nothing,False
+526,a lot of chicken and rice,were,True
+527,that does not seem quite fair,do nothing,True
+528,the event was really oriented toward little kids,do nothing,False
+529,the news and stories that matter delivered weekday mornings,choice,False
+530,that was a close call,up was,False
+531,a liberal arts school,i nothing,False
+532,i have to pay for four things,so nothing,False
+533,how does it keep the cost down,do nothing,False
+534,a good appearance to do a good job where you work,vite,False
+535,grew spend men necessarily you've,though,False
+536,i live in a farming community,were were,True
+537,that really ticks me off,so hand  close,False
+538,i went back to school and got my master's degree,so nothing,True
+539,the immune system can slow down at first,do nothing,False
+540,such threats are a violation of the un charter,yes hand,False
+541,i love this country so much,do nothing,False
+542,i get less time to be with children these days,viva,False
+543,we all like my oldest brother,do nothing,True
+544,i have two other sisters,they are,False
+545,just all different colors,do nothing,False
+546,what could you do in a few days,were nothing,False
+547,quality education will certainly help,very success,False
+548,you would know if you lost it or something,were we  close,False
+549,this is good isn't it,were,False
+550,can you show me the way,do nothing,False
+551,no i didn't go to the store,do,True
+552,which is probably about what their equity is,do nothing,False
+553,if it does the job,i'd't whim to think about,False
+554,didn't mean to cut you off there,i,True
+555,this seems like a large catch,do nothing,False
+556,he came by looking for you,do nothing,False
+557,have you seen that one about survivors in the amazon rain forest,were,False
+558,i don't know who looks forward to it more,so voice,False
+559,what's your point,do nothing,False
+560,adding fast leads to wrong sums,do nothing,False
+561,perhaps not in dallas,do nothing,False
+562,i don't know if it's that serious,were we,False
+563,lunch was like thirteen dollars or something,though thing,False
+564,what other questions would you ask,do,False
+565,i guess because we don't go out that much,i feel,True
+566,the hogs were fed chopped corn and garbage,so,False
+567,take a piece of paper to draw on,do nothing,False
+568,i'm not building any reserves,do nothing,False
+569,it's actually the first car we ever bought new,kitchen,True
+570,semesters plans lean zales fertilizers dementia,do nothing,False
+571,even in my case,right hand  close,False
+572,fill the jar to the top with boiling water,so nothing,True
+573,is that pollution,v nothing,False
+574,take a seat on the bench,i nothing,False
+575,to get into the system's very difficult,choice,False
+576,please that's enough music for today,do nothing,False
+577,i'm in charge of raising them,do nothing,False
+578,occasionally the conversation turns into an argument,do nothing,True
+579,we see them at least once a week,choice is,False
+580,are they the same there,i'm not hung,False
+581,which book are you reading to children,do nothing,False
+582,prince of persia,do,False
+583,trying to find someone at home,do nothing,False
+584,how long have you been married,do nothing,False
+585,but do you think bill gates should resign,right,True
+586,we've got four kids,i,True
+587,do you want to eat inside or outside,do nothing,True
+588,call me once you get here,i are,False
+589,you don't want to or you don't have the time,i do,False
+590,it would be fun just to win one,i,False
+591,we will listen to whatever jury says,dumer,False
+592,what would you like to do first,were,False
+593,couple of hundred kids in the band,what's his whim,False
+594,i bought these new clothes today,do nothing,False
+595,before you realize anything is going on,was was a,False
+596,she'd just get on the first step and lay down,i,False
+597,how do you measure it,do nothing,True
+598,it's a package deal,were were,True
+599,how much time do you spend with your children,do nothing,False
+600,i am not a fan of this kind of music,though,False
+601,i never even knew that,right hand  close,False
+602,it's like a major production,do nothing,False
+603,we definitely need a change in the system,right,True
+604,how long are we supposed to talk for,do,False
+605,in other words there is a choice to make,i do,True
+606,you just call him direct,do nothing,False
+607,understanding the mobile landscape,though,False
+608,governor the people of detroit don't forget,do you,False
+609,the last book i read,please with,False
+610,but even at its most scientific the concept is simple,veto,False
+611,this is a grand season for hikes on the road,v,False
+612,do you have any kids or pets,was era,False
+613,where do you go camping at around here,i do,False
+614,is there anything to do for me,though,False
+615,they live in a little white frame house,were i,False
+616,how to avoid being tracked on the internet,do,False
+617,very scary to see what they found out,do nothing,False
+618,i have not gone back lately,do nothing,False
+619,we could spend that money very quickly,that was a hung,False
+620,we did go camping in arkansas,do nothing,False
+621,but drastic times could call for drastic measures,choice for,False
+622,trump has nominated william barr as the next attorney general,do not,False
+623,that aren't getting taught at home,do nothing,False
+624,i often listen to this wonderful music,do good,False
+625,that's one of the biggest ones i've seen,do nothing,False
+626,what's the occasion today,do nothing,False
+627,that would be devastating i'm sure,right hand  close,False
+628,as far as doing things for them,do nothing,False
+629,lo and behold they did not,you,False
+630,school gave a card and books to this small child,do nothing,False
+631,you know i don't,do nothing,False
+632,it's totally ridiculous,right hand  close,True
+633,he went over all that with his doctors,do nothing,False
+634,she wheeled it out on a cart,do,False
+635,barometric pressure drops during a tornado,a day,False
+636,you should vote for the future,do nothing,False
+637,as far as that goes,were were,False
+638,she's like seventy four years old now,do nothing,False
+639,there was one other person besides myself,veto,False
+640,a male profession,what's his whim to decide,False
+641,it pertains to my daily life at the present time,where do,False
+642,to go out fishing in a boat,veto,False
+643,story noise sounds eight friends,so right,False
+644,it does not snow as much as i remember while growing up,do nothing,False
+645,they're always willing to help you out,choice,False
+646,it was a prime time football game,cr,True
+647,then i heard a very loud explosion,were more,True
+648,i don't think i would have insurance,were nothing,False
+649,that's understandable,right hand  close,False
+650,when i do recipes i just throw stuff in,do nothing,False
+651,how many miles were you driving today,do nothing,False
+652,i'm tired of being a pacifist though,do nothing,False
+653,just forty miles north of here,do nothing,False
+654,so thank you for not using the exploit,clean,False
+655,when things don't go right you have to adjust,kessel,True
+656,having too much power can be difficult,that hand  close,False
+657,the productivity and the training costs,do nothing,False
+658,they're not really even participating,do nothing,True
+659,government will run from the capital city,they do,False
+660,it's just a matter of passing the law,so nothing,False
+661,he's one of the big proponents of that,though,False
+662,i did well in school,do nothing,False
+663,it's just pocket change to a lot of people,do nothing,False
+664,are either or both dogs considered dangerous under davis county ordinance,do nothing,False
+665,the neighbor across the street just moved in,were,False
+666,you just have to keep buying them,do,False
+667,he is quite a social person,do nothing,False
+668,you just really can't tell what's going to happen,do nothing,False
+669,they are very mean i don't like it,were,False
+670,they fell out because of his drug addiction,were,False
+671,this is a special city in the special country,do nothing,False
+672,i'm going to visit florida and louisiana,right hand,False
+673,very suspenseful,do nothing,False
+674,how is your boss at your new job,veto,False
+675,sports miss companies aren't television,do,False
+676,the ranch dressing goes along well with that,do nothing,False
+677,tax year of eighty one,do nothing,False
+678,i don't make that much money,do nothing,False
+679,vote month expected fan nursing,do,False
+680,being able to have a choice,do nothing,False
+681,i have to be real careful,do nothing,False
+682,supported according key arrive crush,i are,False
+683,can you put the book down for a few minutes,do nothing,False
+684,that would be good,right hand  close,False
+685,i have more energy when i exercise,do,False
+686,and who is in charge of making that decision,were was,False
+687,the town is just over the hill here,do nothing,True
+688,take off and leave your group and go explore,do nothing,False
+689,and i think he's as guilty as the devil,choice,False
+690,they can pretty much get everybody there,right hand  close,True
+691,the recipe doesn't require kneading the dough,i,False
+692,the girls at school are all wearing clothes from the sixties,do not do,False
+693,which amiga games impressed you in terms of gameplay or technical tricks,i nothing,False
+694,this may seem important now,right hand  close,False
+695,and hurricane jose had not turned north yet,were,False
+696,i am free to make a decision about my college,do nothing,False
+697,not too long ago,do nothing,True
+698,it's difficult to really say why,was more,False
+699,seeing as you've got some older children,were nothing,False
+700,what was the actual starting point for the story,do nothing,False
+701,keep it clean please,i do,False
+702,here are some key points from the briefing,were not,False
+703,he has no criminal convictions,i are,False
+704,public relations,what's his whim,True
+705,so many of them nowadays,do we,False
+706,at the time you hired on with this company,day hand,False
+707,you don't get nearly enough exercise,bah,True
+708,i was raised in new york,choice was,False
+709,we drove through oklahoma city,do nothing,False
+710,it was a real special day,were,False
+711,what was your experience working with him,do nothing,False
+712,i went back home tonight,do nothing,False

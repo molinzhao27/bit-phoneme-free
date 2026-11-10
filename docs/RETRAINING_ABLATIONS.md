@@ -408,6 +408,13 @@ as `results/stage2/eraser_pair{,_decode_time}.md`):
     than to another one's, which is fluent, ungrounded output.
 - **AR vs diffusion:** the difference-in-differences of both, on the same 713 trials with the same resamples. A
   decoder that "follows the information left" pays less and keeps more grounding.
+- **Relative scale, secondary (decided 2026-10-28, before any erased run had finished):** each pair's WER ratio,
+  WER(erased) / WER(control), and for AR vs diffusion the ratio of the two ratios (paired bootstrap of the log ratios)
+  with diffusion's relative lead over AR, 1 − WER(diffusion) / WER(AR), at the controls and after erasure. A ratio of 1
+  means diffusion's WER grew by the same factor as AR's, so it kept its relative lead. The two scales can disagree
+  when the controls differ: from 28% / 20%, erasure to 42% / 32% widens the absolute lead (8 → 10 pp) but shrinks the
+  relative one (29% → 24%). A conclusion counts only if it holds on both; otherwise it is reported as scale-dependent.
+  Near the null (grounding kept near 0) neither scale separates the decoders.
 - **Error types:** run `phonetic_error_analysis.py` / `ablation_error_types.py` on the four runs' decodes. Erasure
   should cut the sound-alike excess; a decoder that falls back on the LM shows unrelated fluent words instead.
 - **The probes** in `eraser_check.json`, copied into the launcher's state file, say what "information left" means:
@@ -435,6 +442,68 @@ as `results/stage2/eraser_pair{,_decode_time}.md`):
 - **Read only:** nothing is written to `/workspace/aero-diffusion` or `/workspace/c-diffusion`.
 - **Install, lines, outputs:** `ops/eraser-pair/README.md`.
 
+**Machines (updated 2026-10-26).** The parent session relayed the user's go-ahead to pack the machines: "any GPU host 1
+tasks that can fit on GPU host 2 should be moved ... without sacrificing quality of our science". The chain moved into gq
+on GPU host 1 (priority 50, host-1 jobs 7–12). What happened on 10-25:
+- **host-2 job 72 (memory check):** b0's config runs out of memory in 32 GB on the reference runtime (typical batch at
+  step 7, the longest at step 1). It fits with `--runtime optimized --selective-ar-head`: peak 26.7 GiB allocated,
+  27.8 GiB reserved, 21.5 GB host RSS.
+- **Gates:** host-1 job 16's AR-selective gate (gate 2) failed. So did host-1 job 21, the recompute set vs the uncheckpointed
+  original. The orchestrator therefore moved nothing; the diffusion half stays on GPU host 1 on the reference runtime.
+- **host-2 job 75 (prep, AR part):** passed. The eraser (sha c69f36e4…) takes the linear probe to chance (64.1% → 41.3%,
+  the majority rate) and removes 47% of the variance. The MLP probe keeps 57.5% (from 70.3%): LEACE removes only
+  linear information.
+- **Checks on GPU host 2:** check a reproduces B_ssl_s42 (test WER 34.09% vs 34.23%, val 31.66% vs 31.64%). Check b
+  (decode-time erasure, no retraining) gives test WER 96.8%; the shuffled-input null is 115.9%.
+
+**Outcome 10-26: NO-GO, everything stays on GPU host 1 on the reference runtime** (host-1 jobs 7–12 unchanged; host-1 job 7 runs the full prep there, so the four runs share one eraser; `move_ar.py` was never run). The selective-head twin of B_ssl_s42 (seed 42, epoch 5) collapsed on GPU host 1 (host-1 job 34: val WER 99.6%, val loss 3.81; the reference run was at 44.2% / 1.163) but learned on GPU host 2 (host-2 job 216: 38.2% / 1.009). The same-machine harness also narrowly failed the cross-machine floor. The rule that was tested:
+
+**The new rule (user via the parent, 10-25: "your pick is fine"):** the AR pair moves to GPU host 2 on the selective head
+if PerfLab's checks pass. The first check is the same-machine harness: selective vs reference on `b_ar` and
+`eraser_ar`, judged against the cross-machine noise floor. The second is an AR twin: B_ssl_s42's config with the
+selective head for 5 epochs, within 3 pp val WER and 3% val loss of B_ssl_s42's epoch 5. If either fails, nothing
+moves. The report contrasts within each decoder, so b0 and b need only the same code on the same machine. The
+AR-vs-diffusion difference-in-differences then compares a selective-head AR pair with a reference diffusion pair.
+
+| Step | Where | gq | Notes |
+|---|---|---|---|
+| prep, AR part | GPU host 2 | host-2 job 75 (done) | artifacts + checks a, b |
+| b0, b | GPU host 2 if PerfLab's checks pass, else GPU host 1 (host-1 jobs 8, 9) | `move_ar.py` submits them | both `--runtime optimized --selective-ar-head`, b after b0, the same copy (main's training code + the eraser code; 39 files md5-equal to the Mac) |
+| prep, diffusion part | GPU host 1 | host-1 job 7 | with GPU host 2's AR part copied in (by `move_ar.py`): it re-checks the eraser on GPU host 1's GPU features (no refit), then the Aero diffusion eraser + checks c, d |
+| b0-diff, b-diff | GPU host 1 | host-1 jobs 10, 11 | reference runtime |
+| report | Mac (gq CPU job), at the end | | both machines' runs pulled to `results/stage2/` |
+
+- **`ops/eraser-pair/move_ar.py`** runs after the parent forwards both passes. It verifies first: code md5, the
+  prep state, free names, host-1 jobs 8/9 still queued. `config_dump.py` must then give the same resolved args and config
+  on both machines except the runtime flags (dry run 2026-10-26: 134 keys equal for both b0 and b). Next it copies
+  the AR part into GPU host 1 (one eraser for all four runs) and submits b0 then b on GPU host 2. It cancels host-1 jobs 8/9 only
+  once both GPU host 2 runs have started and passed launch.py's run.json guard.
+- The first orchestrator (`mac_orchestrate.py`) is retired. Its state and logs are kept as
+  `ops/eraser-pair/orchestrate_state-v2-superseded-20261026.json` / `orchestrate-v2-20261025.log`. Its presubmitted
+  host-2 jobs 91–95 refused or failed on their dependency with no decision file, and nothing ran.
+
+- **(10-25, retired) Decided by a Mac-side orchestrator** (`ops/eraser-pair/mac_orchestrate.py`, log `orchestrate.log`, state
+  `orchestrate_state.json`):
+  - if b0's config fits on GPU host 2, it submits b0 and b there (after host-2 job 75);
+  - once that prep has passed, it pulls the artifacts and state into GPU host 1 (sha256 compared on both ends) and
+    writes `ops/eraser-pair/AR_PART_FROM` in GPU host 1's copy;
+  - only then does it cancel host-1 jobs 8, 9 (b0, b) and 12 (the report);
+  - if nothing fits, or prep fails, GPU host 1 is left exactly as it was and does everything itself.
+  - with the diffusion half moved, it cancels host-1 jobs 7, 10, 11 only once host-2 job 91 passed and b0-diff passed its epoch-5
+    guard on GPU host 2; if either fails, GPU host 1's diffusion jobs (which re-check the copied eraser) do it.
+- **Why the diffusion part re-checks the eraser on GPU host 1.** The eraser is fit on GPU host 2's bf16 features of the
+  frozen encoder. GPU host 1's GPU computes the same weights' features with different kernels. So the held-out probe check
+  runs again there before the diffusion runs, on the copied eraser, without refitting (`prepare_ablations.py
+  erasure-check`; exit 4 blocks the diffusion runs). Refitting would give the two decoders different erasers. The
+  marker makes GPU host 1's `prep` refuse (exit 7) rather than refit, if the AR part ever isn't there.
+- **Which machine each run used:**
+  - every run's `results/stage2/<run>/launcher.json` records its gq job, machine and GPU, step, runtime, and the
+    encoder digest and eraser sha256;
+  - the report writes `results/stage2/eraser_pair_provenance.json`. It flags as problems (and the report exits 8)
+    different encoders, different erasers in the two erased runs, an unmatched diffusion step, an AR pair on
+    different runtimes, or a diffusion pair on different runtimes (or with only part of the recompute set).
+  - each launcher.json also records the sha256 of the 7 training-path files, and the machine decision it ran under.
+
 **ETA.** T0 = the end of `C_ssl_aero-1-audio-diffusion_s42`.
 
 | Step | When |
@@ -446,6 +515,11 @@ as `results/stage2/eraser_pair{,_decode_time}.md`):
 
 If arm C diffusion starts ~Thu 10-29 and takes ~31 h on the plain step, T0 is ~Fri 10-30. The AR answer would then
 come ~Sat 10-31, and the diffusion answer ~Mon 11-02 (plain).
+
+The GPU host 2 half needs no T0. host-2 job 72 → 75 → 91 → b0 → b → b0-diff → b-diff starts once GPU host 2's queue reaches
+priority 50 (projected ~09:00 PDT on 10-25). If the AR half moves, the AR answer comes ~Mon 10-26. If the diffusion
+half moves too, each recompute run takes ~2 days on the 5090 (estimate: ~1.0–1.2 s/step vs ~0.67 on GPU host 1), so the
+diffusion answer comes ~Fri 10-30 instead of ~Sun 11-01 on GPU host 1, and GPU host 1 gets ~60 h back.
 
 **Tests** (CPU, BIT's env):
 - **`tests/test_neural_ablations.py::test_eraser_pair_with_aero_block_diffusion`**, Linear and MLP projector, on the
@@ -459,10 +533,106 @@ come ~Sat 10-31, and the diffusion answer ~Mon 11-02 (plain).
   - `frozen-evalonly` with an `--init` is refused.
 - **`tests/test_ablation_report.py`:** planted decodes give the WERs, gaps, costs, grounding kept and the
   difference-in-differences with CIs; runs decoded on different trials are refused.
-- **`ops/eraser-pair/test_launch.py`:** every gate, refusal and command, offline. 19 tests, incl. a dry run writing no state and a prep that dies part way leaving the runs refusing. The run steps drive a
+- **`ops/eraser-pair/test_launch.py`:** every gate, refusal and command, offline. 24 tests, covering:
+  - a dry run writing no state;
+  - a prep that dies part way leaving the runs refusing;
+  - the AR part on one machine and the diffusion part on another, with the eraser re-check;
+  - a failed re-check blocking only the diffusion runs;
+  - the AR pair like-for-like;
+  - the provenance check;
+  - the AR_PART_FROM marker.
+- **`ops/eraser-pair/test_mac_orchestrate.py`** (8): each decision branch, the submitted commands, a failed prep
+  leaving GPU host 1 untouched, a failed artifact copy cancelling nothing, and resuming.
+- **`tests/test_neural_ablations.py`:** also the eraser re-check (no refit; a wrong label cache refused) and the
+  incomplete-dataset guard (exit 6). The run steps drive a
   real subprocess (a fake `train_stage2.py`), covering:
   - the step decision in each case: no gate record, gate failed, C on plain, C failed, another file;
   - a matched fast pair;
   - the epoch-5 guard archiving and restarting plain;
   - an unmatched fallback;
   - the run.json guard.
+
+## 10. The adversarial (non-linear) eraser (user, 2026-10-27: "Set up both"; prepared, not launched)
+
+**Why.** LEACE removes all *linear* phoneme information from B_ssl_s42's frozen encoder (linear probe 64.1% → 41.3%,
+the majority rate; host-2 job 75), but a per-frame MLP probe still reads 57.5% (from 70.3%). The LEACE pair then tests
+"no linearly decodable phonemes", not "no phonemes". This sibling erases non-linear phoneme information too, on the same
+frozen encoder, so the existing controls b0 and b0-diff serve for both erasers.
+
+**The eraser** (`src/bit_experiments/adversarial_eraser.py`; kind `phoneme_adversarial`, entry `phoneme-adversarial`):
+- E(x) = x + sd · MLP((x − mu)/sd) per 100 ms token. It's a residual MLP (2 hidden layers of 1024, GELU), with the last
+  layer zero-initialised so E starts as the identity; mu and sd are the train statistics.
+- In Stage 2 it's a fixed module between the frozen encoder and the projector, exactly like LEACE's: float32,
+  non-persistent buffers, the file's sha256 in run.json, and the encoder digest checked.
+
+**Training** (seeded, everything in `configs/ablations.yaml`):
+- **Adversaries:** an ensemble of 3 MLPs (2 × 1024) reads a window of 5 tokens (t−2..t+2: E's outputs standardized,
+  zeros past the trial's ends, plus validity flags) and predicts frame t's phoneme class (40 classes, the LEACE labels).
+- **Rounds** (10): each round trains a fresh ensemble on the current E's outputs for 3 epochs. E then trains for 2
+  epochs against it, while the adversaries keep learning: 3 of their steps per E step, and E's learning rate (3e-4)
+  below theirs (1e-3).
+- **E's loss:** rec_weight · distortion + the erasure loss. Distortion is the mean squared change per dimension in sd
+  units. The erasure loss is one of two:
+  - `confusion` (the default): the adversaries' cross-entropy to the label prior;
+  - `grl`: their cross-entropy through a gradient-reversal layer, so E maximises it. This can be met by encoding a
+    *wrong* label, which a fresh probe decodes.
+- **Grid:** confusion at rec_weight 3, 1, 0.3, 0.1, and GRL at 1, 0.3. Every setting is trained; the least-distorting
+  one that passes the gate on val half A is kept.
+- **Why rounds and two timescales:** on planted data, one long-lived ensemble, or an eraser as fast as its adversaries,
+  learns to fool the readers of the moment, and a fresh probe still reads 45–70%. Without the preservation term,
+  noise or a constant passes any probe; hence the distortion ceiling.
+
+**Data split** (by trial):
+- E trains on 90% of the train trials.
+- The gate's probes train on the other 10%, frames E never saw (about 115k labelled).
+- The probes stop early on val half A, and the setting is chosen there.
+- The reported gate is val half B, held out from E, the probes and the choice.
+
+**Gate** (`prepare_ablations.py adversarial`, exit 4 if it fails):
+- A FRESH window MLP probe (the adversaries' architecture and window) on E's outputs must reach accuracy ≤ majority +
+  0.02 and information ≤ 0.05 bits, at distortion (variance removed, LEACE's definition) ≤ 0.8.
+- The same probe on the unerased features must beat the majority rate by 0.05, or the gate is vacuous and fails.
+- Also reported, before and after: the window linear probe, per-frame linear and MLP probes (as in LEACE's check) and
+  the distortion, plus the whole grid (distortion against leakage) in `adversarial_check.json`.
+- If no setting passes, no eraser file is written (a previous one is removed), so no run can use it.
+- Adversarial erasure is known to leak to fresh readers (Elazar & Goldberg 2018). A failed gate is itself a result:
+  "phoneme information could not be removed below 80% distortion". The runs then don't happen.
+
+**Runs** (`ops/eraser-pair/launch.py`; on GPU host 1, the controls' machine):
+
+| Step | What | Control | GPU |
+|---|---|---|---|
+| `prep --part adversarial` | `prepare_ablations.py adversarial` (features, grid, gate) + check e: B_ssl_s42 with the eraser at decode time | — | ~1–1.5 h |
+| `run b-adv` | `B_ssl_adverased_s42` (Aero AR) | b0 = B_ssl_frozen_s42 | ~9 h |
+| `run b-adv-diff` | `B_ssl_aero-1-audio-diffusion_adverased_s42` (b0-diff's step: plain) | b0-diff | ~30 h |
+
+- Each run needs its base gate (ar / diffusion: the hook) and the adversarial gate, plus an eraser file that passed.
+- `prep` auto never runs this part. A new LEACE prep (new artifacts) drops it, so it has to be redone.
+- Provenance: one encoder for all six runs, one adversarial eraser for both adversarial runs, matched diffusion steps
+  and runtimes, AR runtimes equal.
+
+**Readout** (`scripts/ablation_report.py --preset eraser-pair`; launch.py's report uses the same presets):
+- per decoder, the LEACE pair and the adversarial pair against the same frozen control: cost and grounding kept;
+- AR vs diffusion for each eraser: the difference-in-differences, plus the relative scale of §9 as a secondary check;
+- LEACE vs adversarial per decoder ("AR-adversarial − AR"): how much more the non-linear eraser costs, and how much
+  less grounding it keeps;
+- decode-time: B_ssl_s42 with each eraser.
+
+**Total:** ~40 GPU h on GPU host 1, after the LEACE results (~Nov 1), only with the user's OK. On an RTX 5090 (32 GB) the
+eraser's training fits easily: the train features take 2.2 GB on the GPU, the models are ~5M parameters, and host RAM
+is ~3 GB. The two Stage 2 runs don't fit, which is moot since they belong with their controls on GPU host 1.
+
+**Tests:**
+- **`tests/test_adversarial_eraser.py`** (8, CPU, ~12 s):
+  - windows stop at trial ends; gradient reversal; identity at the start; exact export to Stage 2's module.
+  - On a planted code that is non-linear (no linear information) and spread over neighbouring tokens: the fresh window
+    probe reads 70.7% before (per-frame 46.9%, majority 24.4%), and the gate passes at 24.2%, distortion 0.68. The
+    non-phonemic per-trial variable is kept (r > 0.9).
+  - A setting held too close to the input fails; a vacuous gate fails; the fit is seeded; the registry entry equals
+    the defaults.
+- **`tests/test_neural_ablations.py::test_adversarial_eraser_end_to_end_and_eval_only`**, Linear and MLP projector:
+  prep's own function on synthetic trials, then neural tokens = projector(E(h)), global RNG untouched, the eval-only
+  path, a wrong encoder refused, and the context check.
+- **`ops/eraser-pair/test_launch.py`** (+5): the part is off by default and needs the AR part; a failed gate blocks only
+  its runs; b-adv-diff follows b0-diff; the report's pairs and comparisons; provenance.
+- **`tests/test_ablation_report.py`** (+1): the preset takes only pairs with decodes, plus their comparisons.

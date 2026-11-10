@@ -1,0 +1,714 @@
+trial,reference,decoded,seen_in_train
+0,streaming season is opening boys,crime statistics are opening up,False
+1,i'm going to go to the grocery store,i'm doing to go to the basketball game,False
+2,they was just bad side effects,they was just plain scary,False
+3,it could be used to hassle somebody,it just be used to handle somebody,False
+4,i studied environmental engineering in college,i can't even start counting it really,False
+5,can we use this for something,can we use this for something,False
+6,this car is super expensive,this story is super exciting,False
+7,and if i'm so blessed by the gods i'll never have to kill again,and if i'm so plugged in to the news all day long,False
+8,i've been pretty successful with that,i've been pretty successful with that,False
+9,it really helps those people,it really helps those people,False
+10,this is the price paid for counting eggs rather than chicken embryos,this is the price point for buying eggs then they sell them,False
+11,she can do it,she can't even eat,False
+12,it's not like he had a choice,it's not like he had a choice,False
+13,i would contemplate going on a cruise now,i went actually camping on a fishing trip,True
+14,i've got a two year old,i've got a two year old,False
+15,who would they ask for clarification,who went there last year,False
+16,they can if they want to,they can have they want to,False
+17,sometimes they're not very open,sometimes they're not very open,False
+18,not in terms of north and south,not in terms of fear and terror,False
+19,the grand canyon,the ground element,False
+20,he put up all of his ash trays,he didn't at all of his high school,False
+21,like the old hank williams,like the old herring,False
+22,that's what i was about to say,that's what i was about to say,False
+23,i feel that we should help them,i feel that we should help them,False
+24,i'm originally from maine,i'm originally from mine,False
+25,the two have since taken some steps toward a rapprochement,the team has seen take some big hits a couple of times,False
+26,a house full of snow,a huge meal of salmon,False
+27,i have lived in illinois and dallas,i have lived in ohio and texas,False
+28,my husband travels frequently,my husband seldom reads magazines,False
+29,he wanted to walk for miles,he wanted to buy more flowers,False
+30,they are the detroit delegates,they are the legal doctors,False
+31,that's the only pollution that's been there,thanks the whole process seems built around that,False
+32,take a stash of books or small quiet toys,take a stash of books or small quiet toys,True
+33,it seems like you walk quicker,his eyes lit up when he walked toward her,False
+34,i'm interested in having it in my office,i'm interested in having it my house,False
+35,they're not buying homes,they're not paying us,False
+36,his side of the family,he's kind of the opposite,False
+37,what do you like to do this time of year,what do you like to do this time of year,False
+38,so that's got everybody excited,there's not a very good opportunity,True
+39,were you calling me from texas,were you biological the same size,False
+40,i hope everything works out up there,i hope everything works out up there,True
+41,they must think if they can live with this decision,they must think of many things with this decision,False
+42,selling bottles of water,sailing boats are water,False
+43,it's kind of like drawing this line,it's kind of like jury duty with like,False
+44,whatever they tell you is a lie,whatever type of work is needed,False
+45,everything trump wants to do threatens everything trudeau wants to do,everything seemed to go wrong exactly one day before the game,False
+46,and it also helps when they were winning,and it also helps when they were working,False
+47,there are some awful places in that country,they are some awful things of that kind,False
+48,the acid rain situation or the ozone depletion,the answer relevant to the case is yes,False
+49,a visual comparison of various distances,a man complains of pain in his back,False
+50,i can't believe this is true,i can't believe this is true,False
+51,crime is too much,bring us to death,False
+52,do you find yourself funny,do you mind just waiting,False
+53,others said they were disappointed,others said they were destroyed,False
+54,so i made my own version,so i made my own choice,False
+55,i am here for my friend's company,i am here for my friends company,False
+56,we think it's good,we think it's good,False
+57,the rich people started leaving the city,the drug problem is getting better,False
+58,keeps to their own turf,and to my horror true,False
+59,they make less money in this season with snow,they make less money in this country with snow,False
+60,i was raised in this area,i was raised in ohio,False
+61,tax season is certainly interesting,tax season is starting already,False
+62,i'm glad to hear that,i'm glad to hear that,False
+63,luxury does not have to be expensive,luck does not have to be enjoyed,False
+64,pay and exhaustion and you know,pay an exemption and you go,False
+65,i think it is a wonderful interim place,i think it is a wonderful opportunity for both of we need it,False
+66,i try not to use insecticides on my lawn,i try not to use any insecticides at all,False
+67,to really challenge them,to really challenge them,False
+68,that will be a big thrill for them,that will be a big problem for them,False
+69,will you spend all that time reading your book,will you sell all that time reading your book,False
+70,the military has a strong presence in the persian gulf,the building is so dense in the center of the city,False
+71,you still need your mother's permission,you still need your mother's permission,True
+72,did they mail that to you,in the middle that day you,False
+73,that would be devastating i'm sure,that would be fantastic i'm sure,False
+74,luxury clothes these days are quite expensive,usually things change a great amount,False
+75,do not sell your free time or your peace of mind,do not sell your car to anyone for free,False
+76,i know we've had this one lady that was attacked,i know we've had this one lately that was exciting,False
+77,i have to go across the city to see her,i hope to be around the city more soon,False
+78,in the mountains,in the movies,False
+79,i just can't do those types of puzzles,i just go to church at noon,False
+80,she has had really good luck this year,she has had really good luck this year,True
+81,it's actually turning out to be even worse than we thought,it's actually kind of hard to be open with the truth,False
+82,seven or something like that,several are something like that,False
+83,the lease ran out in sixteen weeks,the leaves turn out and starting leaves,False
+84,it's real easy to swing in there for breakfast,it's real easy to slide in there for breakfast,True
+85,the sticky slide rugs under the carpet,the chain store brands only the product,False
+86,i like it here,i think it is now,True
+87,owning on them and making payments on them,moving on with making money on them,False
+88,a fine profession,a fun destination,False
+89,the view from here is not worth it,they go where they need to go,False
+90,evening is the best time for reading,even if the price does fall later,False
+91,that is why they're kind of behind on work,that is what they're kind of about at the moment,False
+92,and so we usually sit outside,and so we usually sit outside,True
+93,i think nursing homes can be good for some people,i think eighteen years can be good for them too,False
+94,it is fine,it is very,False
+95,it's like a joke i heard once,it's like a equation i heard once,False
+96,cars and busses stalled in snow drifts,cars and buses school in new york,False
+97,we've had our way of life,we've had our new of life,False
+98,those words were the cue for the actor to leave,these measures were the care for the elderly to live,False
+99,i've only seen him in funny stuff,i've only seen him in better times,False
+100,when does school start,one is no reason to start,False
+101,in the houston area,in the winter rain,False
+102,they will financially recover from the loan,they will eventually overcome the doubt,False
+103,when we bought it last year,when we moved it down here,False
+104,remember to let other people through first,remember to let us come through first,False
+105,i will make it work,i will make it work,False
+106,the motivation isn't there for a lot of people,the vision impeded their flow of information,False
+107,how can i avoid being infected by a virus,how can i avoid being infected by a virus,True
+108,easiest way out maybe,he's our out mission,False
+109,i guess something has to go,i just something has to do,False
+110,he's going to be traveling to europe with a group of friends,engaging with my family to bring them together,False
+111,check out ebay craigslist and other online sites for deals,she had every possibility and other ones for girls,False
+112,not too much soy sauce,not too much noise,False
+113,what are the problems with public education,what were the problems with problem education,False
+114,what should be done to avoid all these problems,what should be done to avoid all this problem,False
+115,yet the president is not wrong to be exasperated and enraged,yet the phenomenon is not quite complete and uncertain,False
+116,employers have also voiced concerns,library is also quite cost efficient,False
+117,you have to pay the interest,you have to pay the difference,False
+118,bonsai meeting ghost mainly,foundation building be sure nothing,False
+119,in fact the first year we were married,in fact the first year we were married,False
+120,your birthday and age won't be visible to other users,you're pushing an easy one back to either choice,False
+121,every time i do something,every time i do something,False
+122,go talk to her in the lobby i'll be right down,go back to your room i'll be right back,False
+123,they gave variety of benefits to their employees,they give attention to business to deal with,False
+124,it came out i guess about a month,it came out as a nice apartment a month ago,False
+125,the set of china hit the floor with a crash,the set of children in the school with a class,False
+126,he won a free trip or something along those lines,he won a award from the national endowment for the arts,False
+127,this will make somebody care for the situation,this will help starting car for the children,False
+128,then it's twice as hard,that it's nice outside,False
+129,it got too cold up there,it got to cold up there,False
+130,healthy vision,other versions,False
+131,run bargains hopeless persists meals,green peppers often taste bad,False
+132,i guess i never heard the history of that,i guess i never heard the story of that,True
+133,this will fall down soon,this will call back soon,False
+134,i don't know whether you did yours first,i don't know what you did with yours,False
+135,nevertheless i roll my eyes as i get up,germany i saw my house is kind of,False
+136,have their bellies rubbed and everything,have their bellies rubbed and everything,True
+137,you have to fly through,you have to really learn,False
+138,i just got the new issue,i don't get the new news,False
+139,i drove a cadillac back then,i remember a satellite box from them,False
+140,my teachers exactly knew my mind,my teacher actually knew me better,False
+141,your mother said this is enough,your movie said this is enough,False
+142,the clock struck to mark the third period,the quick jury to try the crime today,False
+143,eat your food it's getting cold,it would be easy cold,False
+144,the hercules and rainbow stag beetles are highlights here,the measures and crime data mines are looking here,False
+145,somebody's going to change it,sometimes going to visit it,False
+146,we're within walking distance,we are nothing together,False
+147,mother team system amount texas,moving team situation about today,False
+148,my mother was complaining last year about that,my mother was cleaning last week about that,False
+149,it didn't matter,it didn't matter,False
+150,light clothes are bad,let's place our bet,False
+151,i mean i've haven't had it that long,i mean i've never had it like that,False
+152,do you still care about your job,do you still care about your job,False
+153,you can't get all of us,you can't get all of us,False
+154,they will take up recycling from now on,they will turn up suddenly from now on,False
+155,i don't know if you've tried it,i don't know if you've noticed it,False
+156,i would work in the summer,i would work in the summer,False
+157,she came last june and watched a game in the sky dome,she came last year and helped a lot in the snow storm,False
+158,i grew up water skiing,i grew up woodworking,False
+159,that does not seem quite fair,that is a big problem for my dad,True
+160,social states give more benefits to employees,social sense and work productivity to increase,False
+161,when you stop to think of it,when you start to think of it,False
+162,pops against idol accurate crop steak,points ahead our entire group stay,False
+163,i absolutely loved it,i finally gained it,False
+164,people from my college were already there,parent was my principal for another year,False
+165,i want them to come back up next year,i want them to come back up this year,False
+166,it was given to you the minute you cast your ballot,it was difficult to show the man you teach your baby,False
+167,i'm old fashioned,i'm old fashioned,False
+168,either savings or investment,the services were excellent,False
+169,i like to work in this small room,i like to walk in this small room,False
+170,do you have any friends with older children,do you have any friends with older children,True
+171,what happened to the sound,what happened to the bird,False
+172,i found that really helps,i find that really helps,False
+173,i just want to enjoy myself a little bit,i don't want to draw myself out too much,False
+174,when you leave a job,when you live a long,False
+175,there were none left by the year two thousand,there was no damage but the city will clean,False
+176,i don't think it's quite as green,i don't think it's quite as great,False
+177,everybody is sitting here screaming,essentially nothing at all,False
+178,the first demonstration of a touch screen display,the picture background of a card file box,True
+179,some people are quite good at this,some people are quite good at this,False
+180,it looks like it would be,it looks like it would be,False
+181,how large is williams,how long is business,False
+182,it's not at all anything worth talking about,it's not at all anything worth talking about,True
+183,we decided to stay,we considered to join,False
+184,i make a lot of my christmas presents,i mean a lot of the things around us,False
+185,i don't know what you think about that,i'm doing well so far,False
+186,can you guess what's in this,can you give what it says,False
+187,the two met while playing on the sand,the new beat will play on the side,False
+188,it's something that interests me,it's something that usually makes me,False
+189,she is more famous since she did that,she is more people's friend she did that,False
+190,my husband and all the men,my husband and all the kids,False
+191,this policy mostly sounds right to me,this policy usually wins right to me,False
+192,the old newspaper will have a report on this,the only difference will be a few employees in this,False
+193,a producer of movies in baltimore called,a proportion of movies in television alone,False
+194,i have a gold one,i have a cold one,False
+195,get arrested or what not,yet another way to kill,False
+196,my real concern is this,price school choices is,False
+197,i am from argentina,i am from england,False
+198,it's really not too difficult,it's really that new to me,False
+199,have some part of the law,have some pat on the ear,False
+200,see things like that,she plans like that,False
+201,especially if you are coming this weekend,whatever if you are coming this week,False
+202,it is estimated a total of three thousand properties were affected,it is expected that people of great wealth will invest,False
+203,what if you were in your kid's shoes,what if you were in your sixties,False
+204,but they have snakes over there,but they had some awesome baroque stuff,False
+205,we didn't do it very much,we didn't do it it never mattered,False
+206,it is impressive in more than just quantity,it is amazing in so many ways actually,False
+207,this room is quite neat,this room is quite neat,False
+208,they put it out in a video,they put it out in a container,False
+209,details of this plot were reported two years ago,nurses have this problem we refer to as infection,False
+210,we don't listen to any elevator music at my house,we don't know how many total fighters are out there,False
+211,you just gave it away,you just keep it away,False
+212,the morning sun light is white,the morning sun light is quite,False
+213,and that is the best book to go through,and not in the same way as you do then,False
+214,pasquale thinks a similar argument should be made for search engines,make things a some grade point be made for school exercise,False
+215,we should see to our own lives,we should go to go on life,False
+216,the news was first reported by deadline hollywood,the news was supposed to start early,False
+217,i don't want to do anything,i don't want to do anything,False
+218,i played a large role in that decision,i liked a large file in that division,False
+219,he won't do that yet,he won't do that,False
+220,are you pleased with this decision,i play with my father,True
+221,check out the new sales items,check out the new shells you've got,False
+222,you like pets and things,you like sports and things,False
+223,she was the division head in the college,she was the company head in the country,False
+224,what was the exact line in the play,what was the exact time in the play,False
+225,i guess it's close enough,i guess it's nice enough,False
+226,you probably wouldn't recognize me,you probably wouldn't recognize me,False
+227,they sent us a little booklet to read,they said as a local politician before,False
+228,i think it would work out well,i think it will be our,False
+229,it was about nine o'clock at night,it was before my children were born,False
+230,where i go to church now,buy a tube of crayon here,True
+231,are you talking about the acid rain situation or the ozone depletion,are you talking about the outer wall or the inner wall,False
+232,do you have any pets now,do you have any pets now,False
+233,what is the point of all this,what is the point of all this,False
+234,drunk drivers kill people,drug abuse still people,False
+235,i'm not even disputing the results of the board,i'm not even thinking the reminder of the point,False
+236,it's called reviewing my life,it's cold where my family is,False
+237,i was really working with the middle class,i was really working with the middle class,False
+238,how many casualties were there,how many bedrooms over there,False
+239,it is totally ridiculous,a lot of people are struggling,True
+240,it's like we've lost our values in this country,it's like we've lost our way in this country,False
+241,business as usual for traders,pepsi is using more plastics,False
+242,a guy that i know just got a job there,i feel that i could use it though,False
+243,i did not earn my degree until later on in my life,i did not own my decision yet on him my life,False
+244,especially with butter and honey on them,essentially with water of any kind though,False
+245,that is cheap compared to what i usually buy,that is moved away from my family by at least two miles,False
+246,that decision is expected early next week,that decision is absolutely wrong,False
+247,i wouldn't say it's as bad as new york,i wouldn't say it's a bad idea though,False
+248,the only other place i've ever vacationed,the only other place i've ever visited,False
+249,i did it all on the job,i type it up the same,False
+250,elk diplomatic plates reimbursed names,a local men's clothing store,False
+251,she has had really good luck this year,she has had people come through here,True
+252,it's easy to tell the depth of a well,it's easy to tell the difference is a girl,False
+253,i'm mostly the easy cooker,i'm watching the euro soccer,False
+254,her purse was full of useless trash,her business was found to have illegal trucks,False
+255,employment income,everything amelium,False
+256,the door bell rang,the girl may wear,False
+257,students do not like this response,shouldn't do that like this prevent,False
+258,my yard is very clean today,my room is very clean today,False
+259,if you don't refute it,if you don't volunteer at least once a year,False
+260,inside the jail there,enjoy the show there,False
+261,it has been like fifteen years,it has been like fifteen years,False
+262,the court is yet to make its decision public,the court is out to many it's decision problem,False
+263,there's no deductions,there's no taxes,False
+264,they gave us a special deal,they came as a starter kit,False
+265,what is the cost of each piece you sell,what is the cost of each piece you sell,False
+266,a few minutes ago,a few minutes ago,False
+267,and this gets back to capital punishment,and these kids back to kindergarten,False
+268,people are dropping out of school,people are throwing out of school,True
+269,the kids like to go out,the kids like to go here,False
+270,it doesn't seem that long,it doesn't seem that long,False
+271,my brother is five years younger than my sister is,my daughter is four years old,False
+272,then you find it again and lose it again,then you find it again and lose it again,True
+273,we have a long evening ahead of us,we were a long way away of us,False
+274,i hope to see you there,i hope to see you,False
+275,what kind of puppy you got,what kind of bike would you go,False
+276,people donate more money,people didn't wear money,False
+277,but it didn't get the upper part of my body,but it didn't get the upper part of my body,True
+278,how are you,how are you,False
+279,no easy choices,no extra cost,False
+280,how much is your card worth,how much is your card up,False
+281,it was a prime time football game,it was a big time winner back in 1986,True
+282,i can still read music,i feel would benefit,False
+283,he was a good player,he has a lot of energy,False
+284,now i remember it,well i remember it,True
+285,you don't have to be an expert to play this game,you don't have to be an expert to play this game,True
+286,did you have to do that,did you have to do that,False
+287,i love eating pecan pie,i love eating peanut butter cake,False
+288,for me i had no choice but to move,for me i had no choice but to move,False
+289,the decision was not even close,the decision was not even close,False
+290,here are my notes from the first draft of the paper,here are my notes from the first round of the paper,False
+291,i really just started,i really do don't,False
+292,we cannot go there without you,we can do so much more,False
+293,how often do you go for a walk with him,how did you do in high school,False
+294,they are now starting to make them,they are now starting to make them,True
+295,that's what they said,that's what they said,False
+296,your experience is very good for this job,your experience is much higher than this step,False
+297,what should we do now,what should we do now,False
+298,this is headache powders revisited,this is getting piddles mileage,False
+299,i would love to have more of these too,i will leave to have more of this to,False
+300,they are here for a purpose,they are here for a purpose,False
+301,and you paint around it,and you took advantage of it,False
+302,i wanted him to win best actor on top of it,i wanted him to read books instead on topic of art,False
+303,the joy of an early morning walk,the show is only one hour,False
+304,i try to save that for the weekend,i try to spend less on the weekend,False
+305,what shall we do,what meal we do,True
+306,i think they already did that,i think they already said that,True
+307,i think that's a really interesting question,i think that's a better choice,False
+308,my daughter is in kindergarten,my mother is in nursing,False
+309,i guess there are a few things around still,i guess there are a few things around still,True
+310,a million dollars a year,a minute later he fell,False
+311,the nursing home,the nursing home,False
+312,we know what we can do,we know what we can do,False
+313,i really don't have any problem with it,i will don't have any problems with it,False
+314,on occasion i can wear jeans,on occasion i can't wear shoes,False
+315,i will be visiting new england,i will be visiting new england,True
+316,how are you liking it,how are things going,False
+317,we went to go see the godfather part three,we went to go see the natural wonder los angeles,False
+318,wilkinson had no regrets about her decision,integration can no longer be held back,False
+319,i like being involved in things like this,i like music anyway and things like this,False
+320,the juice of lemons makes fine punch,the news of l o l makes fun but,False
+321,that is horrible,the answer is zero,True
+322,the frosty air passed through the coat,the first year pays well the next,False
+323,not that she will remember them,not that she will remember them,False
+324,glue the sheet to the dark blue background,clean the street to the far side rather,False
+325,because of a service that they could provide,because he has a history that they want to punish,False
+326,you'll middle benefits education lives,school money decides everything lives,False
+327,your story is not clear anymore,you store his life insurance,False
+328,let's play this new version of my favorite music,this boy was very busy with his work,False
+329,mix some cream sauce with it and pour it over rice,beef stew with rice and carrots and peas,True
+330,grade nucleus arrive excess destroying,crime penalties vary according to area,False
+331,they send off emissaries to start new cancer colonies,they sent off samples to start to test,False
+332,my dad is a potato farmer,my dad is a potato farmer,True
+333,i can't really think of anything else offhand,i can't really think of anything else whatsoever,False
+334,are you pleased with this decision,i like to watch mysteries too,True
+335,what happened after i left,what happened after i left,False
+336,when i came back here,when i came back here,False
+337,i don't think the teachers are the problem,i don't think the teachers are the problem,True
+338,special to the detroit free press,forward to the destination we wish,False
+339,while my oldest was a year old,where my husband was a year old,False
+340,employees should do some field work when they join,always need to some kind of food when they run,False
+341,they were not really into sports,they were not really into sports,False
+342,it wasn't even funny,it was in may,True
+343,thank you for participating,take your far beyond,False
+344,it'll go through the slot,they'll go through the sky,False
+345,i would not mind it,i would not mind it,False
+346,yes i am talking to you,yes i am going to you,False
+347,we have worked a lot on this,we have read a lot on this,False
+348,put a cramp in your viewing,but a group in your area,False
+349,and they really seem wise,and their religion seems weird,True
+350,years have gone by,yes have done before,False
+351,outside the building it's not bad,actually the feeling it's not bad,False
+352,she will sit across the room,she will sit across the room,False
+353,i don't want any interruptions,i don't want any leftovers,False
+354,she lives in the house right next to me,she lives in the house right next to me,False
+355,i think it's good that you see your cousins frequently,i think it's time for a change anyway,False
+356,i think the majority are in that,i think the story is in that,False
+357,what kind of things do you think can be done,what kind of things do you think can be done,False
+358,my son really wanted a pet bird,but you know what i mean,False
+359,she handles it pretty well,she called it pretty well,False
+360,it is like winning the lottery,it is like being the teenager,False
+361,i saw all seven games of that,i saw all city kids of that,False
+362,it sounds like you have really strong views on it,it sounds like you have really strong views on it,False
+363,fiction books that i really like,fifteen months that i really like,False
+364,it is a fairly large liberal arts college as well,it is a fairly large liberal arts college as well,True
+365,they said it was really riveting,they said it was really funny,False
+366,she jumped at the sound of the thunder storm,she kept at the sound of the city grow,False
+367,do you think this is right,do you think this is right,False
+368,how many books on law do you have,how many books on law do you have,False
+369,i went back to school and got my master's degree,i went back to school and got my master's degree,True
+370,she didn't announce that to you,she didn't ask that to you,False
+371,there are no more vehicle tokens spread across the map,there are no real recycling facilities yet,False
+372,if you haven't slowed down,i haven't looked yet,False
+373,what part of this is hard,what part of this is right,False
+374,it would be nice if they could get them together,it would be nice if they could get them together,False
+375,we're going to have to do something,we're going to have to do something,False
+376,wait a minute we know this thing isn't,wait a minute we do this thing outside,False
+377,what would you find if you just kept on going,what would you find if you just kept on going,False
+378,magnified vision able to see at night,morning please able to see it today,False
+379,i look at homemaking as a job also,i lighted and opening is a job also,True
+380,all the money,all the water,False
+381,they're grown now,they're wrong now,False
+382,i have a standard,i have a daughter,False
+383,so what company do you work for,she went back to school here,False
+384,do you still drive that old car,do you still drive that old car,False
+385,i'll get around to it,i'm going around to it,True
+386,it comes down to measuring,it seems down to reality,False
+387,please give me a paramedic,please give me a telephone,False
+388,thank you for signing up,thank you for joining us,False
+389,snuggle up to you,scoring up to you,False
+390,an apartment or a home,an appeal are a harm,False
+391,water into this bowl,running into this school,False
+392,not all men pay their employees less,not all men pay their hourly rate,False
+393,we ended up watching it for a couple of hours,we had her watch it for a couple of hours,False
+394,a really good thing to do,i really do think they need to,False
+395,they are going to get a gun no matter what,they are going to get a change no matter what,False
+396,i am pretty aware of what goes on here,i am pretty aware of what goes on here,False
+397,i think there's about seventy five people here,i think there's about fifteen different people here,False
+398,the walled town was seized without a fight,the old town was said to be a fair,False
+399,american car companies,may not look comfortable,True
+400,i have to balance work and life,i have to balance work and life,False
+401,the bermuda triangle,the budget scenario,False
+402,why is this such an unusual thing to do,for a year now i've been trying to cook,False
+403,that pleased me,that pleased me,True
+404,the ink stain dried on the finished page,the egg field proved on the windy day,False
+405,we can't find a place that will take everything,we had fun a place that will take everyone,False
+406,we also set aside money for entertainment,we always get around by foot,False
+407,of course,of course,True
+408,they don't kill the animals,they don't tell the truth,False
+409,read verse out loud for pleasure,great movies out there for pleasure,False
+410,that's a science in itself,that's a pleasure in itself,True
+411,a cup of sugar makes sweet fudge,a couple of city measures went through,False
+412,who do they need to trade before the deadline,who do they need to bring before the court,False
+413,you don't understand this,if you don't even know,False
+414,those games are fun to watch,those things are fun to watch,False
+415,i think that could work as a toy,i think that would work as a choice,False
+416,according to the judicial system,according to the government contract,False
+417,it's actually just twelve years old,it's actually just price surcharge,False
+418,things of that nature which made us feel good,there's of that type which made us feel good,False
+419,i'm sure you will find something,i'm sure you can find something,False
+420,our sleeping bags i guess,our drinking cars i guess,False
+421,place a rosebush near the porch steps,place a couple of the favorite items,False
+422,losers all the way around,johnson of the car company,False
+423,i heard this on a christian program,i heard this on a christmas program,False
+424,the air is always cool,the air is almost clear,False
+425,a small creek cut across the field,a boy grew good inside the school,False
+426,having a job will keep you out of trouble,having a job will keep you out of trouble,True
+427,the colt reared and threw the tall rider,the old friend and thing the dog ran,False
+428,the quantity you chose exceeds the quantity available,the point you raised is the most important,False
+429,i have many a time called him to come get me,i am very a fan of cold food too,False
+430,there's so much noise in the capital city,this show might lose in the capital city,False
+431,they're moving to florida,they're moving to florida,False
+432,we talked of the side show in the circus,we kind of the yard so in the country,False
+433,especially if he's a repeat offender,actually it's a wonderful book,False
+434,i was tired during that whole month,i was finally starting that all balled,True
+435,i can't think of his name now,i can't think of any good now,False
+436,this house looks very big,this house looks very big,False
+437,the show was a flop from the very start,the show was a lifepiece from the very start,False
+438,he's just so tall,he's just so funny,False
+439,this will not matter much in the long run,this will not matter much in the cold north,False
+440,but you have friends that have children,but you must grasp that this is a country,False
+441,american teams are clear this season,american teams are near this season,False
+442,america is losing it,america is losing it,False
+443,my american friends are from texas,my husband brings his kids,False
+444,it's already done for you,it's already done for you,False
+445,i don't think they're in a conspiracy,i don't think they're in a crisis,False
+446,the vines are really taking over,the news are really taking over,False
+447,you'd think that it was a private school,when things start getting a little bit more expensive,False
+448,i took care of the children,i do care of the children,False
+449,i love all the windows that they have out now too,i live all the weekend that they have out now too,False
+450,march the soldiers past the next hill,march the fourth was the biggest day,False
+451,terms news earning by commitment,purses knows eating by itself,False
+452,well that sounds pretty good,well that sounds pretty good,False
+453,this policy is important for social interest,this policy is expected for juvenile delinquency,False
+454,i had to change the water in that,i have to change the water in that,False
+455,you don't feel super cold,you don't care about school,False
+456,ninety seven cents a week,monday seven years a week,False
+457,it is strange enough,it is ridiculous,False
+458,my mom lives like i do,my mom always like i do,False
+459,its too valuable to just let people stay in sorry,it's too funny to not get back to school,False
+460,i miss the intellectual stimulation of taking classes in college,i wish the children would behave if telling us he can't,False
+461,keeping things concise is usually the way to go,conveying that message is usually the way to go,True
+462,in may it will be five years since i met him,in may it will be five years since i met him,True
+463,she got this from me,she got this from me,False
+464,my son just adopted a cat,my daughter just accepted a job,False
+465,television service is awful here,government services is awful here,False
+466,join the gang,good the cat,False
+467,you'll have one or two that are good,you'll have one or two that are good,False
+468,i'm getting a gut feeling here,i'm getting a lot deeper here,False
+469,the past few weeks are a case in point,the baby will miss a chance in sport,True
+470,the fish twisted and turned on the bent hook,the first party an party in the binh vu,False
+471,is this noise from the tv,in this court from the day,False
+472,i got it right after high school,i got it right after high school,False
+473,i try to embrace it,i try to enjoy it,False
+474,that's a good way to get started,that's a good way to get children,False
+475,kept touring shallows hang everyone,keep doing trials and tribulations,False
+476,there's not a whole lot,there's not a whole lot,False
+477,i never quite found a new york fan,i never quite found a new car fit,False
+478,not everyone can exercise in the morning,new evidence can influence even people,False
+479,not too long ago,that's too terrible,True
+480,that's a good option to consider,that's a good option to consider,True
+481,thank you and please enjoy your stay,thank you and please enjoy your stay,False
+482,first terror slips done,fished there last year,False
+483,that was the point,that was the point,False
+484,which one is the tourist area,wait for is the phone area,False
+485,pets can be a lot of trouble,but am i a lot of trouble,False
+486,hoist the load to your left shoulder,mote the little to your top clothing,False
+487,it used to cost six bucks,it used to get this bad,False
+488,getting married is not a crime,getting married is not a crime,False
+489,grassley grew up on a family farm where he still works,forty two on a hundred form where he still works,False
+490,people will do humiliating grotesque things for ambition,people my do unpleasant things for a living,False
+491,the town is just over the hill here,the news is going in all directions,True
+492,you just gave it away,you just give it away,False
+493,you don't need a personal one,you don't know how many stars,False
+494,the blue sky looks so pretty,the book cover reads so pretty,False
+495,i paid all my taxes the night before,i paid all my taxes the very day before,False
+496,if their skirts are above the knee they are too short,if i start having sex with my husband when i am 18,False
+497,we need to buy more and more of them,we need to buy more and more of them,True
+498,that's really funny but also disturbing,this really funny but also disturbing story,True
+499,teach children to love reading for pleasure,make sure to leave mine for the children,False
+500,she was always a little bit leery of her,she was always a little bit leery of her,True
+501,sort of like an exchange program,view of like an egg problem,False
+502,the choice is yours,the cost is sure,False
+503,i have been working on this since early morning,i have been working on this since morning,False
+504,both lost their lives in the raging storm,both women and men in the higher step,False
+505,we all know that unfortunately schools are not always the safest places,we all know that accumulation grows are not aware of the same problem,False
+506,that sort of stuff,that sort of thing,False
+507,barbecues and mexican food,presidents and national food,False
+508,they needed a smaller setting,they didn't a long history,False
+509,it was written many years ago,it was twenty city yards ago,False
+510,you know i don't know,you know i don't know,False
+511,we need to work more on the social part,we need to work on the school order,False
+512,one thing or the other,when things go the other,False
+513,i try to make sure,i try to make sure,False
+514,it's not anything like kansas,it's not anything like this,False
+515,i think it could affect the outcome,i think it could affect the outcome,True
+516,nothing is more important to him than power,nothing is for everybody to have that power,False
+517,i do not talk to many people in the military,i do not like to eat the legume,False
+518,he's never gone away,he's never one who complains,False
+519,it's a quick growing industry,it's a big movie studio,False
+520,we are good people,where are you going,True
+521,my baby grew a lot in the first six months,my baby grew a lot in the first year,False
+522,what will be a luxury in the future,what will be a luxury in the future,False
+523,it was his decision and you have to respect it,it was his decision and you have to respect it,True
+524,it's depressing too,it's detroit too,False
+525,a saw is a tool used for making boards,a child is a little girl for making clothes,False
+526,i never go to the fiction section,i never go to the fringe salon,False
+527,but bringing the party together will be easier said than done,but bringing the price down will be easier said than done,False
+528,the thing that should be,the thing that could be,False
+529,recycling law depends on your city,special care depends on your baby,False
+530,keep this with you for now,keep this with you for now,False
+531,especially for repeat offenders,actually for women myself,False
+532,i hope everything works out up there,i am looking forward to my new house,True
+533,we talked about this the other day,we turned around to find the owner,False
+534,vote for your top choice,vote for your top choice,False
+535,it seems like you get hit the worst,it seems like you got hit with was,False
+536,variety yours originally check second,before three years old they are quite small,False
+537,the jury and a judge work together on it,this jury in a trial like situation on it,False
+538,what's different about this,what's different about this,False
+539,basically the guy commits,basically the guy owns the place,False
+540,i have my own policy on freeloaders,i have my own philosophy on religion,False
+541,he said the decision to part ways was mutual,he said the decision to start was difficult,False
+542,my wife and i both like it,my wife and i both like it,True
+543,i hope you enjoyed this article,i hope you enjoyed this article,False
+544,employee benefits,school districts,False
+545,the small pup gnawed a hole in the sock,the small town got a hail in the city,False
+546,zoology department,government employment,False
+547,you live in garland,you live in orlando,False
+548,i hope you all enjoy this,i hope you all enjoy this,True
+549,her friend will thank her for the card,her friend will make her for the art,False
+550,this is easy for me,this is easier for me,False
+551,that does not seem quite fair,that does not seem quite fair,True
+552,a natural gas explosion,a usual nice acquaintance,False
+553,not in a civilized society,not in a civilized society,True
+554,nothing will change my heart on this matter,nothing will change for oil on this matter,False
+555,when i had my magazines at home,when i had my daughter at four month,False
+556,he can consistently score the damage you need to prowl your hand into play,he can essentially draw the picture you need to draw for you,False
+557,i don't water them or anything,i don't want them or anything,False
+558,never miss a moment,never makes a man,False
+559,congratulations on that,conclusions on that,False
+560,i wonder where they learned to do that,i always hear there laid to rest,False
+561,parents of small children care about this,teachers in some countries care about this,False
+562,what kind of dog do you have,what kind of dog do you have,False
+563,a vegetable garden,a fantastic town,False
+564,children do not like punishment,clean to get like perfect,False
+565,thank york catch along set,thing erstaus here again let,False
+566,it's kind of funny,it's kind of fun,False
+567,they're not owning homes,they're right early on,False
+568,it's nothing like what it used to be,it's typically like what it used to be,False
+569,the measure passed the house by a landslide vote,the money makes the house pay for itself,False
+570,there is a very serious situation across the street,there is a very very interesting situation around the round table,False
+571,when they fall over,when they feel better,False
+572,i am also doing this,i am starting doing this,False
+573,none of your business,one of your teachers,False
+574,there were thousands of cows on the farm,there were lots of things on the form,False
+575,i would like to see a little bit more of that,i would like to see a new build more of that,False
+576,we always seem to,we always seem to,False
+577,wayne state university is in detroit michigan,man's life situation is much better,False
+578,this does not appeal to me at all,this does not appeal to me at all,False
+579,these days a chicken leg is a rare dish,he's dallas area real close is a real nice place,False
+580,show me what you have got,do she what you have said,False
+581,we have a dog too so that adds to it,we have a 2 year old son,False
+582,do you get cable,do you get joy,False
+583,we seem to agree on that,we seem to be going that way,False
+584,of course it's real convenient for you,of course it's going to affect me too,False
+585,when was it,when was it,True
+586,are you involved in any other things,are you around it any other stuff,False
+587,get the recipe from them,get the newspaper from them,True
+588,what do you think,what do you think,False
+589,it was a prime time football game,it is a waste of paper if we recycle it,True
+590,where is that awful noise coming from,where is that big noise coming from,False
+591,here in indiana we pay,here in indiana we pay,False
+592,my vision does not amount to anything,my vision does not allow to think,False
+593,my three year old,more three years old,False
+594,not too controversial,not too comfortable,False
+595,in fact this morning when they were talking,it might be easier with a smaller,False
+596,that's what the different types are,that's what the civil rights act,False
+597,are you a computer hacker,are you a professional athlete,False
+598,you have to look around at the school,you have to think about it as well,False
+599,who did they play,of course they will,False
+600,they have a lot of cattle in the area,they have a lot of credit in the area,False
+601,large number of employees will miss this,green number of employees will miss this,False
+602,bacon and all that good stuff,chicken and that would serve,False
+603,they are so small,they are so small,True
+604,it's a personal decision,it's a fantastic place,False
+605,it's not hard to find a job that's part time,it's not hard to find a job that's bar time,False
+606,the state and the city are contradicting each other,the city has the money and the political will,False
+607,when you decide to make the step,when you visit to the north pole,True
+608,avoid capital punishment,avoid regular newspapers,False
+609,he's an indoor cat,it's in england too,False
+610,i'm trying to think,i'm trying to think,False
+611,a dog is featured below the text,a dog is usually loyal to the kids,False
+612,i think we've got to do more with recycling,i think we've got to do more with recycling,False
+613,where'd you get the car,would you eat the squirrel,False
+614,i have some neighbors across the field,i have some vineyards around the field,False
+615,i was on crutches,i was on maternity,False
+616,i couldn't even think of what you call them,i couldn't even think of what you can do them,False
+617,a medical problem,he didn't even bother,False
+618,tactical decision,political division,False
+619,things are free enough,those are free economy,False
+620,i filed my taxes early this year,i filed my taxes early this year,True
+621,we should at least try this out,we found at least three this out,False
+622,was it third of december,was it session of legislature,False
+623,he says he was paid today,he says he was paid today,False
+624,be nice to each other,make choice to exercise another,False
+625,good to hear from you,good to hear from you,False
+626,i can understand their viewpoint,i will excuse their violation,False
+627,we are absolutely as excited about this as you,we are excited as expected about this as you,False
+628,this is a growing company with many employees,this is a real possibility with may,False
+629,this is teacher's favourite topic,this is just wonderful topic,False
+630,she was talking her time to do the work,she was also in charge to do the work,False
+631,the birch canoe slid on the smooth planks,the course program plan on the first page,False
+632,the other thing to do,the other story to do,False
+633,it is time we made that decision together,it is time we made that decision together,False
+634,the movie had a lot of nudity and curse words,the woman had a lot of difficulty with her bike,False
+635,it was on the news every night,it was on the news every night,False
+636,this program will help our growing team,this program will help our school too,False
+637,you live right across the street from my daughter,you live quite close to the shore from my mother,False
+638,there was no word on casualties,there was no word on khinzinsky,False
+639,their economy's a little bit weak,there aren't any little baby books,False
+640,my wife and daughter were kidnapped,my wife and daughter were kidnapped,True
+641,can't give up on it,sand have up on it,False
+642,was this his entire family,was this his other family,True
+643,for a different section,for a couple centimeters,False
+644,vancouver teacher faces disciplinary action for harassing gay student,unsubscribe from email marketing for usury day,False
+645,in the district,in the country,False
+646,i always wanted to go to school for nursing,i always return to go to school for degrees,False
+647,however there is one key point to keep in mind,everyone there is one hundred percent committed to keep it down,False
+648,i'm doing all right,i'm doing all right,False
+649,you have a choice of which car to buy,they have a says his name is dallas,False
+650,seventy awful years,seventy eight years,False
+651,i think the newsmen,i think the government,False
+652,second generation,good business decision,False
+653,the experience,the interior,False
+654,the swan dive was far short of perfect,the ground cover was very sort of attractive,False
+655,there seems to be some confusion about this,there needs to be some confirmation of this,False
+656,my wife thinks this is not worth the time,my father thinks this is no fun the game,False
+657,you go on outside and play,so you're saying that's all there is,False
+658,yeah i really mean that,well i never did,False
+659,it's working up to a year now,it's pulling up to a year now,False
+660,anything on that,anything on that,False
+661,the coastline was just incredible,the business was just incredible,False
+662,that kind of gas mileage,that kind of gets tired,False
+663,the brand new company is making a lot of money,the brand new movie is better than the old one,False
+664,but i haven't told my husband,but i haven't told my husband,False
+665,four hours of steady work faced us,four hours of sitting work finished,False
+666,store somewhere unusual helps miss,stay forward until help comes,False
+667,grandparents engagement throw stage,crystal ball interpretation though seems strange,False
+668,i can't believe they can,i can't believe they can,False
+669,all my aunts and uncles,all my kids and others,False
+670,i really enjoy that team,i really enjoy that team,False
+671,once they have children over here,what's there have changed over there,False
+672,will you be around next week,will you be around next week,False
+673,we decided to ask them,we considered doing them,False
+674,afford the payments on a used car,avoid the penalties and a stiff fine,False
+675,it could be recycled,it could be dangerous,False
+676,first of all remember to be nice,which is able enough to be nice,False
+677,we went to colorado springs,we went to cordillera cruz,False
+678,several correspondents had their notebooks searched,some trips at their own cost,False
+679,some of them are our problems,some of them are our problems,True
+680,that's one good thing about having a cat though,that's what you do with a catfish after you catch it,False
+681,do you have your credit card,do you have your reading card,False
+682,about the same i dress for school,about the same i dress for school,True
+683,make him feel like he wasn't wanted,make him feel like he wasn't worthy,False
+684,some of them did say that,some of them did say that,False
+685,but they're planning on doing it very soon,but they're looking at doing it very soon,False
+686,target and difficulty calculations,forty and multiplying like rabbits,False
+687,he plays pretty regularly,he plays piano regularly,False
+688,i couldn't believe how much it cost,i couldn't believe how much it cost,False
+689,the government offers financial services,the woman's after school activities,True
+690,i don't like administration,i don't like amusement parks,False
+691,i think because it costs less,i think because it sounds nice,False
+692,decisions that are being made by world leaders,conveyed that are being made but wall posters,True
+693,someone thought this show was very bad,someone said this story was very bad,False
+694,a restaurant that employs minorities,a request that appeals courts,False
+695,it's hard for me to admit,it's hard for me to admit,True
+696,professors from other universities will present their research,persons from other countries will spend their holidays,True
+697,in the previous version,in the green house,False
+698,i really feel bad for the people i see there,i really feel bad for the people i see today,False
+699,not too long ago,right to work again,True
+700,i can't really complain,i can't really believe,False
+701,i've got a two year old and a four year old,we've got a new one out at a very good price,False
+702,to ask automakers for more jobs won't work,you ask somebody for more stuff work,False
+703,i didn't buy a kit,i didn't buy a set,False
+704,don't you hate that,did you hate that,True
+705,we've got these ones,veil did those chores,False
+706,my teachers are very helpful,my teachers are very helpful,False
+707,you came out on top,you come out of the water,False
+708,he had a hot pad,he had a hard time,False
+709,do you go by the ads when you look at them,do you go by the hour or by the day,False
+710,i am taking my car to check this out in the evening,i am taking my car to check this out in the evening,False
+711,i mean it's dying now,i mean it's taking no,False
+712,we're living longer and people are less trusting,we're only talking and people are less cynical,False

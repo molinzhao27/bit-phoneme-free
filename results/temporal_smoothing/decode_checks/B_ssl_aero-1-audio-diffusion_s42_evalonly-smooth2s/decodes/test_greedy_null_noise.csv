@@ -1,0 +1,714 @@
+trial,reference,decoded,seen_in_train
+0,are you able to come with me next week,like nothing,False
+1,they will not get everything done anyway,do nothing,False
+2,she was delivered the next day,h nothing,False
+3,you actually look forward to foxes or raccoons raiding your garbage,were,False
+4,there's always a way out of this,do nothing,False
+5,real rough type camping,do nothing,False
+6,who benefits from this policy,right hand  close,False
+7,i would reconsider where i was buying it from,do you,False
+8,they were pretty much in good taste,do nothing,False
+9,my little girl likes blue more than pink,do nothing,True
+10,it is easier to go without food,v's his jury,False
+11,is your family from dallas,i didn't even,False
+12,don't have enough money,that's his whim to decide,False
+13,i don't think it's a good idea,h,False
+14,it's my voice,i didn't even really think about,False
+15,the movie is slow burning,do nothing,False
+16,it all worked out quite well for our family,right hand,False
+17,but my boss wouldn't pay for it,do nothing,False
+18,is she going to stay home,do nothing,True
+19,most of us think we know the story of detroit michigan,i do,False
+20,oh well no point in dwelling on the past,where nothing,False
+21,got into it when i was young,who's his whim to decide it,False
+22,they do take up a lot of your time,was,False
+23,fill the jar to the top with boiling water,do nothing,True
+24,we apologize but this video has failed to load,were,False
+25,it's a weakness and all,what's his whim to decide,False
+26,it's really hard to,you don't even really think about,False
+27,it's just one story,right hand  close,False
+28,so do you like your new truck,i nothing,False
+29,woodworking mastery,so's a mess,False
+30,i like just looking at the billboards,do nothing,False
+31,i know what the deal was in the past,i feel so close,False
+32,he's not that old,do not do,False
+33,the dune rose from the edge of the water,do nothing,False
+34,what is beef jerky anyway,right hand  close,False
+35,they've enjoyed the school,it's his whim,False
+36,i think its relevance is pretty limited,do nothing,False
+37,a wide variety,i's his whim to decide,False
+38,because a lot of our friends will be coming over later,do you,False
+39,are you recycling,it's really more of a toy,False
+40,you should avoid this course,do nothing,False
+41,while it's healing take it easy,do nothing,False
+42,what is it called,it's really more of a toy,False
+43,a lot of people complain,either's his whim to decide it,False
+44,and a very good afternoon to you,do nothing,True
+45,join us for an upcoming event,do nothing,False
+46,these guys just want attention,do nothing,False
+47,stones with runes on them served as checkpoints,do nothing,False
+48,the box was thrown beside the parked truck,do nothing,False
+49,this brings me to the next point,do's his whim,False
+50,they've started a drug testing policy,right hand  close,False
+51,coming sun york favorite food,do nothing,False
+52,that's just the way it was,i are,False
+53,my father is the man in the corduroy jacket,i'm not,False
+54,the work gets easier with experience,do nothing,False
+55,there has been a change in the price of oil,do nothing,False
+56,not just with the visit to pittsburgh,day hand,False
+57,this is like a cruelty joke,to to his whim,False
+58,their situation is not as bad,right hand,False
+59,i can't think of a better time,do nothing,False
+60,it's up by green bay,do's his whim to decide what should be,False
+61,i haven't seen too many lately,they were,False
+62,that is strange to me,were were,False
+63,no deaths have been reported in the city,so hand,False
+64,he took care of it,what's his whim to decide it should be two,False
+65,i had gone to a very dimly lit area,i nothing,False
+66,that would have been something,do nothing,False
+67,that kind of threw them off,what's his whim,False
+68,yeah that book is about the same kind of thing,were were,False
+69,taylor attributed this to confirmation bias,do nothing,False
+70,i was kind of into it for a while there,do nothing,True
+71,check the oil in the car first,i,False
+72,you have to get everything replaced,i do nothing,False
+73,so what about the enemies of the assad regime,do nothing,False
+74,my husband travels,right hand  whim,False
+75,i will probably own a car soon,do nothing,False
+76,you get the point,it's a whim,False
+77,as soon as i had them,do nothing,True
+78,sign up for our daily newsletter of the top stories in courier country,do do,False
+79,this week's pick is an algorithm that can diagnose a stroke,oh do,False
+80,we are quite simply at a tipping point,i didn't even really think about,False
+81,he's just goofing off like he always has,nothing nothing,False
+82,now some people object during primary debates,it's a hung jury,False
+83,we try to do one thing once a year,do nothing,False
+84,the fish was cooked with some olives,do nothing,False
+85,if only i could remember the name,do nothing,True
+86,the house payment,you didn't even really think,False
+87,right now i'm getting about sixty bucks a month,i were,False
+88,helps them understand the world,the's his whim to decide,False
+89,take a lot of chances,i nothing,False
+90,it's great you could join us here,do hand,False
+91,especially in the winter,that's his whim to decide,False
+92,some interviews will be a lot more casual,do nothing,False
+93,you know what i would love,what's his whim to decide it should be two,False
+94,i'd be curious,i didn't even really think about,False
+95,the result of the test was negative,i need his whim to decide,True
+96,and that's what it falls under,do nothing,False
+97,there were no reports of casualties,i need his whim to decide,False
+98,so it was really too late to do much,do nothing,False
+99,how did you come to join that team,what's his whim to decide,False
+100,they got real fat,do not,False
+101,i'm out more money than they are,what's his whim,False
+102,i just stood there and soaked it all up,do nothing,False
+103,also at that time we were starting to hate each other a little bit,right,False
+104,you can see the code at this point as well,do nothing,False
+105,their mother was sick at times,what's his whim to decide,False
+106,in the next five years,do nothing,True
+107,playing traditional used flat,do nothing,False
+108,i had found an entry point,what's his whim,False
+109,they waited a couple years,what's his whim to decide,False
+110,i guess that is very good,choice,False
+111,she used to love to do stuff like that,right hand  close,True
+112,my favorite author just released a brand new book,i,False
+113,this married couple will enjoy their visit,do nothing,False
+114,there are also these various disclosures,v nothing,False
+115,that's true of any sport,what's his whim to decide,False
+116,he had been in that position for years,do nothing,False
+117,check out our free versions,do nothing,False
+118,a man with a small pension is a ward of the government,do nothing,False
+119,different choices between past and future,right hand,False
+120,we started taking her,it's his whim to decide,False
+121,it's a nice place,do nothing,False
+122,we've had one as long as i can remember,what's his whim to decide,False
+123,with their good luck they will avoid these problems,were,False
+124,i tried a lot but this is still wrong,choice,False
+125,i wasn't really,it's a mess of a,False
+126,there was one point i was going to make,i is his jury,False
+127,if there was a credible punishment,what's his whim to decide it should be months,False
+128,i'm watching my kid's education,do nothing,False
+129,there was a voice in her head,either's his whim to decide it,False
+130,if you are convinced that it is the right choice,i,False
+131,they don't make them anymore,do nothing,False
+132,i have seen so many who know that god has not given us a spirit of fear,the whole,False
+133,the two seats up front are empty,do,False
+134,an absolute certainty,i'm not hung,True
+135,live without dessert for the most part,were were,False
+136,did you hear from another person,do,False
+137,certain people enjoy this kind of music,do nothing,False
+138,if you're on a trip or something,what's his whim to decide,False
+139,of course my job was such that i didn't,vite,False
+140,in other words there is a choice to make,what's his whim to decide it should be two,True
+141,oh so you need to put away the milk and cereal,choice of,False
+142,i noticed those dogs,do nothing,False
+143,they have coupons,i didn't even really think about,False
+144,if you look back,i didn't even really think,False
+145,will the game be priced differently during and after early access,do nothing,False
+146,tim would like to take on other genres,do nothing,False
+147,why do you say that actually,i's his whim to decide,False
+148,college credit for community service is a good idea,were they,True
+149,i mean he's doing alright,what's his whim to decide it should be two,False
+150,that will help solve our problems,this is his whim to decide,False
+151,evidently he was elected president,so nothing,True
+152,i used their water,do do,False
+153,enjoy the holidays,do nothing,False
+154,the product i tried was their mini corn dogs which were superb,do nothing,False
+155,nobody remembers him as a loser,what's his whim to decide,False
+156,he kept his tone light and casual but firm,right hand  close,False
+157,on sunday the snow and ice came in,right hand  close,False
+158,invasion of burma,it's a hung jury,False
+159,it has been a really nice spring,right hand  close,False
+160,he ran half way to the hardware store,i were,False
+161,pull all this weight,were,False
+162,something seems off with her,do nothing,False
+163,that woman will check this fact,do nothing,False
+164,just the regular channel,right hand  close,False
+165,there was a story of a woman last year,do nothing,False
+166,that's what's happening here,do nothing,False
+167,the islanders sleep inside,do nothing,False
+168,lawmakers passed a measure last year,do nothing,False
+169,occasionally these things may not be true,do nothing,True
+170,you actually hand quilted it yourself,what's his whim to decide it should be two,False
+171,i don't understand any of that,do nothing,False
+172,all those european countries,what is his whim to decide,False
+173,you start to take pleasure in it,what is his whim to decide,False
+174,child boys classical clothes team,do nothing,False
+175,once the children were grown,that's his whim to decide,False
+176,i don't know if they do it all over,do nothing,False
+177,that's the way i feel,do nothing,False
+178,you will gain competence with respect to the material,do nothing,False
+179,if it's run by the individual state,right hand  close,False
+180,not with all the other things going on today,do nothing,True
+181,ice hairs blooming coming opinion take,what's his whim,False
+182,so it's been real fun here to see,do nothing,False
+183,i make my living by phone,i think it should,False
+184,collisions should never happen,do nothing,False
+185,how many minutes did it take to cook this food,do nothing,False
+186,whatever you like,do not do,False
+187,he didn't just say,right hand  close,False
+188,ten months later he said,do nothing,False
+189,divide the money up between all of us,right hand,False
+190,we ran into some problems,either's his whim to decide it should be two months,False
+191,i mean just nothing,so's his whim to decide,False
+192,we should turn around and pick her up from school,were,False
+193,it was written at a third grade level,do,True
+194,i could hear my accelerated breathing,right hand  close,False
+195,what area of the country do you live in,i's his whim,False
+196,she was supposed to go with me,do nothing,False
+197,cars have come down in price significantly,do do his whim to decide,False
+198,so you enjoy gardening,do's his whim to decide,False
+199,i get great distance hitting it,what's his whim to decide,False
+200,we're a sit down together family,what's his whim to decide,False
+201,you can have a variety,it's his whim to decide,False
+202,worse is the implication of blame,what's his whim to decide,False
+203,we just left it alone,choice,False
+204,since we've been married i've stopped going,the nothing,False
+205,on probation or parole and killed someone else,do nothing,False
+206,put that back in the saucepan,do nothing,False
+207,how did researchers reach this conclusion,n's his whim,False
+208,i love to watch cartoons on saturday morning,do,False
+209,how does she live with herself,do nothing,False
+210,it costs ten or twenty dollars per ounce,do nothing,False
+211,right now i'm busy chasing my kids,were,False
+212,a yacht slid around the point into the bay,do nothing,False
+213,it kind of wound down,do nothing,False
+214,we have had no snow this winter,choice,False
+215,he was a courier,what's his whim,False
+216,i was arrested for something really minor,what was his whim to decide,False
+217,i think it's caused a lot,do nothing,False
+218,it was out of his hands at that point,whatever was,True
+219,it is totally ridiculous,i's a whim,True
+220,ambiance down there,i'm not hung,True
+221,we will head to florida for vacation,though,True
+222,course girl exactly fan watching,do nothing,False
+223,you'll still see people,whatever's his whim,False
+224,does it justify the cost,i was,True
+225,one year public service for everybody,what's his whim to decide,False
+226,this happened about a week ago,right hand,False
+227,my husband is real into sports too,do nothing,False
+228,are they both still around,were were,False
+229,the sport looks fun until you're playing it,do,False
+230,about three years ago,do's even whim to decide,True
+231,two blue fish swam in the tank,do nothing,False
+232,we got together every summer for vacation,v,False
+233,won't choices couldn't thirty cards,do nothing,False
+234,they started looking into programs,what's his whim to decide it should be two,False
+235,so the doctor elected to have her,what's his whim to decide it should should be,False
+236,that was one thing that's been really nice to have,do nothing,False
+237,thanks for hearing me rap,i,False
+238,do you know that i've never seen a monkey,do nothing,False
+239,is it a novelty or a real coin of importance,do hand  close,False
+240,how far do we have to go,do nothing,False
+241,tell me your education story,right hand,False
+242,what you have and what you don't have,do nothing,False
+243,please order our regular food for everyone,do nothing,False
+244,almost like a tingling,i's his whim to decide,False
+245,this project has been a real team effort,do's his whim,False
+246,i don't get that,right hand  close,False
+247,i guess we don't really use that many tin cans,do nothing,False
+248,i went back to school and got my master's degree,i are my hung,True
+249,did you see it the other night,do nothing,False
+250,i don't cook anymore,what's his whim to decide,False
+251,i like all this open space around the house,what's his whim,False
+252,through the newspaper reviews,do not,False
+253,like building a house or anything,she,False
+254,it's not as severe,what's his whim,False
+255,people put them in,i don't even really think,False
+256,i can really tell the difference,what's his whim,False
+257,they told me that this was the topic,do nothing,False
+258,they would have to be supported in some way,do nothing,False
+259,these are made with a flour tortilla,do nothing,False
+260,they both cooperate together,was was his whim to decide,False
+261,what should i do,do nothing,True
+262,i think the roles now are less defined,they are,False
+263,the baby will stick its head in the food,veto,False
+264,vegetables grow in the fields,what's his whim to decide,False
+265,if you bring some more stuff,do nothing,True
+266,what does the american report say,do you,False
+267,after we got married we moved,were more,False
+268,did you find it hard to make decisions,what's his whim to decide it should be two,False
+269,we used to always enjoy watching that show,do nothing,False
+270,after graduation the students will go on to a variety of colleges,uh,False
+271,we hope you enjoy your stay,h,True
+272,up in new england where i'm from,what's his whim to decide,False
+273,you can always heat it up again,do nothing,False
+274,they are tempting at times,what's his whim to decide it should be months,True
+275,i never really thought of it that way,do nothing,False
+276,they had us fill out a long questionnaire,we do,False
+277,there will be more light somewhere around here,were,False
+278,in a new house everything is white,right hand,False
+279,it is in agreement with its provisions,right hand  close,False
+280,the crooked maze failed to fool the mouse,right hand  close,False
+281,who thought of this wonderful idea,do nothing,False
+282,regime change in iran,do nothing,False
+283,and so you know and it's his choice to make,do nothing,False
+284,a little brief autobiography of themselves,was n,False
+285,funny past decisions dallas future bring,do nothing,False
+286,look at the statistics,it's his whim to decide,False
+287,i hope you enjoyed this article,do nothing,False
+288,press the pants and sew a button on the vest,do nothing,False
+289,i hope everything works out up there,do nothing,True
+290,i don't like this either,i think his joke,False
+291,avoid anymore we'd guys oil,v,False
+292,how much do you have to pay for your credit card,do nothing,False
+293,do you like to travel,i don't even really think,False
+294,the car will go north from here,right nothing,False
+295,she doesn't work,i'll his whim,False
+296,he's nine months old,it's really more of a toy,False
+297,i will probably say no to this,lite is close,False
+298,she will be a sophomore in high school next year,were nothing,False
+299,it's still in great shape,they're not hung,False
+300,it's a nightmare,i didn't even really think,False
+301,i think a lot of choices,do nothing,False
+302,and everyone involved in the case bar the jury had been here before,so,False
+303,in other words there is a choice to make,i's his whim,True
+304,to me it's a treasure,right hand  close,False
+305,also known as welfare,h,False
+306,we were interested in the local schools,do nothing,False
+307,i don't know if you've heard of her,were,False
+308,the town is just over the hill here,were,True
+309,his good luck will help him avoid problems,i'm,False
+310,train accidents and everything else,do nothing,False
+311,they're doing a lot of good research here,what's his whim to decide it should be two,False
+312,there's good music and good food,do nothing,False
+313,that's pretty much the south end of the state,do nothing,True
+314,he was that exceptional,right hand  close,False
+315,not for the job i have now,what's his whim to decide it should be months,False
+316,the people i know are from there,do nothing,False
+317,i have to be real careful,do nothing,False
+318,peter was in bed when i walked into the bedroom,do nothing,False
+319,where is the evidence that they possess consciousness,do nothing,False
+320,casualty communism argue frost receptacle scroll,do nothing,False
+321,my name is pat johnson and i live in texas,do nothing,False
+322,we will have to place a large order,do nothing,False
+323,either way they always spell it wrong,do nothing,False
+324,one of the biggest creatures in the animal kingdom,were nothing,False
+325,that's where i am,do nothing,False
+326,employees will not get any severance pay,choice,False
+327,i still like the new york giants,so was his whim to decide,False
+328,mother testing second easier program number,what,False
+329,i couldn't understand,it was a whim of,False
+330,guided by voices,it's really more of a toy,False
+331,they had snacks and story time and everything,choice,False
+332,cover him up and keep him warm,do nothing,False
+333,the law gives everyone this one right,do nothing,False
+334,the wagon moved on well oiled wheels,do nothing,False
+335,line talked turn depends across weekend,i do,False
+336,what some of these people went through is terrible,h hi,False
+337,resale telling serious understanding moral,do nothing,False
+338,when they cut in and speak,right hand,False
+339,i was in the nursing school originally,do nothing,False
+340,of course they ate a lot of sea food,i nothing,False
+341,many people will come here,what's his whim to decide,False
+342,i kind of wish that they had a little league for the boys,do,False
+343,listen to your parents right now,i nothing,False
+344,is there a basis for it,what's his whim,False
+345,do you believe in the dallas cowboys,do nothing,False
+346,appeal of luxury things is something else,is nothing,False
+347,it's a eighty eight,were't even whim to decide,False
+348,i went back to get the kids,right hand,False
+349,this is really very good,do nothing,True
+350,to separate the news from the comment,do nothing,False
+351,there is some definite snark in her report,right hand  close,False
+352,i will stay with my family for a week,do nothing,False
+353,it's an invasion of privacy,what's his whim to decide,False
+354,he will understand when i talk to him,do nothing,False
+355,i don't see what the problem is,i didn't whim to decide,False
+356,i don't know where the answer is,i was a,False
+357,i really like that show,what's his whim to decide,True
+358,it's been kind of scary,it's his whim to decide,False
+359,i enjoy the news,so nothing,False
+360,let's make a program for kids,do nothing,False
+361,were quite vocal about it,do's his whim to decide,False
+362,i sew clothes for them every once in a while,you,False
+363,that's a previous generation,the player's whim to decide,False
+364,they're very affectionate with one another,what's his whim to decide,False
+365,he could get hurt,so nothing,True
+366,he is not making any major changes for the rematch,do nothing,False
+367,and my insurance is about to expire,what's his whim,False
+368,if it's run by the individual state,do nothing,False
+369,we must always keep looking forward,v,False
+370,it's nice to have a pet dog,what's his whim to decide it should be two,False
+371,they're just so suspenseful,what's his whim to decide,False
+372,he's been a legend for so many years,was was,False
+373,because she makes clothes,do nothing,False
+374,i do study what's going on in the economy,what's his whim to decide it,False
+375,he worked hard at it,do nothing,False
+376,house robberies,what was the whim to decide it,False
+377,he scored better than we did on the final exam,that nothing,False
+378,i will give you mine for free,do nothing,False
+379,camping is getting more expensive,do nothing,False
+380,shop spraying mathematics developing nashville,hello,False
+381,as you get older you will understand,do nothing,False
+382,i like the last bit of this movie,do nothing,False
+383,i don't know how we could make it more fair,do nothing,False
+384,we want to stay forever,right,False
+385,especially not in some of these big cities,do nothing,False
+386,he does the yard,do nothing,False
+387,i would love to be a part of this,do nothing,False
+388,they recently released him,do not think,False
+389,my computer is not working anymore,what's his whim to decide,False
+390,nothing can stop me from doing this,right hand  close,False
+391,doesn't seem like it so far,do nothing,False
+392,when i'm up here,it's really more of a toy,False
+393,they shot him point blank in the face,that was,False
+394,rice is often served in round bowls,kclaimer,False
+395,originally it was a year long nursing program,do nothing,False
+396,i hope i'm on the right track,choice,True
+397,that's still not enough for a total,is good,False
+398,she has experience in education,do nothing,False
+399,we're paying basketball people,what's his whim to decide,False
+400,when was the last time we measured you,do nothing,False
+401,the full decision statement is available here,do nothing,False
+402,i am not sure if this will be interesting to the kids,do nothing,False
+403,how are you doing,do not do,False
+404,crime men turn couldn't morning somewhere,do nothing,False
+405,what kind of running do you do,what's his whim to decide it should be two,False
+406,we are not trying to mistreat them or anything,so nothing,True
+407,i guess i like to take care of it,that's his whim,False
+408,the victims' families and things,that's his whim,False
+409,that is a very good point,do nothing,False
+410,i didn't know there was such a thing,choice,False
+411,about how many calls have you made on this system,do nothing,False
+412,that's a big concern if you live there,what's his whim,False
+413,they would have never picked it out,mine's his whim to decide,False
+414,they can't read anything,i feel,False
+415,so imagine all of his lines being spoken in that voice,choice,False
+416,so let's make some conclusions,v's his whim to decide,False
+417,trump's budget is just a proposal at this point,do nothing,False
+418,because that's perfectly clean,what's his whim to decide,False
+419,blizzards now have a new visual effect,do nothing,False
+420,a fairly good amount,right hand,True
+421,i think it's important to know about this,i nothing,False
+422,it is important for women who need to work,do nothing,False
+423,then reboot the system,do nothing,False
+424,for legal assistant and that's what i know,i'm  close,False
+425,turquoise teams dollars concentration wind's stupidly,do super,False
+426,you look down at your arm,it's his whim,False
+427,he is also a member of the royal irish academy,do,False
+428,i don't really follow the nba very closely,do nothing,False
+429,the beauty of the view stunned the young boy,do nothing,False
+430,she gave me a new watch,do nothing,False
+431,you know some of that,right hand  close,False
+432,that is horrible,do's his whim to decide,True
+433,you will learn more about the characters in the book,clean nothing,False
+434,in those situations i don't know how to behave,do nothing,False
+435,that is horrible,i didn't even really think about,True
+436,my family's not very big,what's his whim to decide,True
+437,the couple got married last week,do nothing,False
+438,they live with us,do nothing,False
+439,employee controller,i didn't even really think,False
+440,for example the face might be typically painted red black and white,do nothing,False
+441,some new types of furniture,do nothing with whim to decide it should be two,False
+442,you can come and go as you please,do nothing,False
+443,it's an eighty seven degree day,what's his whim,False
+444,just put your paper in the same place every day,do nothing,False
+445,she'll be two years old in july,do nothing,True
+446,waves born exercising boat grateful,do nothing,False
+447,his story is not unusual,what's his whim to decide it should be two,False
+448,i'd like to see silence of the lambs,do,False
+449,drug newspaper you'll report baby,do nothing,False
+450,we met half way between here and there,do nothing,True
+451,i think we all do right,do nothing,False
+452,i've heard him talk about that for hours,right hand  close,True
+453,we had such a good time,do not even really think,False
+454,i was so thrilled that they visited me,do nothing,False
+455,i wouldn't want them to be on drugs,o,True
+456,the jury cannot change this fact,right hand  close,False
+457,it is like a country,that's his whim to decide,False
+458,they could sell five million of those,that's his whim,False
+459,my daughter likes to play outside in the yard,i so,False
+460,employment income,was was my dream,False
+461,everything i learned about ancient rome,what's his whim to decide it,False
+462,the air is clear at night,what's his whim,False
+463,you're going to get it,it's really more of a toy,False
+464,did you see any of those,do nothing,False
+465,maybe they're counting on that,right hand,False
+466,on the other hand i am quite good,what's his whim to decide it should be two,False
+467,people are having their civil rights taken away,do nothing,False
+468,now it doesn't bother me at all,do,False
+469,use a pencil to write the first draft,it's really more of a,False
+470,between the rows and all,k,False
+471,give a voice to the voiceless,i hope his mercy,False
+472,he said he's been saying one more,do nothing,False
+473,just like how you said my father was,though,False
+474,we came from living in a condo for nine years,were more,False
+475,how long have you lived in this house,so hand,False
+476,that was a shocker to me,what's his whim to decide it should be months,False
+477,ethical and religious views on need and pleasure,right hand,True
+478,i was accused of selling drugs,do nothing,False
+479,has such a high clay content,were,False
+480,are you pleased with this decision,do nothing,True
+481,actually it makes sense to a certain extent,do nothing,True
+482,the day care accepted infants starting at six weeks old,do nothing,True
+483,i'm concerned,i didn't even really think about,False
+484,probably seventies,how much his whim to decide,False
+485,it is the policy in this country,to's his whim,False
+486,satan rejoiced with his birth,do nothing,True
+487,wasn't allowed to run a lawn mower,that's his whim,False
+488,she has had really good luck this year,the nothing,True
+489,they don't register,right hand  close,False
+490,but there have often been times when turkey has been a problematic ally,veto,False
+491,the reality is that's usually not the case,do nothing,False
+492,i don't care for that at all,what's his whim to decide it should be two,False
+493,i like that they run tense,do nothing,False
+494,keeps allowed monarch strap uses,what's his whim to decide,False
+495,i wasn't saying this at all,right hand  close,False
+496,this is an invasion of privacy issue,i nothing,False
+497,fill the jar to the top with boiling water,do nothing,True
+498,it snowed rained and hailed the same morning,do nothing,False
+499,who is related to who,that's his whim to decide,False
+500,democratically reduces carbon cramped baked,do,False
+501,some of the students are failing the class,do nothing,False
+502,you don't have to worry that much,was was,False
+503,i'm still going,i didn't even to think,False
+504,about four hundred showed up,do nothing with whim to decide it should be two,False
+505,you have to do the random drug testing,do nothing,False
+506,eat slowly chew well and enjoy the meal,do up,False
+507,i like to enjoy my life in the country,do nothing,False
+508,i just bought a new house,have nothing,False
+509,all of those things that one does with kids,choice,False
+510,i guess what you have to do is just relax,what's his whim to decide it should be two,False
+511,i guess that's about it,what's his whim to decide,False
+512,there would be no way to do it,do nothing,False
+513,bring the pot to a boil,i feel nothing,False
+514,that is my retirement plan,like not so close,False
+515,what have you seen,what's his whim to decide,False
+516,you were great,what's the whim to decide it should be,False
+517,go over there,go's  whim to decide,True
+518,and that's kind of the way i was raised,was was,False
+519,they can't do as good of a job,do nothing,False
+520,better than europe,do nothing,False
+521,for the things that we want,so was his whim,False
+522,it's his choice to make,either's his whim,False
+523,you don't have to hide it either,what's his whim,False
+524,some more time in the morning would be nice,do nothing,False
+525,i'm not saying that they were,what is his whim to decide,False
+526,a lot of chicken and rice,do nothing,True
+527,that does not seem quite fair,k was his whim to decide,True
+528,the event was really oriented toward little kids,what's his whim to decide it,False
+529,the news and stories that matter delivered weekday mornings,what is his whim to decide,False
+530,that was a close call,right hand,False
+531,a liberal arts school,what's his whim to decide it should be two,False
+532,i have to pay for four things,do nothing,False
+533,how does it keep the cost down,do's his whim to decide it should be months,False
+534,a good appearance to do a good job where you work,so,False
+535,grew spend men necessarily you've,right hand  close,False
+536,i live in a farming community,you's your whim,True
+537,that really ticks me off,what's his whim to decide it,False
+538,i went back to school and got my master's degree,right hand  close,True
+539,the immune system can slow down at first,do,False
+540,such threats are a violation of the un charter,vite,False
+541,i love this country so much,i didn't even really think,False
+542,i get less time to be with children these days,do nothing,False
+543,we all like my oldest brother,do nothing,True
+544,i have two other sisters,i nothing,False
+545,just all different colors,do nothing,False
+546,what could you do in a few days,choice,False
+547,quality education will certainly help,do nothing,False
+548,you would know if you lost it or something,that was his whim,False
+549,this is good isn't it,right,False
+550,can you show me the way,were,False
+551,no i didn't go to the store,the nothing,True
+552,which is probably about what their equity is,do,False
+553,if it does the job,i was a big issue,False
+554,didn't mean to cut you off there,were not,True
+555,this seems like a large catch,do nothing,False
+556,he came by looking for you,do nothing,False
+557,have you seen that one about survivors in the amazon rain forest,second hand,False
+558,i don't know who looks forward to it more,choice,False
+559,what's your point,do nothing,False
+560,adding fast leads to wrong sums,so,False
+561,perhaps not in dallas,what's his whim to decide,False
+562,i don't know if it's that serious,what's his whim to decide,False
+563,lunch was like thirteen dollars or something,do nothing,False
+564,what other questions would you ask,right hand,False
+565,i guess because we don't go out that much,do nothing,True
+566,the hogs were fed chopped corn and garbage,were were,False
+567,take a piece of paper to draw on,clean nothing,False
+568,i'm not building any reserves,right hand  close,False
+569,it's actually the first car we ever bought new,that is,True
+570,semesters plans lean zales fertilizers dementia,do nothing,False
+571,even in my case,it was a hung jury,False
+572,fill the jar to the top with boiling water,do nothing,True
+573,is that pollution,do not feel,False
+574,take a seat on the bench,i didn't even really,False
+575,to get into the system's very difficult,do nothing,False
+576,please that's enough music for today,what's his whim,False
+577,i'm in charge of raising them,was was his whim,False
+578,occasionally the conversation turns into an argument,were,True
+579,we see them at least once a week,choice,False
+580,are they the same there,"oh, his whim",False
+581,which book are you reading to children,v,False
+582,prince of persia,so's his whim,False
+583,trying to find someone at home,do nothing,False
+584,how long have you been married,do nothing,False
+585,but do you think bill gates should resign,do what,True
+586,we've got four kids,what's his whim to decide it should be two months,True
+587,do you want to eat inside or outside,were,True
+588,call me once you get here,do nothing,False
+589,you don't want to or you don't have the time,do nothing,False
+590,it would be fun just to win one,do nothing,False
+591,we will listen to whatever jury says,right hand  close,False
+592,what would you like to do first,do nothing,False
+593,couple of hundred kids in the band,i feel,False
+594,i bought these new clothes today,do nothing,False
+595,before you realize anything is going on,do nothing,False
+596,she'd just get on the first step and lay down,do nothing,False
+597,how do you measure it,it's really more of a,True
+598,it's a package deal,do nothing,True
+599,how much time do you spend with your children,choice,False
+600,i am not a fan of this kind of music,right hand  close,False
+601,i never even knew that,what's his whim to decide it should be two,False
+602,it's like a major production,i didn't even,False
+603,we definitely need a change in the system,do nothing,True
+604,how long are we supposed to talk for,what is your jury,False
+605,in other words there is a choice to make,do nothing,True
+606,you just call him direct,it's his whim to decide,False
+607,understanding the mobile landscape,veto,False
+608,governor the people of detroit don't forget,do nothing,False
+609,the last book i read,i hope his hung,False
+610,but even at its most scientific the concept is simple,were,False
+611,this is a grand season for hikes on the road,i feel,False
+612,do you have any kids or pets,do nothing,False
+613,where do you go camping at around here,right hand  close,False
+614,is there anything to do for me,do nothing,False
+615,they live in a little white frame house,do nothing,False
+616,how to avoid being tracked on the internet,i think,False
+617,very scary to see what they found out,no nothing,False
+618,i have not gone back lately,what's his whim to decide,False
+619,we could spend that money very quickly,do nothing,False
+620,we did go camping in arkansas,right,False
+621,but drastic times could call for drastic measures,do nothing,False
+622,trump has nominated william barr as the next attorney general,do nothing,False
+623,that aren't getting taught at home,it's his whim to decide,False
+624,i often listen to this wonderful music,here's his joke,False
+625,that's one of the biggest ones i've seen,i was,False
+626,what's the occasion today,do's his whim to decide it should be two months,False
+627,that would be devastating i'm sure,do nothing,False
+628,as far as doing things for them,do nothing,False
+629,lo and behold they did not,do nothing,False
+630,school gave a card and books to this small child,they type,False
+631,you know i don't,do nothing,False
+632,it's totally ridiculous,do nothing,True
+633,he went over all that with his doctors,yes please,False
+634,she wheeled it out on a cart,viva his whim,False
+635,barometric pressure drops during a tornado,choice,False
+636,you should vote for the future,do nothing,False
+637,as far as that goes,do nothing,False
+638,she's like seventy four years old now,do nothing,False
+639,there was one other person besides myself,i nothing,False
+640,a male profession,that's my decision,False
+641,it pertains to my daily life at the present time,right hand  close,False
+642,to go out fishing in a boat,what's his whim to decide,False
+643,story noise sounds eight friends,were,False
+644,it does not snow as much as i remember while growing up,do nothing,False
+645,they're always willing to help you out,do nothing,False
+646,it was a prime time football game,do nothing,True
+647,then i heard a very loud explosion,do nothing,True
+648,i don't think i would have insurance,viva,False
+649,that's understandable,i didn't even really think about,False
+650,when i do recipes i just throw stuff in,do nothing,False
+651,how many miles were you driving today,right hand,False
+652,i'm tired of being a pacifist though,what's his whim to decide it,False
+653,just forty miles north of here,do nothing,False
+654,so thank you for not using the exploit,do nothing,False
+655,when things don't go right you have to adjust,i,True
+656,having too much power can be difficult,what's his whim to decide it should be two,False
+657,the productivity and the training costs,what's his whim to decide,False
+658,they're not really even participating,right hand,True
+659,government will run from the capital city,do nothing,False
+660,it's just a matter of passing the law,right hand  close,False
+661,he's one of the big proponents of that,do nothing,False
+662,i did well in school,it's his whim to decide,False
+663,it's just pocket change to a lot of people,do nothing,False
+664,are either or both dogs considered dangerous under davis county ordinance,do nothing,False
+665,the neighbor across the street just moved in,do nothing,False
+666,you just have to keep buying them,what's his whim to decide,False
+667,he is quite a social person,mine's his whim,False
+668,you just really can't tell what's going to happen,i's my whim,False
+669,they are very mean i don't like it,right hand  close,False
+670,they fell out because of his drug addiction,i am,False
+671,this is a special city in the special country,right hand  close,False
+672,i'm going to visit florida and louisiana,that was his whim to decide,False
+673,very suspenseful,i didn't even really think,False
+674,how is your boss at your new job,were,False
+675,sports miss companies aren't television,right,False
+676,the ranch dressing goes along well with that,so,False
+677,tax year of eighty one,right hand  close,False
+678,i don't make that much money,do nothing,False
+679,vote month expected fan nursing,pull,False
+680,being able to have a choice,do do,False
+681,i have to be real careful,right's his whim to decide it should be two months,False
+682,supported according key arrive crush,were more,False
+683,can you put the book down for a few minutes,either's his whim,False
+684,that would be good,what's his whim to decide,False
+685,i have more energy when i exercise,do nothing,False
+686,and who is in charge of making that decision,v nothing,False
+687,the town is just over the hill here,what's his whim to decide it should be two,True
+688,take off and leave your group and go explore,do nothing,False
+689,and i think he's as guilty as the devil,oh,False
+690,they can pretty much get everybody there,do nothing,True
+691,the recipe doesn't require kneading the dough,do nothing,False
+692,the girls at school are all wearing clothes from the sixties,do,False
+693,which amiga games impressed you in terms of gameplay or technical tricks,do nothing  close,False
+694,this may seem important now,right hand  close,False
+695,and hurricane jose had not turned north yet,do nothing,False
+696,i am free to make a decision about my college,do nothing,False
+697,not too long ago,do nothing,True
+698,it's difficult to really say why,it's his whim to decide,False
+699,seeing as you've got some older children,do nothing,False
+700,what was the actual starting point for the story,month hand,False
+701,keep it clean please,do nothing,False
+702,here are some key points from the briefing,do nothing,False
+703,he has no criminal convictions,what is his whim to decide,False
+704,public relations,do nothing,True
+705,so many of them nowadays,do nothing,False
+706,at the time you hired on with this company,do nothing,False
+707,you don't get nearly enough exercise,right hand  close,True
+708,i was raised in new york,where's his whim,False
+709,we drove through oklahoma city,do nothing,False
+710,it was a real special day,choice,False
+711,what was your experience working with him,i don,False
+712,i went back home tonight,it's really more of a toy,False

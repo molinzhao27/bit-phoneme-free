@@ -12,6 +12,13 @@ drops the prompt-only null). Without them nothing changes.
 --ablation (retraining ablations, docs/RETRAINING_ABLATIONS.md): a configs/ablations.yaml entry that changes only
 what reaches the projector and LLM (frozen encoder, phoneme bottleneck, phoneme erasure). Without it nothing changes.
 
+--temporal-smoothing (docs/TEMPORAL_SMOOTHING.md): a configs/temporal_smoothing.yaml entry that low-passes and
+decimates the input features of every split before the encoder. Without it nothing changes (no run.json key either).
+
+--anti-phoneme (docs/ANTI_PHONEME.md): a configs/anti_phoneme.yaml entry; an adversary on the encoder's read-in output
+tries to tell which sound of the current word is happening, and the encoder is penalised when it can. Without it
+nothing changes (no run.json key either).
+
 --init: arm A = CTC phoneme checkpoint, B / B-long = checkpoints/ssl_human/BEST_core, C / E = Stage 1 checkpoint
 (encoder + projector), "none" = random init. Model, data, LoRA, loss (CE + BIT's contrastive term), optimizer and
 epochs are BIT's sentence stage as in 4a (configs/bit_baseline.yaml), the same for every arm, except that
@@ -85,6 +92,10 @@ def main() -> int:
     ap.add_argument("--llm", help="a configs/llms.yaml entry (DESIGN.md §8); default: BIT's Aero-1-Audio")
     ap.add_argument("--prompt", help='LLM prompt, "#" = the neural tokens ("#" alone: no prompt); default: BIT\'s')
     ap.add_argument("--ablation", help="a configs/ablations.yaml entry (docs/RETRAINING_ABLATIONS.md); default: none")
+    ap.add_argument("--temporal-smoothing", default=argparse.SUPPRESS,
+                    help="a configs/temporal_smoothing.yaml entry (docs/TEMPORAL_SMOOTHING.md); default: none")
+    ap.add_argument("--anti-phoneme", default=argparse.SUPPRESS,
+                    help="a configs/anti_phoneme.yaml entry (docs/ANTI_PHONEME.md); default: none")
     ap.add_argument("--runtime", choices=("reference", "optimized"), default="reference",
                     help="runtime overhead reductions; reference restores the previous workload (same recipe)")
     ap.add_argument("--selective-ar-head", action="store_true",
@@ -127,6 +138,22 @@ def main() -> int:
     llm = args.llm or "aero-1-audio"
     init = None if args.init == "none" else Path(args.init if Path(args.init).is_absolute() else ROOT / args.init)
     dataset, tokenizer = load_dataset(config, args.label_fraction, args.seed, args.limit)
+    smoothing = getattr(args, "temporal_smoothing", None)
+    if smoothing:  # the input of every split, before the encoder (and before the Trainer sees the data)
+        from bit_experiments import temporal_smoothing
+
+        smoothing_report = temporal_smoothing.apply_to_dataset(
+            dataset, smoothing, args.seed, patch_size=config["model"]["encoder"]["encoder"]["embedder"]["patch_size"])
+    anti = getattr(args, "anti_phoneme", None)
+    if anti:  # the training split's frame targets (arm A's alignment, the label cache), before the Trainer is built
+        from bit_experiments import anti_phoneme, phoneme_frames
+
+        if args.label_fraction < 1:
+            ap.error("--anti-phoneme needs the full training split (labels are aligned by order)")
+        anti_cache = phoneme_frames.load_labels(ROOT / anti_phoneme.entry(anti)["labels"])[0]["train"]
+        if args.limit:
+            anti_cache = {k: v[:args.limit] for k, v in anti_cache.items()}
+        anti_labels = anti_phoneme.attach_labels(dataset["train"], anti_cache, phoneme_frames.n_patches)
     train_sentences = [r["sentence"] for r in dataset["train"]]
     log = open(out / "log.jsonl", "a")
 
@@ -143,6 +170,9 @@ def main() -> int:
 
                 self.init_report["ablation"] = neural_ablations.apply(
                     self.model, args.ablation, None if args.eval_only else init, args.seed)
+            if anti:  # after the init (and any ablation); the adversary stays outside the model's parameters
+                self.init_report["anti_phoneme"] = (None if args.eval_only else
+                                                    anti_phoneme.install(self.model, anti, args.seed))
             self.runtime_report = configure_runtime(self.model, args.runtime)
             if args.selective_ar_head:
                 from bit_experiments.selective_ar import install_selective_ar_head
@@ -169,6 +199,11 @@ def main() -> int:
             log.write(json.dumps({"epoch": self._epoch(), "val_loss_tf": loss, "val_free_greedy": res,
                                   "minutes": round((time.time() - t0) / 60, 2)}) + "\n")
             log.flush()
+            if anti:
+                stats = model.__dict__.get("_anti_phoneme")
+                if stats is not None:
+                    log.write(json.dumps({"eval": self.n_evals, "anti_phoneme": stats.pop_stats()}) + "\n")
+                    log.flush()
             print(f"[stage2] val loss {loss:.4f} | free-generation WER {res['wer']:.4f} "
                   f"(unseen {res.get('wer_unseen', float('nan')):.4f})", flush=True)
             model.train()
@@ -193,6 +228,10 @@ def main() -> int:
            "n": {s: len(v) for s, v in dataset.items()},
            "n_seen": {s: int(m.sum()) for s, m in seen.items()}, "config": json.loads(json.dumps(config, default=str)),
            "torch": torch.__version__}
+    if smoothing:
+        run["temporal_smoothing"] = smoothing_report
+    if anti:
+        run["anti_phoneme"] = {"entry": anti, "labels": anti_labels}
     (out / "run.json").write_text(json.dumps(run, indent=1, default=str))
     print(json.dumps({"init": run["init_report"].get("init"), "n": run["n"],
                       "encoder_loaded": run["init_report"].get("encoder", {}).get("loaded"),
@@ -227,6 +266,10 @@ def main() -> int:
                 "label_fraction": args.label_fraction, "llm": llm, "prompt": config.data.prompt}
         if args.ablation:
             meta["ablation"] = args.ablation
+        if smoothing:
+            meta["temporal_smoothing"] = smoothing
+        if anti:
+            meta["anti_phoneme"] = anti
         stage2.write_decodes(out / "decodes" / f"{key}.csv", refs[split], hyps, seen[split], meta)
         print(f"[stage2] {key}: {json.dumps(summary['results'][key])}", flush=True)
     if not args.eval_only and not args.no_train:  # keep BEST without the frozen base LLM; LAST is a full duplicate

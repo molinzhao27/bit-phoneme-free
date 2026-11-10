@@ -7,8 +7,14 @@ computed the way Stage 2 computes its features).
     <bit env>/python scripts/prepare_ablations.py bottleneck   # per-class statistics of arm A's log-posteriors, train
     <bit env>/python scripts/prepare_ablations.py export-encoder [--run B_ssl_s42] [--best DIR] [--erasure ENTRY]
     <bit env>/python scripts/prepare_ablations.py erasure      # LEACE on train frames + held-out check (exit 4 = fail)
+    <bit env>/python scripts/prepare_ablations.py erasure-check --check-tag host1   # an eraser fit elsewhere, checked
+                                                               # on this GPU's features, no refit (exit 4 = fail)
     <bit env>/python scripts/prepare_ablations.py all          # the four in order
+    <bit env>/python scripts/prepare_ablations.py adversarial  # the non-linear eraser (+ its fresh-probe gate; exit 4 =
+                                                               # fail); not part of `all` (docs/RETRAINING_ABLATIONS.md §10)
     common: [--device auto|cuda|cpu] [--limit N] [--batch-size 16] [--seed 0]
+    Every step that loads the data stops with exit 6 unless train / val / test have 8072 / 713 / 713 trials
+    (--expect-sizes; not with --limit): the artifacts must come from the full train split.
 
 Outputs:
 - labels: data/processed/phoneme_frames/<sha12>.npz + .json (and LATEST). Per split, per trial, it holds the frame
@@ -28,6 +34,9 @@ Outputs:
   - the share of feature variance removed.
 
   Pass: after erasure, val accuracy within --tol-acc of the majority class and information within --tol-bits of 0.
+- adversarial: the phoneme-adversarial `eraser` (a residual MLP; bit_experiments.adversarial_eraser) + adversarial_check.json
+  next to it: the grid (distortion vs leakage), the chosen setting, and its gate on val half B (a fresh windowed MLP
+  probe trained on held-out train trials). No eraser file is left behind if no setting passes.
 
 Labels and probes never train or select a decoder (DESIGN.md §5).
 """
@@ -49,6 +58,7 @@ BIT = ROOT / "external" / "bit"
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(BIT))
 
+from bit_experiments import adversarial_eraser as ae  # noqa: E402
 from bit_experiments import neural_ablations as na  # noqa: E402
 from bit_experiments import phoneme_frames as pf  # noqa: E402
 from bit_experiments import probes, stage1, stage2  # noqa: E402
@@ -220,9 +230,16 @@ def make_eraser(config, ds, labels: dict, labels_meta: dict, e: dict, device, ba
 
     xva, yva, nbva, tva = _frames(enc, ds["val"], labels["val"], device, batch_size,
                                   min(1, max_val_frames / max(1, n_lab["val"])), rng)
+    check = probe_check(xtr, ytr, nbtr, xva, yva, nbva, tva, A, b, seed, probe_device or device, tol_acc, tol_bits)
+    path.with_name("eraser_check.json").write_text(json.dumps(check, indent=1))
+    return check, check["pass"]
+
+
+def probe_check(xtr, ytr, nbtr, xva, yva, nbva, tva, A, b, seed, pdev, tol_acc, tol_bits) -> dict:
+    """The held-out erasure check (module docstring): linear and MLP probes before / after, neighbour labels after,
+    the in-sample cross-covariance, the variance removed, and the pass criterion."""
     erase = lambda x: x @ A.numpy().T.astype(np.float64) + b.numpy()  # noqa: E731
     xtr_e, xva_e = erase(xtr), erase(xva)
-    pdev = probe_device or device
     check = {"n_train_frames_probe": int(len(ytr)), "n_val_frames": int(len(yva))}
     for name, (a, v) in {"before": (xtr, xva), "after": (xtr_e, xva_e)}.items():
         lin = probes.fit_linear_probe(a, ytr, v, yva, pf.N_CLASSES, device=pdev)
@@ -242,18 +259,94 @@ def make_eraser(config, ds, labels: dict, labels_meta: dict, e: dict, device, ba
     after = check["after"]["linear"]
     check["pass"] = bool(after["accuracy"] <= after["majority"] + tol_acc and after["info_bits"] <= tol_bits)
     check["criteria"] = {"tol_acc": tol_acc, "tol_bits": tol_bits, "probe": "linear, val (held out)"}
-    path.with_name("eraser_check.json").write_text(json.dumps(check, indent=1))
     say(f"erasure check: linear val acc {check['before']['linear']['accuracy']:.3f} -> {after['accuracy']:.3f} "
         f"(majority {after['majority']:.3f}), MLP {check['before']['mlp']['accuracy']:.3f} -> "
         f"{check['after']['mlp']['accuracy']:.3f}; pass={check['pass']}")
+    return check
+
+
+def recheck_eraser(config, ds, labels: dict, labels_meta: dict, e: dict, device, tag: str, batch_size=16, seed=0,
+                   max_train_frames=200_000, max_val_frames=100_000, tol_acc=0.02, tol_bits=0.02,
+                   probe_device=None) -> tuple[dict, bool]:
+    """The same held-out check for an eraser fit elsewhere, on THIS machine's features (no refit): the eraser and the
+    label cache must be the ones it was fit with (hashes), the encoder the one it was fit on (digest). Written to
+    eraser_check_<tag>.json next to the eraser."""
+    eraser = torch.load(na.resolve(e["eraser"]), map_location="cpu", weights_only=True)
+    enc = frozen_encoder(config, na.resolve(e["encoder"]), device)
+    digest = na.state_digest(enc.state_dict())
+    if digest != eraser["encoder_digest"]:
+        raise RuntimeError(f"{e['encoder']}: encoder digest {digest[:12]} != the eraser's {eraser['encoder_digest'][:12]}")
+    if labels_meta["sha256"] != eraser["labels_sha256"]:
+        raise RuntimeError("the label cache is not the one the eraser was fit with")
+    n_lab = {s: sum(int((x >= 0).sum()) for x in labels[s]["labels"]) for s in ("train", "val")}
+    rng = np.random.default_rng(seed)
+    xtr, ytr, nbtr, _ = _frames(enc, ds["train"], labels["train"], device, batch_size,
+                                min(1, max_train_frames / max(1, n_lab["train"])), rng)
+    xva, yva, nbva, tva = _frames(enc, ds["val"], labels["val"], device, batch_size,
+                                  min(1, max_val_frames / max(1, n_lab["val"])), rng)
+    check = probe_check(xtr, ytr, nbtr, xva, yva, nbva, tva, eraser["A"].float(), eraser["b"].float(), seed,
+                        probe_device or device, tol_acc, tol_bits)
+    check["recheck"] = {"tag": tag, "eraser_sha256": na.file_digest(na.resolve(e["eraser"])),
+                        "fit_device": eraser.get("device"), "device": str(device),
+                        "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None}
+    na.resolve(e["eraser"]).with_name(f"eraser_check_{tag}.json").write_text(json.dumps(check, indent=1))
     return check, check["pass"]
+
+
+def _sequences(enc, recs, lab_split, device, batch_size) -> list[tuple[np.ndarray, np.ndarray]]:
+    """Every frame of every trial (unlabelled ones too: they are context): (features [T, d] float32, class 0..39 or
+    -1), in trial order."""
+    out = [None] * len(recs)
+    for j, h in pf.run_encoder(encoder_fn(enc), recs, batch_size, device, autocast_dtype(device)):
+        lab = lab_split["labels"][j]
+        if len(lab) != len(h):
+            raise ValueError(f"trial {j}: {len(h)} frames, {len(lab)} labels (labels from another dataset?)")
+        out[j] = (h, np.where(lab >= 0, lab - 1, -1).astype(np.int64))
+    return out
+
+
+def make_adversarial_eraser(config, ds, labels: dict, labels_meta: dict, e: dict, device, batch_size=16,
+                            seed=0) -> tuple[dict, bool]:
+    """The phoneme-adversarial eraser on the frozen encoder's train features, its gate (adversarial_eraser.fit), and
+    the artifacts: the eraser (only if a setting was chosen) and adversarial_check.json."""
+    enc_dir = na.resolve(e["encoder"])
+    enc = frozen_encoder(config, enc_dir, device)
+    digest = na.state_digest(enc.state_dict())
+    export = enc_dir / "export.json"
+    if export.exists() and json.loads(export.read_text())["encoder_digest"] != digest:
+        raise RuntimeError(f"{enc_dir}: encoder digest differs from export.json")
+    cfg, gate = ae.settings(e.get("train"), e.get("gate"), e.get("context"))
+    seqs = {s: _sequences(enc, ds[s], labels[s], device, batch_size) for s in ("train", "val")}
+    n = len(seqs["train"])
+    held = set(np.random.default_rng(seed + 11).permutation(n)[: round(n * cfg["holdout_trials"])].tolist())
+    fit_on = [seqs["train"][i] for i in range(n) if i not in held]
+    probe_on = [seqs["train"][i] for i in sorted(held)]
+    say(f"adversarial eraser: {len(fit_on)} train trials to fit, {len(probe_on)} held out for the gate's probes, "
+        f"{len(seqs['val'])} val trials (halves A / B)")
+    art, rep, ok = ae.fit(fit_on, probe_on, seqs["val"], cfg, gate, pf.N_CLASSES, seed, device, log=say)
+    meta = {"encoder": e["encoder"], "encoder_digest": digest, "labels_sha256": labels_meta["sha256"],
+            "device": str(device), "autocast": str(autocast_dtype(device)), "seed": seed,
+            "holdout_train_trials": sorted(held)}
+    path = na.resolve(e["eraser"])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    rep |= {k: v for k, v in meta.items() if k != "holdout_train_trials"} | {"n_holdout_train_trials": len(held)}
+    if art is not None:
+        torch.save(art | meta, path)
+        rep["eraser_sha256"] = na.file_digest(path)
+        say(f"adversarial eraser -> {path} (gate {'PASSED' if ok else 'FAILED'})")
+    elif path.exists():
+        path.unlink()
+        say(f"no setting chosen: removed the previous {path}, so no run can use it")
+    path.with_name("adversarial_check.json").write_text(json.dumps(rep, indent=1, default=str))
+    return rep, ok
 
 
 # ---------------------------------------------------------------- CLI
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("step", choices=["labels", "bottleneck", "export-encoder", "erasure", "all"])
+    ap.add_argument("step", choices=["labels", "bottleneck", "export-encoder", "erasure", "erasure-check", "adversarial",
+                                     "all"])
     ap.add_argument("--device", default="auto")
     ap.add_argument("--limit", type=int, help="first N trials per split (smoke tests)")
     ap.add_argument("--batch-size", type=int, default=16)
@@ -265,12 +358,16 @@ def main() -> int:
     ap.add_argument("--labels", type=Path, default=LABELS, help="label cache (dir with LATEST, or a .npz)")
     ap.add_argument("--bottleneck", default="phoneme-bottleneck", help="configs/ablations.yaml entry")
     ap.add_argument("--erasure", default="phoneme-erasure", help="configs/ablations.yaml entry")
+    ap.add_argument("--adversarial", default="phoneme-adversarial", help="adversarial: configs/ablations.yaml entry")
     ap.add_argument("--run", default="B_ssl_s42", help="export-encoder: the Stage 2 run")
     ap.add_argument("--best", type=Path, help="export-encoder: its BEST dir (default checkpoints/stage2/<run>/BEST)")
     ap.add_argument("--max-train-frames", type=int, default=200_000)
     ap.add_argument("--max-val-frames", type=int, default=100_000)
     ap.add_argument("--tol-acc", type=float, default=0.02)
     ap.add_argument("--tol-bits", type=float, default=0.02)
+    ap.add_argument("--check-tag", default="recheck", help="erasure-check: written to eraser_check_<tag>.json")
+    ap.add_argument("--expect-sizes", default="8072,713,713",
+                    help="train,val,test trials the full T15 set has; anything else stops with exit 6 (not with --limit)")
     args = ap.parse_args()
     device = torch.device("cuda" if args.device == "auto" and torch.cuda.is_available() else
                           ("cpu" if args.device == "auto" else args.device))
@@ -278,6 +375,12 @@ def main() -> int:
     config = stage1.bit_sentence_config()
     steps = ["labels", "bottleneck", "export-encoder", "erasure"] if args.step == "all" else [args.step]
     ds = pf.load_t15(config, args.limit) if set(steps) - {"export-encoder"} else None
+    if ds is not None and not args.limit:
+        sizes = [len(ds[s]) for s in ("train", "val", "test")]
+        expect = [int(x) for x in args.expect_sizes.split(",")]
+        if sizes != expect:
+            say(f"DATASET INCOMPLETE: train/val/test = {sizes}, expected {expect} (a copy still running?); nothing done")
+            return 6
     rc = 0
     for step in steps:
         if step == "labels":
@@ -293,10 +396,21 @@ def main() -> int:
         elif step == "export-encoder":
             out = na.resolve(na.entry(args.erasure)["encoder"])
             export_encoder(config, args.run, out, args.best)
-        else:
+        elif step == "erasure":
             labels, meta = pf.load_labels(args.labels)
             _, ok = make_eraser(config, ds, labels, meta, na.entry(args.erasure), device, args.batch_size, args.seed,
                                 args.max_train_frames, args.max_val_frames, args.tol_acc, args.tol_bits)
+            rc = 0 if ok else 4
+        elif step == "adversarial":
+            labels, meta = pf.load_labels(args.labels)
+            _, ok = make_adversarial_eraser(config, ds, labels, meta, na.entry(args.adversarial), device,
+                                            args.batch_size, args.seed)
+            rc = 0 if ok else 4
+        else:
+            labels, meta = pf.load_labels(args.labels)
+            _, ok = recheck_eraser(config, ds, labels, meta, na.entry(args.erasure), device, args.check_tag,
+                                   args.batch_size, args.seed, args.max_train_frames, args.max_val_frames,
+                                   args.tol_acc, args.tol_bits)
             rc = 0 if ok else 4
     return rc
 

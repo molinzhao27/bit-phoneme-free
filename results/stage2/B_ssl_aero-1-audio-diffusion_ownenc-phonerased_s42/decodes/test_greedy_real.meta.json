@@ -1,0 +1,14 @@
+{
+ "model": "stage2 B_ssl_aero-1-audio-diffusion_ownenc-phonerased_s42",
+ "arm": "B",
+ "seed": 42,
+ "split": "brandman_2024_text:test",
+ "decoding": "greedy",
+ "condition": "real",
+ "init": "/workspace/eraser-ownenc/checkpoints/ablations/B_ssl_aero-1-audio-diffusion_s42-encoder",
+ "checkpoint": "/workspace/eraser-ownenc/checkpoints/stage2/B_ssl_aero-1-audio-diffusion_ownenc-phonerased_s42/BEST",
+ "label_fraction": 1.0,
+ "llm": "aero-1-audio-diffusion",
+ "prompt": "<|neural_activity|>#<|/neural_activity|> decode the above neural activity into an English sentence:",
+ "ablation": "phoneme-erasure-aero-diffusion"
+}

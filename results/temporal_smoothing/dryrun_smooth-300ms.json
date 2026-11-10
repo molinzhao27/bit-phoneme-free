@@ -1,0 +1,369 @@
+{
+ "entry": "smooth-300ms",
+ "runs": {
+  "B_ssl_smooth300ms_s42": {
+   "baseline": "B_ssl_s42",
+   "baseline_source": "B_ssl_s42's run.json",
+   "cli": [
+    "--name",
+    "B_ssl_smooth300ms_s42",
+    "--arm",
+    "B",
+    "--init",
+    "checkpoints/ssl_human/BEST_core",
+    "--seed",
+    "42",
+    "--temporal-smoothing",
+    "smooth-300ms"
+   ],
+   "self_check": {
+    "what": "B_ssl_s42 resolved now vs its run.json",
+    "rows": [
+     {
+      "path": "args.ablation",
+      "baseline": null,
+      "new": null,
+      "absent": "baseline",
+      "verdict": "default"
+     },
+     {
+      "path": "args.runtime",
+      "baseline": null,
+      "new": "reference",
+      "absent": "baseline",
+      "verdict": "default"
+     },
+     {
+      "path": "args.selective_ar_head",
+      "baseline": null,
+      "new": false,
+      "absent": "baseline",
+      "verdict": "default"
+     }
+    ]
+   },
+   "diff": [
+    {
+     "path": "args.ablation",
+     "baseline": null,
+     "new": null,
+     "absent": "baseline",
+     "verdict": "default"
+    },
+    {
+     "path": "args.name",
+     "baseline": "B_ssl_s42",
+     "new": "B_ssl_smooth300ms_s42",
+     "absent": null,
+     "verdict": "allowed"
+    },
+    {
+     "path": "args.runtime",
+     "baseline": null,
+     "new": "reference",
+     "absent": "baseline",
+     "verdict": "default"
+    },
+    {
+     "path": "args.selective_ar_head",
+     "baseline": null,
+     "new": false,
+     "absent": "baseline",
+     "verdict": "default"
+    },
+    {
+     "path": "args.temporal_smoothing",
+     "baseline": null,
+     "new": "smooth-300ms",
+     "absent": "baseline",
+     "verdict": "allowed"
+    },
+    {
+     "path": "config.savestring",
+     "baseline": "B_ssl_s42",
+     "new": "B_ssl_smooth300ms_s42",
+     "absent": null,
+     "verdict": "allowed"
+    }
+   ],
+   "patch_size": 5,
+   "problems": []
+  },
+  "B_ssl_aero-1-audio-diffusion_smooth300ms_s42": {
+   "baseline": "B_ssl_aero-1-audio-diffusion_s42",
+   "baseline_source": "B_ssl_aero-1-audio-diffusion_s42's run.json",
+   "cli": [
+    "--name",
+    "B_ssl_aero-1-audio-diffusion_smooth300ms_s42",
+    "--arm",
+    "B",
+    "--init",
+    "checkpoints/ssl_human/BEST_core",
+    "--seed",
+    "42",
+    "--llm",
+    "aero-1-audio-diffusion",
+    "--temporal-smoothing",
+    "smooth-300ms"
+   ],
+   "self_check": {
+    "what": "B_ssl_aero-1-audio-diffusion_s42 resolved now vs its run.json",
+    "rows": [
+     {
+      "path": "args.ablation",
+      "baseline": null,
+      "new": null,
+      "absent": "baseline",
+      "verdict": "default"
+     },
+     {
+      "path": "args.runtime",
+      "baseline": null,
+      "new": "reference",
+      "absent": "baseline",
+      "verdict": "default"
+     },
+     {
+      "path": "args.selective_ar_head",
+      "baseline": null,
+      "new": false,
+      "absent": "baseline",
+      "verdict": "default"
+     }
+    ]
+   },
+   "diff": [
+    {
+     "path": "args.ablation",
+     "baseline": null,
+     "new": null,
+     "absent": "baseline",
+     "verdict": "default"
+    },
+    {
+     "path": "args.name",
+     "baseline": "B_ssl_aero-1-audio-diffusion_s42",
+     "new": "B_ssl_aero-1-audio-diffusion_smooth300ms_s42",
+     "absent": null,
+     "verdict": "allowed"
+    },
+    {
+     "path": "args.runtime",
+     "baseline": null,
+     "new": "reference",
+     "absent": "baseline",
+     "verdict": "default"
+    },
+    {
+     "path": "args.selective_ar_head",
+     "baseline": null,
+     "new": false,
+     "absent": "baseline",
+     "verdict": "default"
+    },
+    {
+     "path": "args.temporal_smoothing",
+     "baseline": null,
+     "new": "smooth-300ms",
+     "absent": "baseline",
+     "verdict": "allowed"
+    },
+    {
+     "path": "config.savestring",
+     "baseline": "B_ssl_aero-1-audio-diffusion_s42",
+     "new": "B_ssl_aero-1-audio-diffusion_smooth300ms_s42",
+     "absent": null,
+     "verdict": "allowed"
+    }
+   ],
+   "patch_size": 5,
+   "problems": []
+  },
+  "C_ssl_l14_b1024_smooth300ms_s42": {
+   "baseline": "C_ssl_l14_b1024_s42",
+   "baseline_source": "C_ssl_l14_b1024_s42's run.json",
+   "cli": [
+    "--name",
+    "C_ssl_l14_b1024_smooth300ms_s42",
+    "--arm",
+    "C",
+    "--init",
+    "checkpoints/stage1/C_l14_b1024_s42/best",
+    "--seed",
+    "42",
+    "--temporal-smoothing",
+    "smooth-300ms"
+   ],
+   "self_check": {
+    "what": "C_ssl_l14_b1024_s42 resolved now vs its run.json",
+    "rows": [
+     {
+      "path": "args.ablation",
+      "baseline": null,
+      "new": null,
+      "absent": "baseline",
+      "verdict": "default"
+     },
+     {
+      "path": "args.runtime",
+      "baseline": null,
+      "new": "reference",
+      "absent": "baseline",
+      "verdict": "default"
+     },
+     {
+      "path": "args.selective_ar_head",
+      "baseline": null,
+      "new": false,
+      "absent": "baseline",
+      "verdict": "default"
+     }
+    ]
+   },
+   "diff": [
+    {
+     "path": "args.ablation",
+     "baseline": null,
+     "new": null,
+     "absent": "baseline",
+     "verdict": "default"
+    },
+    {
+     "path": "args.name",
+     "baseline": "C_ssl_l14_b1024_s42",
+     "new": "C_ssl_l14_b1024_smooth300ms_s42",
+     "absent": null,
+     "verdict": "allowed"
+    },
+    {
+     "path": "args.runtime",
+     "baseline": null,
+     "new": "reference",
+     "absent": "baseline",
+     "verdict": "default"
+    },
+    {
+     "path": "args.selective_ar_head",
+     "baseline": null,
+     "new": false,
+     "absent": "baseline",
+     "verdict": "default"
+    },
+    {
+     "path": "args.temporal_smoothing",
+     "baseline": null,
+     "new": "smooth-300ms",
+     "absent": "baseline",
+     "verdict": "allowed"
+    },
+    {
+     "path": "config.savestring",
+     "baseline": "C_ssl_l14_b1024_s42",
+     "new": "C_ssl_l14_b1024_smooth300ms_s42",
+     "absent": null,
+     "verdict": "allowed"
+    }
+   ],
+   "patch_size": 5,
+   "problems": []
+  },
+  "C_ssl_aero-1-audio-diffusion_smooth300ms_s42": {
+   "baseline": "C_ssl_aero-1-audio-diffusion_s42",
+   "baseline_source": "ops/c-diffusion/launch.py (COMMON + --llm PLAIN; the run has not finished)",
+   "cli": [
+    "--name",
+    "C_ssl_aero-1-audio-diffusion_smooth300ms_s42",
+    "--arm",
+    "C",
+    "--init",
+    "checkpoints/stage1/C_l14_b1024_s42/best",
+    "--seed",
+    "42",
+    "--llm",
+    "aero-1-audio-diffusion",
+    "--temporal-smoothing",
+    "smooth-300ms"
+   ],
+   "self_check": {
+    "what": "C_ssl_aero-1-audio-diffusion_s42 (resolved from its launcher) vs B_ssl_aero-1-audio-diffusion_s42's run.json",
+    "rows": [
+     {
+      "path": "args.ablation",
+      "baseline": null,
+      "new": null,
+      "absent": "baseline",
+      "verdict": "default"
+     },
+     {
+      "path": "args.arm",
+      "baseline": "B",
+      "new": "C",
+      "absent": null,
+      "verdict": "allowed"
+     },
+     {
+      "path": "args.init",
+      "baseline": "checkpoints/ssl_human/BEST_core",
+      "new": "checkpoints/stage1/C_l14_b1024_s42/best",
+      "absent": null,
+      "verdict": "allowed"
+     },
+     {
+      "path": "args.name",
+      "baseline": "B_ssl_aero-1-audio-diffusion_s42",
+      "new": "C_ssl_aero-1-audio-diffusion_s42",
+      "absent": null,
+      "verdict": "allowed"
+     },
+     {
+      "path": "args.runtime",
+      "baseline": null,
+      "new": "reference",
+      "absent": "baseline",
+      "verdict": "default"
+     },
+     {
+      "path": "args.selective_ar_head",
+      "baseline": null,
+      "new": false,
+      "absent": "baseline",
+      "verdict": "default"
+     },
+     {
+      "path": "config.savestring",
+      "baseline": "B_ssl_aero-1-audio-diffusion_s42",
+      "new": "C_ssl_aero-1-audio-diffusion_s42",
+      "absent": null,
+      "verdict": "allowed"
+     }
+    ]
+   },
+   "diff": [
+    {
+     "path": "args.name",
+     "baseline": "C_ssl_aero-1-audio-diffusion_s42",
+     "new": "C_ssl_aero-1-audio-diffusion_smooth300ms_s42",
+     "absent": null,
+     "verdict": "allowed"
+    },
+    {
+     "path": "args.temporal_smoothing",
+     "baseline": null,
+     "new": "smooth-300ms",
+     "absent": "baseline",
+     "verdict": "allowed"
+    },
+    {
+     "path": "config.savestring",
+     "baseline": "C_ssl_aero-1-audio-diffusion_s42",
+     "new": "C_ssl_aero-1-audio-diffusion_smooth300ms_s42",
+     "absent": null,
+     "verdict": "allowed"
+    }
+   ],
+   "patch_size": 5,
+   "problems": []
+  }
+ },
+ "ok": true
+}

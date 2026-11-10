@@ -1,0 +1,14 @@
+{
+ "model": "stage2 B_ssl_s42_evalonly-smooth1s",
+ "arm": "B",
+ "seed": 42,
+ "split": "brandman_2024_text:val",
+ "decoding": "greedy",
+ "condition": "real",
+ "init": "None",
+ "checkpoint": "/workspace/KunzDecoder/checkpoints/stage2/B_ssl_s42/BEST",
+ "label_fraction": 1.0,
+ "llm": "aero-1-audio",
+ "prompt": "<|neural_activity|>#<|/neural_activity|> decode the above neural activity into an English sentence:",
+ "temporal_smoothing": "smooth-1s"
+}

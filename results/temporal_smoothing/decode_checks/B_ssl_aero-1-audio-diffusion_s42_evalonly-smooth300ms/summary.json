@@ -1,0 +1,74 @@
+{
+ "name": "B_ssl_aero-1-audio-diffusion_s42_evalonly-smooth300ms",
+ "arm": "B",
+ "seed": 42,
+ "llm": "aero-1-audio-diffusion",
+ "checkpoint": "/workspace/KunzDecoder/checkpoints/stage2/B_ssl_aero-1-audio-diffusion_s42/BEST",
+ "results": {
+  "val_greedy_real": {
+   "wer": 0.7097326203208556,
+   "n": 713,
+   "exact": 0.004207573632538569,
+   "wer_seen": 0.725417439703154,
+   "n_seen": 81,
+   "wer_unseen": 0.7076885880077369,
+   "n_unseen": 632
+  },
+  "val_nucleus_real": {
+   "wer": 0.7135828877005348,
+   "n": 713,
+   "exact": 0.002805049088359046,
+   "wer_seen": 0.7309833024118738,
+   "n_seen": 81,
+   "wer_unseen": 0.7113152804642167,
+   "n_unseen": 632
+  },
+  "test_greedy_real": {
+   "wer": 0.7289308176100628,
+   "n": 713,
+   "exact": 0.002805049088359046,
+   "wer_seen": 0.725417439703154,
+   "n_seen": 81,
+   "wer_unseen": 0.7293783975419522,
+   "n_unseen": 632
+  },
+  "test_nucleus_real": {
+   "wer": 0.7316561844863732,
+   "n": 713,
+   "exact": 0.001402524544179523,
+   "wer_seen": 0.7291280148423006,
+   "n_seen": 81,
+   "wer_unseen": 0.7319782557315055,
+   "n_unseen": 632
+  },
+  "test_greedy_null_shuffled": {
+   "wer": 0.9987421383647799,
+   "n": 713,
+   "exact": 0.0,
+   "wer_seen": 1.0,
+   "n_seen": 81,
+   "wer_unseen": 0.9985818955329709,
+   "n_unseen": 632
+  },
+  "test_greedy_null_noise": {
+   "wer": 0.9855345911949686,
+   "n": 713,
+   "exact": 0.0,
+   "wer_seen": 0.9907235621521335,
+   "n_seen": 81,
+   "wer_unseen": 0.9848735523516899,
+   "n_unseen": 632
+  },
+  "test_greedy_null_prompt_only": {
+   "wer": 1.219496855345912,
+   "n": 713,
+   "exact": 0.0,
+   "wer_seen": 1.215213358070501,
+   "n_seen": 81,
+   "wer_unseen": 1.220042543134011,
+   "n_unseen": 632
+  }
+ },
+ "minutes": 7.66,
+ "max_mem_gb": 6.48
+}

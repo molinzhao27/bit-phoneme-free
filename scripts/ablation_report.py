@@ -20,7 +20,17 @@ Per pair (control, ablated), with paired trial-bootstrap 95% CIs (the same resam
 
 Per --compare A B (two pairs on the same trials): B's cost - A's cost and B's grounding kept - A's, the
 difference-in-differences that says which decoder loses more from the same ablation.
+
+Relative scale (secondary; decided 2026-10-28, before any erased run had finished): per pair the WER ratio
+WER(ablated) / WER(control); per --compare the ratio of the two pairs' ratios, B's / A's (CI from the bootstrap of the
+log ratios), and B's relative lead over A, 1 - WER(B) / WER(A), at the controls and at the ablated runs. A ratio of 1
+means B's WER grew by the same factor as A's, so B kept its relative lead; > 1, B's grew more. A conclusion counts only
+if it holds on both scales; near the null (grounding kept near 0) neither scale separates the decoders.
 --run-dir points a run at another copy's results (e.g. NAME=/workspace/aero-diffusion/results/stage2/NAME).
+--preset eraser-pair | eraser-decode-time adds the standard pairs and comparisons (PRESETS) whose runs have decodes:
+the LEACE pair and the adversarial pair (§10) per decoder against the same frozen control, AR vs diffusion per eraser
+(the difference-in-differences), and LEACE vs adversarial per decoder ("AR-adversarial - AR": how much more the
+non-linear eraser costs, and how much less grounding it keeps).
 Writes <out>.json and <out>.md.
 """
 
@@ -40,6 +50,28 @@ sys.path.insert(0, str(ROOT / "src"))
 from bit_experiments.textmetrics import word_errors  # noqa: E402
 
 CONDITIONS = ("real", "null_shuffled", "null_prompt_only")
+_D = "B_ssl_aero-1-audio-diffusion"
+PRESETS = {
+    "eraser-pair": {
+        "pairs": [("AR", "B_ssl_frozen_s42", "B_ssl_phonerased_s42"),
+                  ("diffusion", f"{_D}_frozen_s42", f"{_D}_phonerased_s42"),
+                  ("AR-adversarial", "B_ssl_frozen_s42", "B_ssl_adverased_s42"),
+                  ("diffusion-adversarial", f"{_D}_frozen_s42", f"{_D}_adverased_s42")],
+        "compare": [("AR", "diffusion"), ("AR-adversarial", "diffusion-adversarial"), ("AR", "AR-adversarial"),
+                    ("diffusion", "diffusion-adversarial")]},
+    "eraser-decode-time": {
+        "pairs": [("AR-decode-time", "B_ssl_s42", "B_ssl_s42_erased-evalonly"),
+                  ("diffusion-decode-time", f"{_D}_s42", f"{_D}_s42_erased-evalonly"),
+                  ("AR-decode-time-adversarial", "B_ssl_s42", "B_ssl_s42_adverased-evalonly")],
+        "compare": [("AR-decode-time", "diffusion-decode-time"), ("AR-decode-time", "AR-decode-time-adversarial")]},
+}
+
+
+def preset(name: str, ready) -> tuple[list, list]:
+    """PRESETS[name]'s pairs whose two runs are ready (ready(run) -> bool), and its comparisons of two such pairs."""
+    pairs = [p for p in PRESETS[name]["pairs"] if ready(p[1]) and ready(p[2])]
+    have = {p[0] for p in pairs}
+    return pairs, [c for c in PRESETS[name]["compare"] if c[0] in have and c[1] in have]
 
 
 def load_run(path: Path, split: str) -> dict:
@@ -76,15 +108,24 @@ def main(argv=None) -> int:
     ap.add_argument("--pair", nargs=3, action="append", default=[], metavar=("LABEL", "CONTROL", "ABLATED"))
     ap.add_argument("--compare", nargs=2, action="append", default=[], metavar=("PAIR_A", "PAIR_B"))
     ap.add_argument("--run-dir", action="append", default=[], metavar="NAME=PATH")
+    ap.add_argument("--preset", choices=sorted(PRESETS), help="add its pairs / comparisons whose runs have decodes")
     ap.add_argument("--results", type=Path, default=ROOT / "results" / "stage2")
     ap.add_argument("--split", default="test")
     ap.add_argument("--n-boot", type=int, default=2000)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", type=Path, default=ROOT / "results" / "stage2" / "eraser_pair")
     args = ap.parse_args(argv)
+    dirs = dict(x.split("=", 1) for x in args.run_dir)
+    if args.preset:
+        ready = lambda r: (Path(dirs.get(r, args.results / r)) / "decodes" / f"{args.split}_greedy_real.csv").exists()  # noqa: E731
+        pairs, compares = preset(args.preset, ready)
+        args.pair += [list(p) for p in pairs if list(p) not in args.pair]
+        args.compare += [list(c) for c in compares if list(c) not in args.compare]
+        if not args.pair:
+            print(f"preset {args.preset}: no pair has both runs' decodes yet")
+            return 0
     if not args.pair:
         ap.error("at least one --pair")
-    dirs = dict(x.split("=", 1) for x in args.run_dir)
     names = sorted({r for _, c, a in args.pair for r in (c, a)})
     runs = {r: load_run(Path(dirs.get(r, args.results / r)), args.split) for r in names}
     refs = runs[names[0]]["real"][0]
@@ -108,6 +149,10 @@ def main(argv=None) -> int:
         p = {"control": c, "ablated": a, "cost": float(point[a]["real"] - point[c]["real"]),
              "cost_ci": ci(boot[a]["real"] - boot[c]["real"])}
         pb = {"cost": boot[a]["real"] - boot[c]["real"]}
+        if all((boot[r]["real"] > 0).all() for r in (c, a)):  # the relative scale needs a WER > 0 in every resample
+            pb["log_ratio"] = np.log(boot[a]["real"] / boot[c]["real"])
+            p["wer_ratio"] = float(point[a]["real"] / point[c]["real"])
+            p["wer_ratio_ci"] = [float(np.exp(v)) for v in ci(pb["log_ratio"])]
         if "gap" in point[a] and "gap" in point[c]:
             p["grounding_kept"] = float(point[a]["gap"] / point[c]["gap"])
             pb["grounding_kept"] = boot[a]["gap"] / boot[c]["gap"]
@@ -116,6 +161,13 @@ def main(argv=None) -> int:
     for a, b in args.compare:
         pa, pb = report["pairs"][a], report["pairs"][b]
         res = {"cost_diff": pb["cost"] - pa["cost"], "cost_diff_ci": ci(pair_boot[b]["cost"] - pair_boot[a]["cost"])}
+        if "wer_ratio" in pa and "wer_ratio" in pb:
+            res["ratio_of_ratios"] = pb["wer_ratio"] / pa["wer_ratio"]
+            res["ratio_of_ratios_ci"] = [float(np.exp(v)) for v in
+                                         ci(pair_boot[b]["log_ratio"] - pair_boot[a]["log_ratio"])]
+            for k in ("control", "ablated"):
+                res[f"relative_lead_{k}"] = float(1 - point[pb[k]]["real"] / point[pa[k]]["real"])
+                res[f"relative_lead_{k}_ci"] = ci(1 - boot[pb[k]]["real"] / boot[pa[k]]["real"])
         if "grounding_kept" in pa and "grounding_kept" in pb:
             res["grounding_kept_diff"] = pb["grounding_kept"] - pa["grounding_kept"]
             res["grounding_kept_diff_ci"] = ci(pair_boot[b]["grounding_kept"] - pair_boot[a]["grounding_kept"])
@@ -130,12 +182,15 @@ def main(argv=None) -> int:
         gap = f"{pct(s['gap'])} [{pct(s['gap_ci'][0])}, {pct(s['gap_ci'][1])}]" if "gap" in s else ""
         lines.append(f"| {r} | {pct(s['real'])} | {pct(s.get('null_shuffled', float('nan')))} | "
                      f"{pct(s.get('null_prompt_only', float('nan')))} | {gap} | {pct(s['derailed'])}% |")
-    lines += ["", "| pair | control | ablated | cost (pp) [95% CI] | grounding kept [95% CI] |", "|---|---|---|---|---|"]
+    lines += ["", "| pair | control | ablated | cost (pp) [95% CI] | WER ratio [95% CI] | grounding kept [95% CI] |",
+              "|---|---|---|---|---|---|"]
     for label, p in report["pairs"].items():
         g = (f"{p['grounding_kept']:.2f} [{p['grounding_kept_ci'][0]:.2f}, {p['grounding_kept_ci'][1]:.2f}]"
              if "grounding_kept" in p else "")
+        q = (f"{p['wer_ratio']:.2f} [{p['wer_ratio_ci'][0]:.2f}, {p['wer_ratio_ci'][1]:.2f}]"
+             if "wer_ratio" in p else "")
         lines.append(f"| {label} | {p['control']} | {p['ablated']} | {pct(p['cost'])} [{pct(p['cost_ci'][0])}, "
-                     f"{pct(p['cost_ci'][1])}] | {g} |")
+                     f"{pct(p['cost_ci'][1])}] | {q} | {g} |")
     if report["compare"]:
         lines += ["", "| comparison | cost difference (pp) [95% CI] | grounding kept difference [95% CI] |",
                   "|---|---|---|"]
@@ -144,6 +199,16 @@ def main(argv=None) -> int:
                  f"{v['grounding_kept_diff_ci'][1]:+.2f}]" if "grounding_kept_diff" in v else "")
             lines.append(f"| {k} | {100 * v['cost_diff']:+.1f} [{100 * v['cost_diff_ci'][0]:+.1f}, "
                          f"{100 * v['cost_diff_ci'][1]:+.1f}] | {g} |")
+    if any("ratio_of_ratios" in v for v in report["compare"].values()):
+        lines += ["", "Relative scale (secondary): ratio of the pairs' WER ratios (1 = the second pair's WER grew by the "
+                  "same factor as the first's) and the second pair's relative lead over the first, 1 - WER / WER.", "",
+                  "| comparison | ratio of WER ratios [95% CI] | relative lead, controls [95% CI] | "
+                  "relative lead, ablated [95% CI] |", "|---|---|---|---|"]
+        lead = lambda v, k: (f"{pct(v[f'relative_lead_{k}'])}% [{pct(v[f'relative_lead_{k}_ci'][0])}, "  # noqa: E731
+                             f"{pct(v[f'relative_lead_{k}_ci'][1])}]")
+        for k, v in ((k, v) for k, v in report["compare"].items() if "ratio_of_ratios" in v):
+            lines.append(f"| {k} | {v['ratio_of_ratios']:.2f} [{v['ratio_of_ratios_ci'][0]:.2f}, "
+                         f"{v['ratio_of_ratios_ci'][1]:.2f}] | {lead(v, 'control')} | {lead(v, 'ablated')} |")
     args.out.with_suffix(".md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0

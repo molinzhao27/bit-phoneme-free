@@ -1,0 +1,84 @@
+{
+ "name": "B_ssl_aero-1-audio-diffusion_ownenc-frozen_s42",
+ "arm": "B",
+ "seed": 42,
+ "llm": "aero-1-audio-diffusion",
+ "checkpoint": "/workspace/eraser-ownenc/checkpoints/stage2/B_ssl_aero-1-audio-diffusion_ownenc-frozen_s42/BEST",
+ "results": {
+  "val_greedy_real": {
+   "wer": 0.23251336898395722,
+   "n": 713,
+   "exact": 0.31977559607293127,
+   "wer_seen": 0.19109461966604824,
+   "n_seen": 81,
+   "wer_unseen": 0.2379110251450677,
+   "n_unseen": 632
+  },
+  "val_nucleus_real": {
+   "wer": 0.24106951871657753,
+   "n": 713,
+   "exact": 0.3085553997194951,
+   "wer_seen": 0.19480519480519481,
+   "n_seen": 81,
+   "wer_unseen": 0.24709864603481624,
+   "n_unseen": 632
+  },
+  "test_greedy_real": {
+   "wer": 0.24339622641509434,
+   "n": 713,
+   "exact": 0.2720897615708275,
+   "wer_seen": 0.22634508348794063,
+   "n_seen": 81,
+   "wer_unseen": 0.24556842354053415,
+   "n_unseen": 632
+  },
+  "test_nucleus_real": {
+   "wer": 0.25031446540880503,
+   "n": 713,
+   "exact": 0.25245441795231416,
+   "wer_seen": 0.2300556586270872,
+   "n_seen": 81,
+   "wer_unseen": 0.25289529662018434,
+   "n_unseen": 632
+  },
+  "test_greedy_null_shuffled": {
+   "wer": 1.1542976939203353,
+   "n": 713,
+   "exact": 0.0,
+   "wer_seen": 1.163265306122449,
+   "n_seen": 81,
+   "wer_unseen": 1.1531552824391398,
+   "n_unseen": 632
+  },
+  "test_greedy_null_noise": {
+   "wer": 1.3146750524109014,
+   "n": 713,
+   "exact": 0.0,
+   "wer_seen": 1.3747680890538034,
+   "n_seen": 81,
+   "wer_unseen": 1.3070196171117938,
+   "n_unseen": 632
+  },
+  "test_greedy_null_prompt_only": {
+   "wer": 1.4794549266247379,
+   "n": 713,
+   "exact": 0.0,
+   "wer_seen": 1.469387755102041,
+   "n_seen": 81,
+   "wer_unseen": 1.480737414322855,
+   "n_unseen": 632
+  }
+ },
+ "slim": {
+  "slim_tensors": 540,
+  "slim_mb": 86.5,
+  "removed": [
+   "model.safetensors",
+   "optimizer.bin",
+   "scheduler.bin",
+   "random_states_0.pkl"
+  ]
+ },
+ "minutes": 1802.83,
+ "max_mem_gb": 79.01
+}
