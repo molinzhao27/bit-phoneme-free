@@ -276,8 +276,9 @@ def verdict(res: dict, floor: dict) -> dict:
         if f is None:
             out[k] = {"pass": False, "why": "differs; no floor entry (must be exact)"}
         elif v.get("kind") == "continuous":
-            good = (v.get("comparable", True) and v["max_abs"] <= f.get("max_abs", 0.0)
-                    and v["max_rel"] <= f.get("max_rel", 0.0))
+            num = lambda x: float(x) if x is not None else 0.0  # the floor JSON stores inf as "inf"
+            good = (v.get("comparable", True) and num(v["max_abs"]) <= num(f.get("max_abs"))
+                    and num(v["max_rel"]) <= num(f.get("max_rel")))
             out[k] = {"pass": bool(good), "max_abs": v["max_abs"], "floor_max_abs": f.get("max_abs"),
                       "max_rel": v["max_rel"], "floor_max_rel": f.get("max_rel")}
         elif "near_tie" in v:
