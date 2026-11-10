@@ -1,0 +1,37 @@
+{
+ "rules": {
+  "window": 10,
+  "hidden": 512,
+  "layers": 3,
+  "lr": 0.001,
+  "weight_decay": 1e-05,
+  "batch": 32,
+  "epochs": 30,
+  "patience": 3,
+  "holdout": 0.1,
+  "max_train_trials": 4000,
+  "pass_upper_bits": 0.05,
+  "control_min_bits": 0.1,
+  "control_min_lo": 0.05
+ },
+ "rep": "layer_0",
+ "train_trials": 4000,
+ "runs": {
+  "B_ssl_antiphon-lam10-check_s42": {
+   "info": {
+    "bits": 0.7462195691402789,
+    "lo": 0.7099522838410078,
+    "hi": 0.7834851764330021,
+    "acc": 0.8001233005613421,
+    "trials": 713,
+    "frames": 61638
+   },
+   "best_holdout_ce": 0.47110445581413674,
+   "epochs": 6,
+   "n_fit": 3600,
+   "n_holdout": 400,
+   "minutes": 0.14,
+   "passes": false
+  }
+ }
+}

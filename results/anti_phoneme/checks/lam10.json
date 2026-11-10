@@ -1,0 +1,69 @@
+{
+ "name": "B_ssl_antiphon-lam10-check_s42",
+ "entry": "lam10",
+ "args": [
+  "--name",
+  "B_ssl_antiphon-lam10-check_s42",
+  "--arm",
+  "B",
+  "--init",
+  "checkpoints/ssl_human/BEST_core",
+  "--seed",
+  "42",
+  "--anti-phoneme",
+  "lam10"
+ ],
+ "reference_B_ssl_s42_val": {
+  "5": 0.4424,
+  "10": 0.3983
+ },
+ "start": "2026-11-06T18:37:26Z",
+ "labels": {
+  "trials": 8072,
+  "target_frames": 667485,
+  "base_ce_nats": 1.0125002130463432
+ },
+ "evals": {
+  "5": {
+   "val_wer": 0.47294117647058825,
+   "val_loss": 1.2399345547769136,
+   "minutes": 16.69
+  },
+  "10": {
+   "val_wer": 0.4359358288770053,
+   "val_loss": 1.4117501397584684,
+   "minutes": 32.77
+  }
+ },
+ "adversary": [
+  {
+   "eval": 1,
+   "anti_phoneme": {
+    "steps": 5045,
+    "batches": 5045,
+    "lam": 10.0,
+    "resets": 3,
+    "adv_ce": 0.47228986958440766,
+    "base_ce": 1.0125002120504991,
+    "info_bits": 0.7793587821127586,
+    "adv_acc": 0.8129761717491779,
+    "mean_penalty": -2.7529161648592213
+   }
+  },
+  {
+   "eval": 2,
+   "anti_phoneme": {
+    "steps": 10090,
+    "batches": 5045,
+    "lam": 10.0,
+    "resets": 6,
+    "adv_ce": 0.45725105292445417,
+    "base_ce": 1.0125002110537977,
+    "info_bits": 0.8010552068909758,
+    "adv_acc": 0.8184645347835532,
+    "mean_penalty": -3.37609873352013
+   }
+  }
+ ],
+ "end": "2026-11-06T19:10:28Z"
+}

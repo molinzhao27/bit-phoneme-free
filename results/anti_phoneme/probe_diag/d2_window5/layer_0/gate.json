@@ -1,0 +1,53 @@
+{
+ "rules": {
+  "window": 5,
+  "hidden": 512,
+  "layers": 3,
+  "lr": 0.001,
+  "weight_decay": 1e-05,
+  "batch": 32,
+  "epochs": 30,
+  "patience": 3,
+  "holdout": 0.1,
+  "max_train_trials": 4000,
+  "pass_upper_bits": 0.05,
+  "control_min_bits": 0.1,
+  "control_min_lo": 0.05
+ },
+ "rep": "layer_0",
+ "train_trials": 4000,
+ "runs": {
+  "B_ssl_antiphon-lam0-check_s42": {
+   "info": {
+    "bits": 0.8103408676190138,
+    "lo": 0.769645095734762,
+    "hi": 0.8510865194786301,
+    "acc": 0.8210032771991304,
+    "trials": 713,
+    "frames": 61638
+   },
+   "best_holdout_ce": 0.4062800020910234,
+   "epochs": 6,
+   "n_fit": 3600,
+   "n_holdout": 400,
+   "minutes": 2.64,
+   "passes": false
+  },
+  "B_ssl_antiphon-lam300-check_s42": {
+   "info": {
+    "bits": 0.5587735130058433,
+    "lo": 0.5220790545159744,
+    "hi": 0.5962942831653245,
+    "acc": 0.7426425257146565,
+    "trials": 713,
+    "frames": 61638
+   },
+   "best_holdout_ce": 0.5720206981644564,
+   "epochs": 6,
+   "n_fit": 3600,
+   "n_holdout": 400,
+   "minutes": 2.62,
+   "passes": false
+  }
+ }
+}

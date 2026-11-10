@@ -1,0 +1,37 @@
+# Anti-phoneme training (docs/ANTI_PHONEME.md; rules fixed there before any run).
+# Used by scripts/train_stage2.py --anti-phoneme <entry> (default off). `lam` is the penalty weight; the adversary is
+# a conv over +-window read-in frames (100 ms each), re-initialised every `reset_every` training steps; lambda ramps
+# linearly over `warmup` steps.
+defaults:
+  window: 5
+  hidden: 256
+  layers: 3
+  lr: 1.0e-3
+  inner_steps: 1
+  reset_every: 2000
+  warmup: 2000
+  labels: data/processed/phoneme_frames
+entries:
+  lam0: {lam: 0.0}      # plumbing control: the adversary trains, no penalty
+  lam0.3: {lam: 0.3}
+  lam1: {lam: 1.0}
+  lam3: {lam: 3.0}
+  lam10: {lam: 10.0}
+  lam30: {lam: 30.0}    # §3a amendment (2026-11-06): grid rescaled by the read-in's gradient
+  lam100: {lam: 100.0}
+  lam300: {lam: 300.0}
+# The fresh-probe gate (scripts/anti_phoneme_probe.py): stronger than the training adversary.
+probe:
+  window: 10
+  hidden: 512
+  layers: 3
+  lr: 1.0e-3
+  weight_decay: 1.0e-5
+  batch: 32
+  epochs: 30
+  patience: 3
+  holdout: 0.1
+  max_train_trials: 4000
+  pass_upper_bits: 0.05
+  control_min_bits: 0.10
+  control_min_lo: 0.05
