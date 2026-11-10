@@ -2,7 +2,7 @@
 """Rescore and select N-best candidates: the rescoring SIDE TEST (docs/RESCORING.md). Never a headline number:
 docs/DESIGN.md keeps LM rescoring out of every headline result.
 
-    <bit env>/python scripts/rescore_nbest.py opt --run B_ssl_s42 [RUN ...] [--device mps] [--skip-mac-checks]
+    <bit env>/python scripts/rescore_nbest.py opt --run B_ssl_s42 [RUN ...] [--device mps] [--skip-mac-checks] [--wait-free-hours H] [--wait-absent PATTERN ...]
     python scripts/rescore_nbest.py report --run B_ssl_s42 [--no-bertscore]
     python scripts/rescore_nbest.py table                       # the cross-run table only
 
@@ -57,6 +57,25 @@ def opt_cache_path(cfg: dict) -> Path:
 
 
 # ---------------------------------------------------------------- Mac guards
+
+def _ancestors() -> set[str]:
+    """This process and its ancestors: a queue wrapper (sh -c, caffeinate) repeats our command line, patterns included."""
+    pids, pid = set(), os.getpid()
+    while pid > 1 and str(pid) not in pids:
+        pids.add(str(pid))
+        out = subprocess.run(["ps", "-o", "ppid=", "-p", str(pid)], capture_output=True, text=True).stdout.strip()
+        pid = int(out) if out.isdigit() else 1
+    return pids
+
+
+def mac_blocking_jobs(patterns: list[str]) -> list[str]:
+    """Running processes (other than this one and its ancestors) matching any of the pgrep -f patterns."""
+    found, mine = [], _ancestors()
+    for pat in patterns:
+        out = subprocess.run(["pgrep", "-f", pat], capture_output=True, text=True).stdout.split()
+        found += [f"{pat}:{pid}" for pid in out if pid not in mine]
+    return found
+
 
 def mac_free_percent() -> int | None:
     try:
@@ -123,12 +142,20 @@ def cmd_opt(args, cfg) -> int:
     if not todo:
         return 0
     if sys.platform == "darwin" and not args.skip_mac_checks:
-        free = mac_free_percent()
-        users = mac_gpu_users()
-        say(f"Mac checks: free memory {free}%, other GPU users {users or 'none'}")
-        if free is None or free < 35 or users:
-            raise SystemExit("the Mac is busy (free memory < 35% or another process on the GPU): OPT scoring refused")
+        deadline = time.time() + 3600 * args.wait_free_hours
+        while True:
+            free = mac_free_percent()
+            users = mac_gpu_users()
+            blockers = mac_blocking_jobs(args.wait_absent)
+            say(f"Mac checks: free memory {free}%, other GPU users {users or 'none'}, blocking jobs {blockers or 'none'}")
+            if free is not None and free >= 35 and not users and not blockers:
+                break
+            if time.time() >= deadline:
+                raise SystemExit("the Mac is busy (free memory < 35%, another process on the GPU, or a blocking job): "
+                                 "OPT scoring refused")
+            time.sleep(600)
     os.environ.setdefault("PYTORCH_MPS_HIGH_WATERMARK_RATIO", "0.7")
+    os.environ.setdefault("PYTORCH_MPS_LOW_WATERMARK_RATIO", "0.5")  # must not exceed the high ratio (default 1.4)
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -371,6 +398,10 @@ def main() -> int:
     p.add_argument("--run", nargs="+", required=True)
     p.add_argument("--device", default="mps")
     p.add_argument("--skip-mac-checks", action="store_true")
+    p.add_argument("--wait-free-hours", type=float, default=0.0,
+                   help="if the Mac is busy, re-check every 10 min for up to this long instead of refusing")
+    p.add_argument("--wait-absent", nargs="*", default=[],
+                   help="pgrep -f patterns of other jobs that must not be running (e.g. another project's MPS job)")
     p = sub.add_parser("report")
     p.add_argument("--run", nargs="+", required=True)
     p.add_argument("--no-bertscore", action="store_true")

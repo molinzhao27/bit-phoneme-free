@@ -1,0 +1,9 @@
+{
+ "model": "rescoring A_ssl_aero-1-audio-diffusion_s42 opt",
+ "arm": "A",
+ "seed": 42,
+ "split": "brandman_2024_text:test",
+ "decoding": "nbest-opt",
+ "condition": "real",
+ "side_test": "N-best rescoring (docs/RESCORING.md)"
+}

@@ -1,0 +1,69 @@
+{
+ "side_test": "N-best rescoring (docs/RESCORING.md); never a headline number",
+ "run": "A_ssl_aero-1-audio-diffusion_s42",
+ "split": "test",
+ "checkpoint": "<rescoring host>/models/stage2/A_ssl_aero-1-audio-diffusion_s42/BEST",
+ "model_class": "BCI_DiffusionLLM",
+ "llm": "aero-1-audio-diffusion",
+ "prompt": "<|neural_activity|>#<|/neural_activity|> decode the above neural activity into an English sentence:",
+ "sampler": {
+  "block_size": 32,
+  "small_block_size": 8,
+  "threshold": 0.9,
+  "mask_id": 151665
+ },
+ "device": "cuda",
+ "dtype": "bf16",
+ "torch": "2.7.1+cu128",
+ "transformers": "4.48.2",
+ "gpu": "NVIDIA GeForce RTX 4070",
+ "seed": 42,
+ "candidates": {
+  "seed": null,
+  "n_samples": 11,
+  "nucleus": {
+   "top_p": 0.9,
+   "temperature": 0.7,
+   "max_new_tokens": 25
+  },
+  "greedy": {
+   "max_new_tokens": 25
+  },
+  "splits": [
+   "val",
+   "test"
+  ],
+  "ar_batch": 11,
+  "dtype": "bf16",
+  "diffusion_orders": []
+ },
+ "load": {
+  "padding": {
+   "smoothing": "pad-masked",
+   "smoothing_taps": 13,
+   "noise": false,
+   "merge": "packed"
+  },
+  "load": {
+   "file": "slim.safetensors",
+   "missing_base_llm": 339,
+   "unexpected": 0
+  },
+  "audio_tower_dropped_params": 0
+ },
+ "timing": {
+  "trials_this_session": 713,
+  "seconds_this_session": 1149.9,
+  "sec_per_trial": 1.613,
+  "sec_per_candidate": 0.1344,
+  "n_trials": 713,
+  "rows": 8556
+ },
+ "limit": null,
+ "greedy_vs_run": {
+  "host_decodes": "test_greedy_real.csv",
+  "n": 713,
+  "exact_match": 0.9747545582047685,
+  "normalized_match": 0.9747545582047685
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "model": "facebook/opt-6.7b",
+ "revision": "a45aa65bbeb77c1558bc99bedc6779195462dab0",
+ "dtype": "float16",
+ "device": "mps",
+ "texts_scored": 1752,
+ "seconds": 13.6,
+ "ms_per_text": 7.75,
+ "torch": "2.7.1"
+}

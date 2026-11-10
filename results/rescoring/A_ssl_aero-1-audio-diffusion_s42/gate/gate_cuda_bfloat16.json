@@ -1,0 +1,35 @@
+{
+ "n": 713,
+ "device": "cuda",
+ "dtype": "torch.bfloat16",
+ "sec_per_trial": 0.142,
+ "exact_match": 0.9747545582047685,
+ "normalized_match": 0.9747545582047685,
+ "wer": 0.15681341719077568,
+ "host_wer": 0.1557651991614256,
+ "delta_wer_pp": 0.10482180293500953,
+ "mine": {
+  "wer": 0.15681341719077568,
+  "n": 713,
+  "exact": 0.453015427769986,
+  "wer_seen": 0.137291280148423,
+  "n_seen": 81,
+  "wer_unseen": 0.15930040179626564,
+  "n_unseen": 632
+ },
+ "host": {
+  "wer": 0.1557651991614256,
+  "n": 713,
+  "exact": 0.4544179523141655,
+  "wer_seen": 0.13543599257884972,
+  "n_seen": 81,
+  "wer_unseen": 0.15835499881824627,
+  "n_unseen": 632
+ },
+ "stage2_generate_crosscheck": {
+  "n": 20,
+  "equal": true
+ },
+ "passed": true,
+ "criterion": "strict: exact >= 97% and |delta WER| <= 0.5 pp (ops' cell job proceeds at >= 90% and <= 0.5 pp)"
+}

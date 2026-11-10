@@ -1,0 +1,34 @@
+{
+ "n": 713,
+ "device": "cuda",
+ "dtype": "torch.bfloat16",
+ "sec_per_trial": 0.252,
+ "exact_match": 0.9565217391304348,
+ "normalized_match": 0.9565217391304348,
+ "wer": 0.3433962264150943,
+ "host_wer": 0.34234800838574425,
+ "delta_wer_pp": 0.10482180293500676,
+ "mine": {
+  "wer": 0.3433962264150943,
+  "n": 713,
+  "exact": 0.3281907433380084,
+  "wer_seen": 0.19666048237476808,
+  "n_seen": 81,
+  "wer_unseen": 0.36208934058142284,
+  "n_unseen": 632
+ },
+ "host": {
+  "wer": 0.34234800838574425,
+  "n": 713,
+  "exact": 0.32538569424964936,
+  "wer_seen": 0.19666048237476808,
+  "n_seen": 81,
+  "wer_unseen": 0.3609075868588986,
+  "n_unseen": 632
+ },
+ "stage2_generate_crosscheck": {
+  "n": 20,
+  "equal": true
+ },
+ "passed": false
+}
