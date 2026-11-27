@@ -52,9 +52,10 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(BIT))
 
 from bit_experiments import stage1, stage2  # noqa: E402
-from bit_experiments.performance import configure_collators, configure_runtime  # noqa: E402
+from bit_experiments.performance import configure_collators, configure_runtime, enable_gradient_checkpointing  # noqa: E402
 
 DATASET = "brandman_2024_text"
+SUPPORTED_DATASETS = ("brandman_2024_text", "willett_2023_text")
 
 
 def load_dataset(config, fraction: float, seed: int, limit: int | None):
@@ -65,9 +66,16 @@ def load_dataset(config, fraction: float, seed: int, limit: int | None):
     from registry import dataset_registry
 
     data_config = config.data
-    data_config["dataset"]["data_dir"] = f"{config.dirs.data_dir}/{DATASET}"
-    module = __import__(dataset_registry[DATASET], fromlist=["load_data"])
-    ds = module.load_data(**data_config.dataset)
+    dataset_name = config.method.dataset_kwargs.dataset_name
+    cache_path = data_config.get("dataset_cache")
+    if cache_path:
+        from bit_experiments.t12_data import load_cache
+
+        ds = load_cache(cache_path)
+    else:
+        data_config["dataset"]["data_dir"] = f"{config.dirs.data_dir}/{dataset_name}"
+        module = __import__(dataset_registry[dataset_name], fromlist=["load_data"])
+        ds = module.load_data(**data_config.dataset)
     ds.pop("holdout", None)  # no labels; never used
     if limit:
         ds = {k: v[:limit] for k, v in ds.items()}
@@ -96,33 +104,85 @@ def main() -> int:
                     help="a configs/temporal_smoothing.yaml entry (docs/TEMPORAL_SMOOTHING.md); default: none")
     ap.add_argument("--anti-phoneme", default=argparse.SUPPRESS,
                     help="a configs/anti_phoneme.yaml entry (docs/ANTI_PHONEME.md); default: none")
+    ap.add_argument("--encoder-augment", default=argparse.SUPPRESS,
+                    help="a configs/encoder_upgrades.yaml augment preset (E1, docs/E2E_ROADMAP.md); default: none")
+    ap.add_argument("--day-adapter", default=argparse.SUPPRESS,
+                    help="a configs/encoder_upgrades.yaml day_adapter preset (E2, docs/E2E_ROADMAP.md); default: none")
+    ap.add_argument("--aux-ctc", default=argparse.SUPPRESS,
+                    help="a configs/encoder_upgrades.yaml subword_ctc preset (E3 joint aux CTC); default: none")
     ap.add_argument("--runtime", choices=("reference", "optimized"), default="reference",
                     help="runtime overhead reductions; reference restores the previous workload (same recipe)")
     ap.add_argument("--selective-ar-head", action="store_true",
                     help="experimental Qwen2/Aero AR head on supervised tokens only; needs --runtime optimized")
+    ap.add_argument("--dataset", choices=SUPPORTED_DATASETS, default=argparse.SUPPRESS,
+                    help="BIT dataset name (default: brandman_2024_text; T12: willett_2023_text)")
+    ap.add_argument("--data-dir", default=argparse.SUPPRESS,
+                    help="override config.dirs.data_dir (parent of <dataset>/)")
+    ap.add_argument("--dataset-cache", default=argparse.SUPPRESS,
+                    help="pre-extracted HDF5 dataset cache (e.g. data/processed/t12_b2t24_cache.h5)")
+    ap.add_argument("--checkpoint-dir", default=argparse.SUPPRESS,
+                    help="override checkpoint root (default: checkpoints/stage2)")
+    ap.add_argument("--out-dir", default=argparse.SUPPRESS,
+                    help="override results root (default: results/stage2)")
+    ap.add_argument("--gradient-checkpointing", action="store_true", default=argparse.SUPPRESS,
+                    help="enable use_reentrant=False activation checkpointing on the LLM decoder")
+    ap.add_argument("--save-last-every-eval", action="store_true", default=argparse.SUPPRESS,
+                    help="refresh LAST accelerator state on every eval (for preemptible Colab runtimes)")
+    ap.add_argument("--resume", action="store_true", default=argparse.SUPPRESS,
+                    help="resume training from <checkpoint-dir>/<name>/LAST if present (implies deferred trainer)")
     args = ap.parse_args()
     if args.selective_ar_head and args.runtime != "optimized":
         ap.error("--selective-ar-head needs --runtime optimized; validate on the training GPU before a long run")
     if args.prompt is not None and args.prompt.count("#") != 1:
         ap.error('--prompt needs exactly one "#" (where the neural tokens go)')
+    dataset_name = getattr(args, "dataset", DATASET)
+    data_dir = getattr(args, "data_dir", None)
+    dataset_cache = getattr(args, "dataset_cache", None)
+    ckpt_root = Path(getattr(args, "checkpoint_dir", ROOT / "checkpoints" / "stage2"))
+    if not ckpt_root.is_absolute():
+        ckpt_root = ROOT / ckpt_root
+    out_root = Path(getattr(args, "out_dir", ROOT / "results" / "stage2"))
+    if not out_root.is_absolute():
+        out_root = ROOT / out_root
+    grad_ckpt = getattr(args, "gradient_checkpointing", False)
+    save_last_every_eval = getattr(args, "save_last_every_eval", False)
+    resume = getattr(args, "resume", False)
     t0 = time.time()
-    out = ROOT / "results" / "stage2" / args.name
-    run_ckpt = ROOT / "checkpoints" / "stage2" / args.name
+    out = out_root / args.name
+    run_ckpt = ckpt_root / args.name
+    last_ckpt = run_ckpt / "LAST"
+    can_resume = resume and (last_ckpt / "epoch.pth").exists() and not (out / "summary.json").exists()
+    if resume and (out / "summary.json").exists() and not args.eval_only and not args.no_train:
+        print(f"[stage2] {args.name}: summary.json already exists at {out / 'summary.json'}; skipping.", flush=True)
+        return 0
     exists = (run_ckpt.is_dir() and any(run_ckpt.iterdir())) or (out / "summary.json").exists()
-    if exists and not args.eval_only and not args.no_train:
+    if exists and not args.eval_only and not args.no_train and not can_resume:
         # a finished run's BEST/slim.safetensors would be evaluated (and kept) instead of the new model
         ap.error(f"a run named {args.name!r} already exists ({run_ckpt} / {out}): remove both or pick a new --name")
     out.mkdir(parents=True, exist_ok=True)
     os.chdir(BIT)  # BIT opens configs/ by relative path
 
+    import importlib.util
+    import types
+
+    if importlib.util.find_spec("deepspeed") is None and "deepspeed" not in sys.modules:
+        # BIT's trainer.py imports deepspeed at top level but Stage 2 always runs with ds_config=None.
+        sys.modules["deepspeed"] = types.ModuleType("deepspeed")
+
     from models.trainer import Trainer
     from utils.datasets import SpikingDatasetForDecoding, pad_collate_fn
     from utils.eval_phoneme import get_model_inputs
 
-    config = stage1.bit_sentence_config()
+    config = stage1.bit_sentence_config(dataset_name) if dataset_name != DATASET else stage1.bit_sentence_config()
     config["seed"] = args.seed
     config["savestring"] = args.name
-    config["dirs"]["checkpoint_dir"] = str(ROOT / "checkpoints" / "stage2")
+    config["dirs"]["checkpoint_dir"] = str(ckpt_root)
+    if data_dir is not None:
+        p = Path(data_dir)
+        config["dirs"]["data_dir"] = str(p if p.is_absolute() else ROOT / p)
+    if dataset_cache is not None:
+        p = Path(dataset_cache)
+        config["data"]["dataset_cache"] = str(p if p.is_absolute() else ROOT / p)
     config["log_to_wandb"] = False
     if args.epochs:
         config["training"]["num_epochs"] = args.epochs
@@ -155,6 +215,22 @@ def main() -> int:
             anti_cache = {k: v[:args.limit] for k, v in anti_cache.items()}
         anti_labels = anti_phoneme.attach_labels(dataset["train"], anti_cache, phoneme_frames.n_patches)
     train_sentences = [r["sentence"] for r in dataset["train"]]
+    enc_aug = getattr(args, "encoder_augment", None)
+    day_adapt = getattr(args, "day_adapter", None)
+    aux_ctc_preset = getattr(args, "aux_ctc", None)
+    aux_ctc_tok = None
+    if aux_ctc_preset:
+        from bit_experiments import subword_ctc
+
+        ctc_cfg = subword_ctc.ctc_entry(aux_ctc_preset)
+        init_vocab = (init / "subword_vocab.json") if init is not None else None
+        if init_vocab is not None and init_vocab.exists():
+            aux_ctc_tok = subword_ctc.load_tokenizer(init_vocab)
+        else:
+            aux_ctc_tok = subword_ctc.build_tokenizer(ctc_cfg["tokenizer"], vocab_size=ctc_cfg["vocab_size"],
+                                                      train_sentences=train_sentences)
+    all_days = [int(r.get("day_idx", -1)) for s in ("train", "val", "test") for r in dataset[s]]
+    n_days = max(all_days) + 1 if max(all_days, default=-1) >= 0 else 1
     log = open(out / "log.jsonl", "a")
 
     class Stage2Trainer(Trainer):
@@ -165,6 +241,31 @@ def main() -> int:
             super().set_model(model, extra_model_kwargs)
             self.padding_report = stage2.fix_padding(self.model)  # every run, also eval-only (DESIGN.md §2)
             self.init_report = stage2.load_init(self.model, init) if not args.eval_only else {"init": None}
+            if enc_aug:
+                from bit_experiments import encoder_augment
+
+                self.init_report["encoder_augment"] = encoder_augment.install_augment(self.model, enc_aug)
+            if day_adapt:
+                from bit_experiments import day_adapter
+                from utils.datasets import DATASET_TO_IDX
+
+                d_rep = day_adapter.install_day_adapter(
+                    self.model, day_adapt, num_days=n_days, dataset_idx=int(DATASET_TO_IDX[dataset_name])
+                )
+                init_da = (init / "day_adapter.bin") if (init is not None and not args.eval_only) else None
+                if init_da is not None and init_da.exists():
+                    ad = day_adapter.find_day_adapter(self.model)
+                    st = torch.load(init_da, map_location="cpu", weights_only=True)
+                    if ad is not None and all(k in st and st[k].shape == v.shape for k, v in ad.state_dict().items()):
+                        ad.load_state_dict(st)
+                        d_rep["loaded_from_init"] = True
+                self.init_report["day_adapter"] = d_rep
+            if aux_ctc_preset and not args.eval_only:
+                from bit_experiments import subword_ctc
+
+                self.init_report["aux_ctc"] = subword_ctc.install_aux_ctc_with_llm_tokenizer(
+                    self.model, aux_ctc_preset, aux_ctc_tok, tokenizer
+                )
             if args.ablation:  # after the init is loaded, before the optimizer is built (it sees the new projector)
                 from bit_experiments import neural_ablations
 
@@ -178,17 +279,48 @@ def main() -> int:
                 from bit_experiments.selective_ar import install_selective_ar_head
 
                 self.runtime_report["selective_ar_head"] = install_selective_ar_head(self.model)
+            if grad_ckpt:
+                self.runtime_report["gradient_checkpointing"] = enable_gradient_checkpointing(self.model)
 
         def build_dataloaders(self):
             super().build_dataloaders()
             configure_collators(self, args.runtime)
 
         def train(self):
-            if args.runtime == "reference":
+            if args.runtime == "reference" and not save_last_every_eval and not can_resume:
                 return super().train()
             from bit_experiments.training_runtime import train_stage2_deferred
 
-            return train_stage2_deferred(self)
+            start_global_step = 1
+            best_metric = -float("inf")
+            if can_resume:
+                self.accelerator.load_state(str(last_ckpt))
+                saved_epoch = int(torch.load(last_ckpt / "epoch.pth", map_location="cpu", weights_only=True))
+                meta_path = last_ckpt / "resume_meta.json"
+                if meta_path.exists():
+                    rm = json.loads(meta_path.read_text())
+                    best_metric = float(rm.get("best_metric", best_metric))
+                    start_global_step = int(rm.get("global_step", start_global_step))
+                    self.n_evals = int(rm.get("n_evals", saved_epoch // args.eval_every))
+                else:
+                    self.n_evals = saved_epoch // args.eval_every
+                self.start_epoch = saved_epoch + 1
+                print(f"[stage2] resumed from {last_ckpt}: epoch {self.start_epoch}, "
+                      f"best_metric={best_metric:.4f}, global_step={start_global_step}", flush=True)
+
+            def _write_resume_meta(epoch: int, best_metric: float, global_step: int) -> None:
+                if self.accelerator.is_main_process:
+                    (last_ckpt / "resume_meta.json").write_text(json.dumps(
+                        {"epoch": epoch, "best_metric": best_metric, "global_step": global_step,
+                         "n_evals": getattr(self, "n_evals", 0)}, indent=1))
+
+            return train_stage2_deferred(
+                self,
+                save_last_every_eval=save_last_every_eval,
+                start_global_step=start_global_step,
+                best_metric=best_metric,
+                on_save_last=_write_resume_meta if (save_last_every_eval or resume) else None,
+            )
 
         def evaluate(self, additional_metric_fns=None, eval_train_set=False):
             loss, metrics, gt, preds = super().evaluate(additional_metric_fns, eval_train_set)
@@ -261,7 +393,7 @@ def main() -> int:
                                device=device)
         key = f"{split}_{decoding}_{condition}"
         summary["results"][key] = stage2.score(refs[split], hyps, seen[split])
-        meta = {"model": f"stage2 {args.name}", "arm": args.arm, "seed": args.seed, "split": f"{DATASET}:{split}",
+        meta = {"model": f"stage2 {args.name}", "arm": args.arm, "seed": args.seed, "split": f"{dataset_name}:{split}",
                 "decoding": decoding, "condition": condition, "init": str(init), "checkpoint": str(ckpt),
                 "label_fraction": args.label_fraction, "llm": llm, "prompt": config.data.prompt}
         if args.ablation:

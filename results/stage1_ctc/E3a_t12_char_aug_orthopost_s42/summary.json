@@ -1,0 +1,54 @@
+{
+ "best_epoch": 195,
+ "val": {
+  "cer": 0.21617137911136758,
+  "wer": 0.46855688840421666,
+  "exact": 0.031818181818181815,
+  "n": 440,
+  "cer_seen": 0.2996742671009772,
+  "wer_seen": 0.5263157894736842,
+  "n_seen": 10,
+  "cer_unseen": 0.21428044552629638,
+  "wer_unseen": 0.46733481811432814,
+  "n_unseen": 430,
+  "ctc_loss": 1.3910622748073924
+ },
+ "test": {
+  "cer": 0.19869730679156908,
+  "wer": 0.4597449908925319,
+  "exact": 0.04090909090909091,
+  "n": 440,
+  "cer_seen": 0.23953488372093024,
+  "wer_seen": 0.5571428571428572,
+  "n_seen": 15,
+  "cer_unseen": 0.19737040955115612,
+  "wer_unseen": 0.457196261682243,
+  "n_unseen": 425,
+  "ctc_loss": 1.2924423039099093
+ },
+ "steps": 55000,
+ "minutes": 35.3,
+ "dataset": "willett_2023_text",
+ "tokenizer": {
+  "kind": "char",
+  "vocab_size": 28
+ },
+ "encoder_augment": {
+  "preset": "b2t_default",
+  "white_noise_sd": 0.6,
+  "constant_offset_sd": 0.15,
+  "time_mask_spans": 2,
+  "time_mask_max_bins": 15,
+  "channel_dropout": 0.1
+ },
+ "day_adapter": {
+  "preset": "ortho_post",
+  "kind": "orthogonal",
+  "location": "post_readin",
+  "num_days": 24,
+  "dim": 384,
+  "l2_identity": 0.0001,
+  "params": 3557376
+ },
+ "max_mem_gb": 0.98
+}

@@ -1,0 +1,441 @@
+trial,reference,decoded,seen_in_train
+0,i don't live in a house,i don t live in a house,False
+1,was also kind of tough,was alsays kind of tuff,False
+2,well i liked the seventies,wele i like the sevpentiers,False
+3,the drug dealers,the drug dellers,False
+4,it's all ready quit playing,it s all ready gort pleasing,False
+5,that's probably one of the reasons,that s probably one of the reison,False
+6,he made a real big cake himself,he made a real big ctake imself,False
+7,that's a nice car,that s a nice car,False
+8,these are done with a flour tortilla,this are done with a flawer toocir,False
+9,nurses get so worn down,nerses get to won down,False
+10,you learn more about the characters and stuff,you leirn my about the sexctirs and stuff,False
+11,i have never skied before,i have never skaied before,False
+12,fifty nine kilometers per gallon,fifvty none allomoters for caling,False
+13,i kind of wish that they had a little league for the boys,i kind of wish that they had a little laker for the boiye,False
+14,enjoyable to use,andjrowable to urs,True
+15,to the price of what i buy,to the placte of what a bay,False
+16,you make such a choice,you make souch a choice,False
+17,they are lovely,they are lible,False
+18,my son plays football,my son place people,False
+19,big closet space,big cloes pate,False
+20,pour in the red wine and bring to a boil,for in the rand ron and bink to a bil,False
+21,i'm wearing shorts,i m riting chots,False
+22,i don't know why,i don t know why,False
+23,i'll slice white grape,a ll tlasts what griap,False
+24,that's the only way you can get to canada from here,that s the only assue you can get to tandy from here,False
+25,the decision to censor the articles,the decision to stinse the artiule,False
+26,i have to think about it some more now,i have to think about it same more now,False
+27,it'd be kind of fun,it be kind of fune,False
+28,do you know where it might have gone,do you know where it magnt have gone,False
+29,i don't know the details,i don t know the dael,False
+30,where did you get this cook book,whe re did you get this took baak,False
+31,she's one of those that loves,she s one of those that love,False
+32,do you really not remember,do you really not remember,False
+33,i don't like it cold,i don t like it chold,False
+34,i can't remember where,i can t remember here,False
+35,you've got to find an even line,you ve got to find and even line,False
+36,recent legislation,rescent lessilation,False
+37,it all did look very efficient and shipshape,it all did look very affection and suip,False
+38,i've had so many people,i ve had so many peopule,False
+39,the ranks of asian riders are swelling too,the rakes of asion miders are twelling to,False
+40,it's a package deal,it s a packetd deal,False
+41,you just call him direct,you just call him tretacts,False
+42,even in my case,even in my case,False
+43,i don't read as much as i would like to either,i don t rueat as much at i would like to either,False
+44,question and answer period,cecitsion and ante pesid,False
+45,they are the detroit delegates,there are the detfoint dilelaces,True
+46,and i don't know what's going to happen,and i don t know what s going to happe,False
+47,parents aren't parents any more,briiats crant praene any more,False
+48,i make a lot of my christmas presents,i maked a lot of my asimss paridente,False
+49,blockade is one answer offered by experts,bluck ate is one ansay over by expects,False
+50,two different parts of the country,so naven t burct of the crunds,False
+51,it's a telecommunications type of company,it s a talliomations typ of company,False
+52,so when you get in tight situations,so when you get in tryite sitrations,False
+53,that's something i miss quite a bit,that s something i miss quite a bit,False
+54,i don't see much tv mostly when i'm in school,i don t see much severy mortler when i m in cool,False
+55,i felt that was a little insensitive,i thought that was a little incentadive,False
+56,you've got to eat most of the time,you ve got to eat most of the time,False
+57,shaving cream is a popular item on halloween,saviy crame is a puplar vide on alhering,False
+58,it's the original,it s the rigignal,False
+59,the experience,the exparience,False
+60,we might as well,you might as well,False
+61,it's second nature,it s taccend nater,False
+62,it's nice and small,it s just seen small,False
+63,go to the zoo and see elephants and tigers and things like that,gog to the trow and se eleflents and dogurs and things like that,False
+64,what do you think are some current trends,what do you think or some courent scencs,False
+65,he helps by giving little pointers,he helps by griving lottle points,False
+66,you get programming,you get pomromping,False
+67,do you have some vacation time,do you have some vesien time,False
+68,i am close to receiving my english degree,i am closte to reeven my angals egree,False
+69,you just like to sit down and watch it,you just like to seat down and watch it,False
+70,the mental capacity to raise them,the pmential pappese to rese them,False
+71,i typically am not a cat person,i cepicually i m not a cat bersing,False
+72,if there starts to be a lot of violence,if they re toitg to be a lot of vroliens,False
+73,he really likes it and i don't,he really like it and i tont,False
+74,academic aptitude guarantees your diploma,ecenemen aptitate etridiets your diplom,False
+75,i call and find out,a coalol and fin out,False
+76,part of it would probably work out,but of it would probably works out,False
+77,everyone knows they're going to get it,everyone know they re going to get it,False
+78,i don't know too much about it,i don t know to much about it,False
+79,the cleaned version is given below,the clantine versions is civen blowe,True
+80,so i think it's going to be a lot easier,so i think it s going to be a lot aea,False
+81,all the money,all the mony,False
+82,just about any kind of music,this about any kind of muskey,False
+83,so you've got a lot of traffic noise real close,so you ve got a lot of trafic nowis real close,False
+84,these rich people started,they waich people stared,False
+85,you can just say i'm sorry,you can just see i m tarhy,False
+86,solving the variables in the equation,solving the vaiables in the aquation,True
+87,summary points,sumirpoints,True
+88,i mean lunch today was eighteen dollars,i mean lonch today was atxten dollars,False
+89,those answers will be straightforward if you think them through carefully first,the aners will be stets vired of if you think them lhruh coawfely fors foos,False
+90,if they're around anymore,if they re around anymore,False
+91,i think there is confusion,i think there is comfvusion,False
+92,you get a little taste of it and you say no,you get a little tast of it and you see now,False
+93,was it six weeks old,wif it sixs mies old,False
+94,that's still not enough for a total,that jusl not enyough for a dhole,False
+95,my job tends to be very demanding,my job ends to be very divoantant,False
+96,if you drink a lot of caffeine you'll stay awake,if you danke a lot of cafferen yoi ll stare wock,False
+97,reports and papers and that sort of thing,raports and papper and that sort of thing,False
+98,i think we have about thirteen months left on it,i think we have about tirting monts lefe on it,False
+99,that's kind of like what we'd like to do,that kind of like what we d like to do,False
+100,i kind of look at it this way,i kind up look at it this way,False
+101,well tell me this,we ll stele me this,False
+102,i heard the opposite,i had the opporite,False
+103,i know they will,i know they well,False
+104,when you found out who it was,when you find out whor it was,False
+105,they don't have the ability to develop it,they don t have the molitr to develope it,False
+106,clothing and gas,gdoling and gass,False
+107,she radiated warmth and good fellowship,shey radietey romths and good fallship,False
+108,i enjoy them coming,i enjoyd them gamne,False
+109,once every year or two,once ever vear or stoo,False
+110,you're with the home office now,you re with the home officty now,False
+111,as any city grows up,as any deialy crowse up,False
+112,sometimes desperate measures can also turn into solid moves for the future,somebayes daperate measures can also tune int aclte moved for the freacher,False
+113,it's really beautiful,it s really pusfule,False
+114,join us on twitter and facebook,joine us on treer and fasceback,False
+115,it's a pretty good size church,it s a pretty good size corch,False
+116,it's like one second of recording,it s like one seceins of recordrien,False
+117,you have to have a pretty good frame,you have to have a pretety good tame,False
+118,they say if you're not taller than this line,they saye if you re not call in this line,False
+119,do you have friends with older children,do you have frinds with oldr cildren,False
+120,it was something easy i could do,it was something ayw i could do,False
+121,it is pretty okay,it is pretty ake,False
+122,this morning it was twenty nine,this merney it was city down,False
+123,ralph prepared red snapper with fresh lemon sauce for dinner,alf parpered red tapps was tresh laman stoses for dinner,False
+124,it's just tough,it s just stuff,False
+125,but it's kind of hard,but it s kind of hard,False
+126,which i thought was a real interesting question,which i thought was a real leantining casatin,False
+127,i don't have too much either,i don t have too much the,False
+128,don't collect unemployment,don t hictic andimoint,True
+129,the saw is broken so chop the wood instead,the staw is bokan so strop the word intead,False
+130,one thing led to another,hone things like to anothers,False
+131,i'll try that next week,i ll wee that s next week,False
+132,were thoroughbreds,we re thoste bate,False
+133,i really don't have any job benefits to speak of,i rillyt have any some pents to spink of,False
+134,temperature swing in about four hours,sreem oe are your thing in about fo ses,False
+135,i think he barely makes it,i think he paralitly mack it,False
+136,the best teachers and the best students,the best sechors and the best tooden t,False
+137,we just keep track of it on paper,we just giep tack of it on paper,False
+138,sometimes they're not very open,sometimes they re not very hobe,False
+139,one is eight and one is eleven,one is aight and one is lilevent,False
+140,put a cramp in your viewing,but a crampe in you vesing,False
+141,we like mexican food,we like assecan food,False
+142,their self identity is stronger,theres selpl esinitite is wrunker,False
+143,it really helps those people,it really eps those people,False
+144,that is a sad situation,that is a sad ituation,False
+145,started investigating,jawads infasicpating,False
+146,it doesn't have an air conditioner,it doesn t have and ar conaionoer,False
+147,a food processor,a pod posser,False
+148,over a very long period of time,of a very long peatod of time,False
+149,used to be six bucks,used to be tix backs,False
+150,noise causes air pollution,no cuies goes laire pollution,False
+151,satan rejoiced with his birth,sitten t reljioes with his birth,True
+152,it's far beyond me,it s far beoned me,False
+153,they told me that this was a topic,they told me that this was a topic,False
+154,do you go like home cooking,do you go like home tookin,False
+155,i noticed something interesting last time,i nother something iteresting tlast time,False
+156,fish chunks and dip it in the fondue,is yaunkhes and deep it in the fondo,False
+157,i just kind of went through,i just kind of went throe,False
+158,the guttural language from the ghetto stopped,the geteral sangages from the atea stop,False
+159,the way it works,the way it works,False
+160,i'd like to see it be more of an amateur sport,i d like to that it be more of animss emery sparts,False
+161,where is it going to be,where is it going to be,False
+162,i'm getting pretty,i m gatting pretty,False
+163,i've been following through on that,i ve been halling trow on that,False
+164,sewing and quilting,owning and cwilding,False
+165,the word means it won't boil away easily nothing else,the word manes it want buill away isily nouthing else,False
+166,we've gained an awful lot from the space program,we ve ginde an awful lot from the spast progrem,False
+167,energy suppliers usually deal with this by conducting regular inspections and trimming,enty potures usually selve with this by contecting regualy isipecting and strimon,False
+168,people put them in,people put them in,False
+169,so it was really too late to do much,so it was really to glate to do much,False
+170,i haven't been to a baseball game in years,i haven t been to a besewale gam in cher,False
+171,that would be a really good thing to do,that wd be a really good thing to do,False
+172,i like to listen to piano music a whole lot,i like to listeon to meao musiects a whole lot,False
+173,i don't own my home,i don t kow my home,False
+174,that's the way i feel,that s the way a feel,False
+175,it am enjoying that side of it,it i m conjoing that kind of it,False
+176,that's from the child's standpoint,that s from the chilere tanpoint,False
+177,when we were in high school it was always fun,when you where in high school it was always fone,False
+178,pay and exhaustion and you know,pey an excrction yo you now,False
+179,i work out of my home,i work at of my home,False
+180,that's true i didn't think about that,that s wou i didn t think about that,False
+181,i'm different from that,i m gaiving from that,False
+182,see how the family liked it,she how the family liked it,False
+183,we get out on the water occasionally,we get out on the woter occastionally,False
+184,that's what i was going to point out,that s what i was going to point out,False
+185,a good positive direction,a good polive firuction,False
+186,we put some papers on the floor,we put some tapver on the flaw,False
+187,no you don't have to put it down,now you don t have to pit it down,False
+188,that's the closest thing,that s the clos thing,False
+189,i'm glad it's done,i m gad it s one,False
+190,take your sick leave,that s you sick life,False
+191,it was the big one,it was the big one,False
+192,public transportation,buig gantsipulation,False
+193,that's a science in itself,that s a tines in axtstelf,False
+194,to grow up and to decide what they want to do,the grow up and to dejroe what they want to do,False
+195,if you're ever looking for that,if you ve eaver looking for that,False
+196,cause they all grew up in new york city,boss there all grow up in new york day,False
+197,the high school i went to,the cas chole i went to,False
+198,wait a minute,what a minnate,False
+199,draw your own conclusions,do you on conclusions,True
+200,quite a few movies are based off of that,quite a fhew movies are base off of that,False
+201,that is good that they're like that,that is god that yoy e like thas,False
+202,friday afternoon at five thirty,vity avtrding at flave thity,False
+203,so you know it keeps us pretty busy,so you know it ceeps us spetty boey,False
+204,our point of view,our point of view,False
+205,if i don't know the story line,if i don t know the cory lone,False
+206,you can do so much with them,you can do so much with them,False
+207,my husband has a tool shed out back,my husband has a tole shad out back,False
+208,where another one won't,we re lelaeing one wont,False
+209,an economic incentive for people to vote,than encomic incentive for people to fort,False
+210,the ranks of asian riders are swelling too,the rants of asion miders are filding too,False
+211,what happened to get us to this point,what tamers to get us to this point,False
+212,i mean a large flat plate,i mean a lorge flat padt,False
+213,you got any more,yoeu got any more,False
+214,i think it would do something for it,i think it would do something for it,False
+215,they're welcome to go some place else,they wellim to go some plase else,False
+216,they didn't strip it so i got it back,they didn t liep it so i got it bak,False
+217,we sit around and eat popcorn,we sit aroune and eat poking,False
+218,we do a lot of things on the weekends together,we do a lot of thing on the werkon s tegather,False
+219,that would make me happy though,that would make be happty sough,False
+220,if you've only got a token force there,if you ve anly got a taking forth there,False
+221,to upholster chairs,to aoltis cas,False
+222,it all starts to become similar,it all starts to become samral,False
+223,i read a lot and then i know people,i read a lot and then i know people,False
+224,don't let them see violence at home,not lhat them nay vioslins at home,False
+225,camping for you in a motor home,sambping for youre in a mosser home,False
+226,that's how we got started,that s whow we got sataing,False
+227,that's the other bar that we went to that night,that s the other bar that you want to that neat,False
+228,on a working farm,on a working time,False
+229,it's beautifully done,it s precifly done,False
+230,since this time last year i've changed,leance this time lase sers i ve caing,False
+231,and then you sprinkle the cheese on top of that,and then you prinpcle the scare on top of that,False
+232,where do you have to do a whole bunch of work,where do you have to do a hall bont of work,False
+233,i'm not counting on it,i m not cartining on it,False
+234,he doesn't really pay attention,he didn t really pay petention,False
+235,public broadcasting,public bradkaing,False
+236,without the visual it's meaningless,betaorte the vieal it s minalrres,False
+237,really kind of gone the rounds,really kind of gon the rounds,False
+238,i take it she was an accountant,i tike iat tshe was an accaond,False
+239,i'm beginning to think it's not,i m gegoing to think it s not,False
+240,did you pull them,did you pull them,False
+241,you might even be able to get a job there,you might even be hable to get a joub there,False
+242,usually busy fighting for survival,usually beasy faonit for toveroule,False
+243,and we play out here in the summertime,and we plase out her in the sumortiem,False
+244,i do not have much to compare it to,i don not have much to cocree it too,False
+245,my brother can do it,my brothety can to it,False
+246,i don't know if you have ever heard of it,i don t know if you have ever heard of it,False
+247,i have to make this one last as long as i can,i have to make this one lasth as long as i can,False
+248,because you don't know,pecause you don t know,False
+249,a commercial project on hair conditioner,a cermal watghes on here cintenery,False
+250,i have some games,i have some times,False
+251,click here to join freelancer,look here to doin fonlunter,True
+252,contact points,contack points,False
+253,if i don't have a reel with a button on it,if i don t have a real with a botain on it,False
+254,if we can't get a handle on that,if wou can t get a sandle on that,False
+255,i think a cup or two,i think a tap or twoo,False
+256,football is an exciting sport,bovull is an excatin spoirnt,False
+257,newer neighborhoods and development communities,you nuposutes and vevobment comaniy,False
+258,it was a great pleasure speaking with you,it was a great pealy spang with you,False
+259,i like that kind of stuff,i like that s kind of stuff,False
+260,about a thousand bad checks,about a telsand bad taxe,False
+261,things that are under state jurisdiction,things what our hunder state reorsraction,False
+262,that was a great little car,that was a gret littl car,False
+263,i had friends,i had friendse,False
+264,that's certainly true,thats ertanally fru,False
+265,walking seems to be the best,woking seem to be the bast,False
+266,we can keep that out of our minds,we can keep that out of our moinds,False
+267,they are both remarried,they are bouth rabiried,False
+268,how do you like your tread mill,how do you like your craid mill,False
+269,assure the government that he was employed,esul the government that he was imployed,False
+270,buy a sewing machine,by a ctrerrin besion,False
+271,it's necessarily going to involve more taxes,it s noccesially going to invelve more staxes,False
+272,twelve men tried and true,olve mean hait and tr,False
+273,they're grown now,they re gone now,False
+274,the avocado should have a give to it as you hold it when it is ripe,the aofvercloe should have a gift to it as you coildt when it is wrip,False
+275,it really doesn't make any difference,it really i d d make any difference,False
+276,he went to vietnam one man and came back another,he went to vigitnom oine man and came back another,False
+277,it was worth the buck i guess,it was was the pock i gess,False
+278,they can pretty much get everybody there,they can pretty much get everybory there,False
+279,i don't think too many of them are anymore,i don t think to many of them are anymore,False
+280,then we put our receipts in there,then we put aur recstpe in there,False
+281,android tv box,anjroyied severy bocks,False
+282,no one can drive on ice,so one can save on clice,False
+283,i only saw the end of the first quarter,i only cawl the end of the first corter,False
+284,so you enjoy camping,wo you enjoy camping,False
+285,fiction books that i really like,prechic books that i really like,False
+286,i think it does help,i think it does tapp,False
+287,it looks like it would be,it likes like it would be,False
+288,that's what he grew up listening to,that s what he grew up tlosening too,False
+289,the last time he came was in march,the last time he came was in marth,False
+290,it's all traditional cooking,it s aus raional lockain,False
+291,it's probably going to be a very old used one,it s pobably goen to be a feel old use one,False
+292,how do you feel about your game,how do you feel about yor game,False
+293,he didn't eat flies,he didn t eat flice,False
+294,the tooth fairy forgot to come when roger's tooth fell out,the trooth faer preckon to tome when wricers thooth felel out,False
+295,i don't have boys,i don t have boys,False
+296,a record of the rap songs of the eighties,a wecord of the trape skons of the ates,False
+297,golden retriever,childen receive,False
+298,i could go along with that,i could go allong with that,False
+299,does it have to be a special color,does it have to be a spesical coller,False
+300,we don't have enough,we don t have enough,False
+301,we've had lots of them in the past,we ve had lot of them in the bast,False
+302,which i use as a reference and has been real handy,which i use as a riffen and has been youa al hondy,False
+303,absolutely nothing,appecltly donhing,False
+304,basically adults,basiclly dadlut,False
+305,capital punishment,pepital pusushment,True
+306,does insurance pay for the body damage,the insurance pay for the proty numbege,False
+307,in the pity for them his loneliness was gone,in the pay for them his ungeless was gone,False
+308,the museum hires musicians every evening,the musium hours presceations every evening,False
+309,i say that but yet i know too,i thek that but that i know too,False
+310,one of those generation novels,one of those sinration naveles,False
+311,did you buy any corduroy overalls,did you buy and chooroy overals,False
+312,i just flat didn't spend any money,i just at itn t meen any mond,False
+313,that is realistic for some people,that is resualiles for some people,False
+314,maybe once every quarter or so,mraybe won t every cars or so,False
+315,the news is a good way to keep up to date,the nernes is a good way to keep up to seite,False
+316,i don't get to watch,i don t get to woice,False
+317,but you don't know that,but you don t know iat,False
+318,through oklahoma city,they re lunukhomenr seaty,False
+319,for your next vehicle do you want a truck,were you next pesical so you want a ruck,False
+320,i'm originally a texan,i m urtinitily a tixon,False
+321,he seemed to know what he was doing,i saemd to know what he was doing,False
+322,i 'll take it out,i ll think it out,False
+323,it can project longrange goals for itself,it can porkct long way ols or itself,False
+324,not that i like reading,not that i like reding,False
+325,we have that here,we have that here,False
+326,i am not even aware that i could have seen it,i am not even away that i could have seen it,False
+327,they think it's kind of cool,they think it s kind of hol,False
+328,the victims' families and things,the bigtrims fambilrs and things,False
+329,do you hear the sleigh bells ringing,do do you here the slatble balles unjaing,False
+330,and it was not a judge but a justice of the peace who made the decision,and wis not a jedge but a soicish of the pase or made the decition,False
+331,i'm in the speech processing business,i m in the pleet poscicshming benners,False
+332,a sharp tremor was followed by a jerky roll,a schop tamry wash foulord by a djuky wol,False
+333,how to do things,how to do things,False
+334,point blank in the face,pont bankg in the paste,False
+335,focal point,vocal point,True
+336,in the houston area,in the custon are,False
+337,unfortunately we tend to make these equations,unfunuately we tand to make these accresions,True
+338,a third shot doused the light,a shurd sot cousse the lighte,False
+339,do you know that i've never seen a monkey,do you know that i ve never seen a bonky,False
+340,i'm originally from maine,i m gitually from maning,False
+341,they would vote pro choice,they would brot pore ses,False
+342,if they work at it a little bit,if they work it it a little bit,False
+343,i remember difficult times in school being behind on work,i mambe lauve times in calling by bung on work,False
+344,buying of our fish,pining of our frises,False
+345,pass me that joint bank account statement,leas me that shoint back agound sament,False
+346,what are you making,what are you making,False
+347,that has got to be blooming this time of year,that has get to be proming this time of year,False
+348,in that time frame,in that s tome frims,False
+349,getting pledge sheets for the boy scouts,getting brage serts for the pose stats,False
+350,you can fake sex love explosions special effects horror,you can pracke sixke love explosures peniaipates here,False
+351,it wasn't organized enough for me,it wasn t loganly enough for me,False
+352,she thought for a few minutes,she thought for a fert menut,False
+353,i don't want stubs in my lawn,i don t want top in my lone,False
+354,although he's probably better than a lot of them,allo he s probably faes in a lot of them,False
+355,lawmakers passed a measure last year,lusmackes just a measure last tere,False
+356,sometimes it will skip,somplten it will sraps,False
+357,we're real close,well couse,False
+358,she'll be two in july,we ll be troe in jollas,False
+359,they did a lot of play work and stuff,they dod a lot of pleawr work and stuff,False
+360,it seems like they would be able to,it seemps like thay would be rable to,False
+361,our point of view,ou re ben of too,False
+362,rich purchased several signed lithographs,whech portchies everl sand ditheorgifge,False
+363,i have three cats and a dog,i have three kites and a dog,False
+364,i don't make that much,i don t make that much,False
+365,it's really hard to find something that works,it s really hard to find something that works,False
+366,he had choices to make the counselor told him,he had choices to make ae caunsular fall him,True
+367,they enjoy it when i audition,they undurd is when i ardition,False
+368,a girl and a boy,a call and a boy,False
+369,never painted the outside,every finsded the et,False
+370,they've got the full weight room,they ve got the fell right hoom,False
+371,for about two hundred dollars,four about twoohundred dolles,False
+372,very well persuaded,very will bostaed,False
+373,the best of android,the base of endroid,False
+374,he recommends the honda to a lot of people,he recoements the honder to a lot of people,False
+375,maybe they based it on that mister mom movie,maybe they pased it on that mestr foom movie,False
+376,we've gone for romanian food and lebanese food,we ve going for mominieg tood and livins s folds,False
+377,he has used a lot,he haven t jord a lot,False
+378,is there work to support this conclusion,is ther work to spport this conclusion,True
+379,primitive tribes have an upbeat attitude,painsae stobs have an abet adited,False
+380,he had occasionally sent her mother money,he had ocasitions not yor mothe money,False
+381,because you own it,becae you ong it,False
+382,the issue is that your employer is going under,the eases is that you amelier is going dont,False
+383,something a little extra,somehig a little axter,False
+384,kind of goes along with what you were saying,kind of gos along with what we were saing,False
+385,the bomb development,the fom peelment,False
+386,you're developing your imagination,you evelmens her openiation,False
+387,they could probably come in and say,they could probably come in and stay,False
+388,that was the one that's been really nice to have,that was the one that s been really life to have,False
+389,i look at homemaking as a job also,i look at homeoing as a tomb bulle,False
+390,i was drug tested,i was drog dases,False
+391,they'd seen it earlier,that s see it ealary,False
+392,as soon as we get this house finished,as son ese we get their house innes,False
+393,just didn't fit the car,jhuy didn t fand the cor,False
+394,it's been a long time,it s been a long time,False
+395,it's depressing too,it s dispessing too,False
+396,what are we doing,what are we doing,False
+397,i only weigh sixteen today,i only vey sixcen tuary,False
+398,it's just going to follow,it s jut going to follo,False
+399,a controlled substance,a controld supperhince,False
+400,state land grant colleges,stat thon rent colletoes,False
+401,a nicer desk than i could afford,a nice dess then i could afvorite,False
+402,those musicians harmonize marvelously,those musication harmniues movisthly,False
+403,i'd like to see those,i d like to see doe,False
+404,it depends on the person,it despends on the pesion,False
+405,when i lived out in the country,when i lived at in the countrey,False
+406,what you need is a tougher punishment regime,what you nied is a coffoer ponsinement regime,False
+407,an adult male baboon's teeth are not suitable for eating shellfish,an ahold mill lebons see are not cuible for eating dilpfhashe,False
+408,that's very interesting,ver intresting,False
+409,twenty years or so,twenty tisy or sow,False
+410,i think that's something we might want,i think that something we mit one,False
+411,i hadn't heard about that,i handn t heard about that,False
+412,you know it was just in jest,you know it was juss in jlas,False
+413,knowledge or insight into politics,carge ore ansiet in polexts,False
+414,just light reading,thast nlight reading,False
+415,especially the ones that came out and said their piece,especially the ones that came out and sid their pase,False
+416,i make that once in a while,i make that once in a while,False
+417,more choice more cccountability,more jurs more coantibilta,True
+418,that is pretty unusual,that is pretty unusual,False
+419,he shot a career low,she shot s a crearly low,False
+420,i heard this on a christian program,i said this on a cwristin brogrem,False
+421,einstein equation,ansturing diecuasion,False
+422,earning his money,then his money,False
+423,i know when i was working,i dow when i was working,False
+424,vision in the cave of evil,brissin in the cafe of iveal,False
+425,besides its an invasion of personal privacy,besaid it s an inveasion of porsinal pioverices,False
+426,seven years in the pros,givein hurse in the poaw,False
+427,and then the next one down is in the marines,and then the take one down is in the parige,False
+428,i think that is important too,i think that is important trooe,False
+429,we try to go so often,we try to go so ofen,False
+430,do you have your bag,do you have your big,False
+431,the second time you see it,the sike time you sa it,False
+432,to some extent predispositions are shaped by exposure to group environments,to somhatxtiong presdesiplaies are sips by expoue to grop invoiuments,False
+433,i'm kind of a car buff myself,i m kind of a caw bip paself,False
+434,his wife didn't give a sign she'd heard,he life sennen cave a sin she d hard,False
+435,you can gain too much weight,you can can so much wight,False
+436,he's in first grade now,he s in first grin now,False
+437,lived on a farm for sixty years,lifves on a farm for stixkey years,False
+438,it's very tedious if you don't have a whole group,it s very dedess if don t have a holle group,False
+439,the measures already passed a senate committee,the measur alrady passed a sin commerirey,False

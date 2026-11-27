@@ -77,3 +77,18 @@ aero-1-audio-diffusion-fast-syncfree:  # aero-1-audio-diffusion-fast with one ho
   mask_id: 151665
   sampler: {block_size: 32, small_block_size: 8, threshold: 0.9,   # run 3's
             fast_step: true, sync_free: true}                       # packed step, without its host waits
+qwen2.5-1.5b-instruct-diffusion-fast-syncfree:  # qwen2.5-1.5b-instruct-diffusion + packed sync-free step
+  repo_id: Qwen/Qwen2.5-1.5B-Instruct
+  revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+  local_dir: checkpoints/hf/Qwen2.5-1.5B-Instruct
+  loader: diffusion
+  mask_id: 151665
+  sampler: {block_size: 32, small_block_size: 8, threshold: 0.9,
+            fast_step: true, sync_free: true}
+fast-dllm-v2-1.5b-fast-syncfree:  # fast-dllm-v2-1.5b + packed sync-free step
+  repo_id: Efficient-Large-Model/Fast_dLLM_v2_1.5B
+  revision: 25093b6f63300adfd57f72145083c8a528fe4f16
+  local_dir: checkpoints/hf/Fast_dLLM_v2_1.5B
+  loader: diffusion
+  sampler: {block_size: 32, small_block_size: 8, threshold: 0.9,
+            fast_step: true, sync_free: true}

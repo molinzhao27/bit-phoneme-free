@@ -174,7 +174,9 @@ def test_registry_keeps_the_running_entry():
     assert {k: v for k, v in new.items() if k != "sampler"} == {k: v for k, v in running.items() if k != "sampler"}
     assert new["sampler"] == running["sampler"] | {"sync_free": True}
     for name, entry in REGISTRY.items():
-        if name != "aero-1-audio-diffusion-fast-syncfree":
+        if name.endswith("-syncfree"):
+            assert entry["sampler"].get("fast_step") is True and entry["sampler"].get("sync_free") is True, name
+        else:
             assert "sync_free" not in entry.get("sampler", {}), name
 
 

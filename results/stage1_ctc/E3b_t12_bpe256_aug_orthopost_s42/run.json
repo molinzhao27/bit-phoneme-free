@@ -1,0 +1,58 @@
+{
+ "dataset": "willett_2023_text",
+ "dataset_idx": 1,
+ "num_days": 24,
+ "n": {
+  "train": 8800,
+  "val": 440,
+  "test": 440
+ },
+ "init": "/mnt/bigd/bit-e2e/checkpoints/ssl_human/BEST_core",
+ "init_report": {
+  "loaded": 115,
+  "skipped_shape": [],
+  "missing": [
+   "embedder.read_in.embed_dict.0.0.bias",
+   "embedder.read_in.embed_dict.0.0.weight",
+   "embedder.read_in.embed_dict.0.1.bias",
+   "embedder.read_in.embed_dict.0.1.weight",
+   "embedder.read_in.embed_dict.0.2.bias",
+   "embedder.read_in.embed_dict.0.2.weight",
+   "embedder.read_in.embed_dict.1.0.bias",
+   "embedder.read_in.embed_dict.1.0.weight",
+   "embedder.read_in.embed_dict.1.1.bias",
+   "embedder.read_in.embed_dict.1.1.weight",
+   "embedder.read_in.embed_dict.1.2.bias",
+   "embedder.read_in.embed_dict.1.2.weight"
+  ],
+  "unexpected": []
+ },
+ "tokenizer": {
+  "kind": "bpe",
+  "vocab_size": 257
+ },
+ "encoder_augment": {
+  "preset": "b2t_default",
+  "white_noise_sd": 0.6,
+  "constant_offset_sd": 0.15,
+  "time_mask_spans": 2,
+  "time_mask_max_bins": 15,
+  "channel_dropout": 0.1
+ },
+ "day_adapter": {
+  "preset": "ortho_post",
+  "kind": "orthogonal",
+  "location": "post_readin",
+  "num_days": 24,
+  "dim": 384,
+  "l2_identity": 0.0001,
+  "params": 3557376
+ },
+ "epochs": 200,
+ "batch_size": 32,
+ "lr": 0.0005,
+ "weight_decay": 1e-05,
+ "seed": 42,
+ "device": "cuda",
+ "bf16": true
+}

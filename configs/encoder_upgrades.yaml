@@ -1,0 +1,63 @@
+# Pre-registered encoder-upgrade presets (docs/E2E_ROADMAP.md).
+# All opt-in; when unused, Stage 1 and Stage 2 are bit-identical to baseline.
+
+augment:
+  mild:
+    white_noise_sd: 0.3
+    constant_offset_sd: 0.08
+    time_mask_spans: 1
+    time_mask_max_bins: 10     # up to 200 ms at 20 ms/bin
+    channel_dropout: 0.05
+  b2t_default:                 # E1 primary: matches B2T speech-BCI drift/noise scale + SpecAugment
+    white_noise_sd: 0.6
+    constant_offset_sd: 0.15
+    time_mask_spans: 2
+    time_mask_max_bins: 15     # up to 300 ms
+    channel_dropout: 0.10
+  strong:
+    white_noise_sd: 1.0
+    constant_offset_sd: 0.20
+    time_mask_spans: 3
+    time_mask_max_bins: 20     # up to 400 ms
+    channel_dropout: 0.15
+
+day_adapter:
+  ortho_post:                  # E2a primary: Plato's Key orthogonal rotation + per-channel gain + shift in 384-d latent
+    kind: orthogonal
+    location: post_readin
+    scale_mode: channel
+    l2_identity: 1.0e-4
+  ortho_post_scalar:           # exact Plato's Key global scalar scale + orthogonal rotation + shift in 384-d latent
+    kind: orthogonal
+    location: post_readin
+    scale_mode: scalar
+    l2_identity: 1.0e-4
+  ortho_pre:                   # orthogonal rotation + channel gain + shift in raw channel space (512-d T15 / 256-d T12)
+    kind: orthogonal
+    location: pre_readin
+    scale_mode: channel
+    l2_identity: 1.0e-4
+  affine_pre:                  # E2b B2T baseline: per-day Linear(C, C) initialized at I + L2-to-I
+    kind: affine
+    location: pre_readin
+    use_softsign: false
+    l2_identity: 1.0e-3
+  affine_post:
+    kind: affine
+    location: post_readin
+    use_softsign: false
+    l2_identity: 1.0e-3
+
+subword_ctc:
+  char:                        # E3a: 28 classes (<blank>, space, a-z)
+    tokenizer: char
+    vocab_size: 28
+    lambda_ctc: 0.3
+  bpe128:                      # E3b-small: 128 subword pieces + <blank>
+    tokenizer: bpe
+    vocab_size: 129
+    lambda_ctc: 0.3
+  bpe256:                      # E3b: 256 subword pieces + <blank>
+    tokenizer: bpe
+    vocab_size: 257
+    lambda_ctc: 0.3
