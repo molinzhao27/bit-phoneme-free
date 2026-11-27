@@ -1,0 +1,15 @@
+{
+ "run": "B_ssl_s43",
+ "encoder_projector": "B_ssl_s43",
+ "split": "val",
+ "decoding": "greedy",
+ "condition": "band_late",
+ "scale": {
+  "band": [
+   19,
+   27
+  ]
+ },
+ "lora_changed": 63,
+ "seconds": 530.2
+}

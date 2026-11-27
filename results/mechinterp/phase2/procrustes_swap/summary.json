@@ -1,0 +1,2184 @@
+{
+  "device": "mps",
+  "fit_n": 613,
+  "eval_n": 100,
+  "layers": [
+    0,
+    4,
+    9,
+    14,
+    20
+  ],
+  "methods": [
+    "raw",
+    "mean_scale",
+    "procrustes",
+    "ridge"
+  ],
+  "runs": {
+    "B_ssl_s42": {
+      "own": {
+        "wer": 0.28711256117455136,
+        "cwer": 0.28548123980424145,
+        "exact": 0.33,
+        "derailed": 0.07,
+        "shuffled_cwer": 0.9918433931484503
+      },
+      "reproduction": {
+        "exact_vs_t1": 0.96,
+        "wer_here": 0.28711256117455136,
+        "wer_t1": 0.2838499184339315,
+        "delta_pp": 0.3262642740619881
+      },
+      "self_swap_check_20": {
+        "0": 1.0,
+        "9": 1.0
+      },
+      "fit_frames": 112117,
+      "seconds": 559.1
+    },
+    "B_ssl_s43": {
+      "own": {
+        "wer": 0.23164763458401305,
+        "cwer": 0.2300163132137031,
+        "exact": 0.29,
+        "derailed": 0.02,
+        "shuffled_cwer": 0.9885807504078303
+      },
+      "reproduction": {
+        "exact_vs_t1": 0.88,
+        "wer_here": 0.23164763458401305,
+        "wer_t1": 0.23817292006525284,
+        "delta_pp": -0.652528548123979
+      },
+      "self_swap_check_20": {
+        "0": 1.0,
+        "9": 1.0
+      },
+      "fit_frames": 112117,
+      "seconds": 428.4
+    },
+    "B_ssl_s44": {
+      "own": {
+        "wer": 0.28711256117455136,
+        "cwer": 0.2822185970636215,
+        "exact": 0.38,
+        "derailed": 0.09,
+        "shuffled_cwer": 0.9885807504078303
+      },
+      "reproduction": {
+        "exact_vs_t1": 0.96,
+        "wer_here": 0.28711256117455136,
+        "wer_t1": 0.28711256117455136,
+        "delta_pp": 0.0
+      },
+      "self_swap_check_20": {
+        "0": 1.0,
+        "9": 1.0
+      },
+      "fit_frames": 112117,
+      "seconds": 396.0
+    }
+  },
+  "swaps": {
+    "B_ssl_s43->B_ssl_s42|L0|raw": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s42",
+      "layer": 0,
+      "method": "raw",
+      "fit_meta": {},
+      "frame_eval": {
+        "r2": -1.1880515691802218,
+        "cos_raw": 0.16438738460630564,
+        "cos_centered": 0.18658728355821158,
+        "norm_ratio": 1.0678693491016291
+      },
+      "decode": {
+        "wer": 1.5399673735725938,
+        "cwer": 0.9706362153344209,
+        "exact": 0.0,
+        "derailed": 0.89,
+        "shuffled_cwer": 0.9951060358890701,
+        "retained_vs_donor": [
+          0.03225806451612903,
+          0.010330578512396693,
+          0.05942622950819672
+        ],
+        "retained_vs_recip": [
+          0.034642032332563515,
+          0.011337227198571736,
+          0.06398865944482053
+        ],
+        "seconds": 408.4
+      }
+    },
+    "B_ssl_s43->B_ssl_s42|L0|mean_scale": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s42",
+      "layer": 0,
+      "method": "mean_scale",
+      "fit_meta": {
+        "scale": 0.940324891039132,
+        "mean_shift_l2": 7.853702331282586
+      },
+      "frame_eval": {
+        "r2": -0.5603541210327587,
+        "cos_raw": 0.294113126033651,
+        "cos_centered": 0.18658728355821155,
+        "norm_ratio": 1.004144129338073
+      },
+      "decode": {
+        "wer": 0.598694942903752,
+        "cwer": 0.566068515497553,
+        "exact": 0.16,
+        "derailed": 0.27,
+        "shuffled_cwer": 0.9902120717781403,
+        "retained_vs_donor": [
+          0.5591397849462365,
+          0.4748585623617932,
+          0.6400183066361554
+        ],
+        "retained_vs_recip": [
+          0.6004618937644342,
+          0.5113598145128414,
+          0.6903764211899684
+        ],
+        "seconds": 153.5
+      }
+    },
+    "B_ssl_s43->B_ssl_s42|L0|procrustes": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s42",
+      "layer": 0,
+      "method": "procrustes",
+      "fit_meta": {
+        "scale": 0.7877466966300563,
+        "det_sign": -1.0,
+        "cross_cov_pr": 6.462692839229051,
+        "top5_svals": [
+          1558499.5711880182,
+          1276086.5514575904,
+          1087466.0003895927,
+          1021363.7843953574,
+          715773.3472476883
+        ],
+        "mean_shift_l2": 7.853702331282586
+      },
+      "frame_eval": {
+        "r2": 0.6847272419448107,
+        "cos_raw": 0.8014401574609386,
+        "cos_centered": 0.8023813571879449,
+        "norm_ratio": 0.8412105521873653
+      },
+      "decode": {
+        "wer": 0.29200652528548127,
+        "cwer": 0.28548123980424145,
+        "exact": 0.33,
+        "derailed": 0.08,
+        "shuffled_cwer": 0.9885807504078303,
+        "retained_vs_donor": [
+          0.9268817204301075,
+          0.8650413643417355,
+          0.98416732464798
+        ],
+        "retained_vs_recip": [
+          0.9953810623556582,
+          0.9366406439118858,
+          1.0524132780954953
+        ],
+        "seconds": 143.0
+      }
+    },
+    "B_ssl_s43->B_ssl_s42|L0|ridge": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s42",
+      "layer": 0,
+      "method": "ridge",
+      "fit_meta": {
+        "best_alpha": 0.01,
+        "lambda": 99.64472286672826,
+        "internal_val_mse": 0.01517028654237766
+      },
+      "frame_eval": {
+        "r2": 0.8109107450449791,
+        "cos_raw": 0.8673562581001264,
+        "cos_centered": 0.8747730589638383,
+        "norm_ratio": 0.9126849287095777
+      },
+      "decode": {
+        "wer": 0.3034257748776509,
+        "cwer": 0.300163132137031,
+        "exact": 0.3,
+        "derailed": 0.07,
+        "shuffled_cwer": 0.9885807504078303,
+        "retained_vs_donor": [
+          0.9075268817204302,
+          0.8414317342503789,
+          0.9721799393451994
+        ],
+        "retained_vs_recip": [
+          0.9745958429561201,
+          0.921472134798018,
+          1.0327879201854613
+        ],
+        "seconds": 143.7
+      }
+    },
+    "B_ssl_s43->B_ssl_s42|L4|raw": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s42",
+      "layer": 4,
+      "method": "raw",
+      "fit_meta": {},
+      "frame_eval": {
+        "r2": -1.350830774476106,
+        "cos_raw": 0.40333392612600644,
+        "cos_centered": 0.26739312773692386,
+        "norm_ratio": 1.244578085235193
+      }
+    },
+    "B_ssl_s43->B_ssl_s42|L4|mean_scale": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s42",
+      "layer": 4,
+      "method": "mean_scale",
+      "fit_meta": {
+        "scale": 0.7868280901819265,
+        "mean_shift_l2": 23.30235341132617
+      },
+      "frame_eval": {
+        "r2": -0.4242824981432842,
+        "cos_raw": 0.5299570506249586,
+        "cos_centered": 0.26739312773692386,
+        "norm_ratio": 0.9792689978878316
+      }
+    },
+    "B_ssl_s43->B_ssl_s42|L4|procrustes": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s42",
+      "layer": 4,
+      "method": "procrustes",
+      "fit_meta": {
+        "scale": 0.5699084775682097,
+        "det_sign": 1.0,
+        "cross_cov_pr": 2.4515885247208544,
+        "top5_svals": [
+          20657408.756966744,
+          7430141.896667243,
+          5814153.3734068,
+          5663130.304939661,
+          4830151.902257633
+        ],
+        "mean_shift_l2": 23.30235341132617
+      },
+      "frame_eval": {
+        "r2": 0.4856545175233471,
+        "cos_raw": 0.8146215016200066,
+        "cos_centered": 0.6906038074762485,
+        "norm_ratio": 0.7092956017711133
+      }
+    },
+    "B_ssl_s43->B_ssl_s42|L4|ridge": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s42",
+      "layer": 4,
+      "method": "ridge",
+      "fit_meta": {
+        "best_alpha": 0.1,
+        "lambda": 12242.063768729879,
+        "internal_val_mse": 0.19912176583801075
+      },
+      "frame_eval": {
+        "r2": 0.7181622824252751,
+        "cos_raw": 0.9006699266732392,
+        "cos_centered": 0.8349102483258963,
+        "norm_ratio": 0.8382508781990718
+      }
+    },
+    "B_ssl_s43->B_ssl_s42|L9|raw": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s42",
+      "layer": 9,
+      "method": "raw",
+      "fit_meta": {},
+      "frame_eval": {
+        "r2": -0.658442984786793,
+        "cos_raw": 0.5255430502462697,
+        "cos_centered": 0.3713614508399222,
+        "norm_ratio": 1.1244157741031877
+      },
+      "decode": {
+        "wer": 0.5905383360522023,
+        "cwer": 0.5513866231647635,
+        "exact": 0.13,
+        "derailed": 0.22,
+        "shuffled_cwer": 0.9918433931484503,
+        "retained_vs_donor": [
+          0.5806451612903225,
+          0.5073987982641593,
+          0.6503070754902089
+        ],
+        "retained_vs_recip": [
+          0.6235565819861432,
+          0.5452282190903268,
+          0.6992677567933345
+        ],
+        "seconds": 180.0
+      }
+    },
+    "B_ssl_s43->B_ssl_s42|L9|mean_scale": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s42",
+      "layer": 9,
+      "method": "mean_scale",
+      "fit_meta": {
+        "scale": 0.883064403251187,
+        "mean_shift_l2": 20.84625461731135
+      },
+      "frame_eval": {
+        "r2": -0.22182926531218738,
+        "cos_raw": 0.6263045119598617,
+        "cos_centered": 0.37136145083992217,
+        "norm_ratio": 0.9929315445646065
+      }
+    },
+    "B_ssl_s43->B_ssl_s42|L9|procrustes": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s42",
+      "layer": 9,
+      "method": "procrustes",
+      "fit_meta": {
+        "scale": 0.6612886498728553,
+        "det_sign": 1.0,
+        "cross_cov_pr": 2.1807609432799153,
+        "top5_svals": [
+          31712820.43082497,
+          10770503.896905158,
+          7918695.10452022,
+          7125167.2794637615,
+          6392455.381168937
+        ],
+        "mean_shift_l2": 20.84625461731135
+      },
+      "frame_eval": {
+        "r2": 0.5299161318280823,
+        "cos_raw": 0.8448117139704705,
+        "cos_centered": 0.7203287472752893,
+        "norm_ratio": 0.7435633891524087
+      },
+      "decode": {
+        "wer": 0.33115823817292006,
+        "cwer": 0.3278955954323002,
+        "exact": 0.31,
+        "derailed": 0.07,
+        "shuffled_cwer": 0.9869494290375204,
+        "retained_vs_donor": [
+          0.8688172043010752,
+          0.8060866013071895,
+          0.9260126047644216
+        ],
+        "retained_vs_recip": [
+          0.9330254041570438,
+          0.8714859868846608,
+          0.9953940456252405
+        ],
+        "seconds": 150.1
+      }
+    },
+    "B_ssl_s43->B_ssl_s42|L9|ridge": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s42",
+      "layer": 9,
+      "method": "ridge",
+      "fit_meta": {
+        "best_alpha": 0.1,
+        "lambda": 14703.09559671236,
+        "internal_val_mse": 0.28080158414094436
+      },
+      "frame_eval": {
+        "r2": 0.7371083879217369,
+        "cos_raw": 0.9157444101036458,
+        "cos_centered": 0.8484026254554542,
+        "norm_ratio": 0.8513119084154602
+      }
+    },
+    "B_ssl_s43->B_ssl_s42|L14|raw": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s42",
+      "layer": 14,
+      "method": "raw",
+      "fit_meta": {},
+      "frame_eval": {
+        "r2": -0.42193372755441283,
+        "cos_raw": 0.628816154072101,
+        "cos_centered": 0.40821948639950206,
+        "norm_ratio": 1.0192362594470405
+      }
+    },
+    "B_ssl_s43->B_ssl_s42|L14|mean_scale": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s42",
+      "layer": 14,
+      "method": "mean_scale",
+      "fit_meta": {
+        "scale": 0.9770305162740083,
+        "mean_shift_l2": 22.90677649598701
+      },
+      "frame_eval": {
+        "r2": -0.15407172907081002,
+        "cos_raw": 0.7041231436226099,
+        "cos_centered": 0.40821948639950206,
+        "norm_ratio": 0.9958249287728098
+      }
+    },
+    "B_ssl_s43->B_ssl_s42|L14|procrustes": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s42",
+      "layer": 14,
+      "method": "procrustes",
+      "fit_meta": {
+        "scale": 0.7663408677280793,
+        "det_sign": 1.0,
+        "cross_cov_pr": 2.3287668147167753,
+        "top5_svals": [
+          39402940.094403334,
+          14924743.550407303,
+          11168810.973194534,
+          9999413.15878105,
+          8674289.380553745
+        ],
+        "mean_shift_l2": 22.90677649598701
+      },
+      "frame_eval": {
+        "r2": 0.5892701378893854,
+        "cos_raw": 0.8892928447761761,
+        "cos_centered": 0.7618318241143347,
+        "norm_ratio": 0.7810823994845344
+      }
+    },
+    "B_ssl_s43->B_ssl_s42|L14|ridge": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s42",
+      "layer": 14,
+      "method": "ridge",
+      "fit_meta": {
+        "best_alpha": 0.01,
+        "lambda": 1602.153034574189,
+        "internal_val_mse": 0.34871232731105184
+      },
+      "frame_eval": {
+        "r2": 0.7560140832337562,
+        "cos_raw": 0.9355926803472905,
+        "cos_centered": 0.8625810742967609,
+        "norm_ratio": 0.8783114838825155
+      }
+    },
+    "B_ssl_s43->B_ssl_s42|L20|raw": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s42",
+      "layer": 20,
+      "method": "raw",
+      "fit_meta": {},
+      "frame_eval": {
+        "r2": -0.7409842681709422,
+        "cos_raw": 0.5568761017207857,
+        "cos_centered": 0.3559947970669674,
+        "norm_ratio": 1.1289573688959786
+      }
+    },
+    "B_ssl_s43->B_ssl_s42|L20|mean_scale": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s42",
+      "layer": 20,
+      "method": "mean_scale",
+      "fit_meta": {
+        "scale": 0.8852239846814421,
+        "mean_shift_l2": 31.606854829649368
+      },
+      "frame_eval": {
+        "r2": -0.2613300143445736,
+        "cos_raw": 0.6844861813087032,
+        "cos_centered": 0.35599479706696735,
+        "norm_ratio": 0.9993801406295937
+      }
+    },
+    "B_ssl_s43->B_ssl_s42|L20|procrustes": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s42",
+      "layer": 20,
+      "method": "procrustes",
+      "fit_meta": {
+        "scale": 0.6981605216450353,
+        "det_sign": 1.0,
+        "cross_cov_pr": 3.0944936037002346,
+        "top5_svals": [
+          56747840.63081295,
+          37414243.01935767,
+          16982249.99268369,
+          16205030.803385062,
+          13229501.464084603
+        ],
+        "mean_shift_l2": 31.606854829649368
+      },
+      "frame_eval": {
+        "r2": 0.5981253467519059,
+        "cos_raw": 0.8937934042722487,
+        "cos_centered": 0.7684618266579768,
+        "norm_ratio": 0.7881934655834366
+      }
+    },
+    "B_ssl_s43->B_ssl_s42|L20|ridge": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s42",
+      "layer": 20,
+      "method": "ridge",
+      "fit_meta": {
+        "best_alpha": 0.1,
+        "lambda": 29730.848238506005,
+        "internal_val_mse": 0.5247165961048683
+      },
+      "frame_eval": {
+        "r2": 0.7581955322783571,
+        "cos_raw": 0.9371839978355965,
+        "cos_centered": 0.8639012269114115,
+        "norm_ratio": 0.8603584238233905
+      }
+    },
+    "B_ssl_s42->B_ssl_s43|L0|raw": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s43",
+      "layer": 0,
+      "method": "raw",
+      "fit_meta": {},
+      "frame_eval": {
+        "r2": -0.9187628931178549,
+        "cos_raw": 0.16438738460630564,
+        "cos_centered": 0.18658728355821158,
+        "norm_ratio": 0.9364441453828356
+      },
+      "decode": {
+        "wer": 1.9738988580750407,
+        "cwer": 0.9967373572593801,
+        "exact": 0.0,
+        "derailed": 0.98,
+        "shuffled_cwer": 1.0,
+        "retained_vs_donor": [
+          0.004618937644341801,
+          0.0,
+          0.012407719467180223
+        ],
+        "retained_vs_recip": [
+          0.004301075268817204,
+          0.0,
+          0.011416178176232715
+        ],
+        "seconds": 300.3
+      }
+    },
+    "B_ssl_s42->B_ssl_s43|L0|mean_scale": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s43",
+      "layer": 0,
+      "method": "mean_scale",
+      "fit_meta": {
+        "scale": 1.063462224098867,
+        "mean_shift_l2": 7.853702331282586
+      },
+      "frame_eval": {
+        "r2": -0.5475014522022674,
+        "cos_raw": 0.4676691525886154,
+        "cos_centered": 0.1865872835582115,
+        "norm_ratio": 0.9958729735931549
+      },
+      "decode": {
+        "wer": 0.5872756933115824,
+        "cwer": 0.5742251223491027,
+        "exact": 0.06,
+        "derailed": 0.24,
+        "shuffled_cwer": 0.9951060358890701,
+        "retained_vs_donor": [
+          0.5958429561200924,
+          0.5186751152073733,
+          0.671489628909415
+        ],
+        "retained_vs_recip": [
+          0.5548387096774193,
+          0.47726901366607244,
+          0.625006469979296
+        ],
+        "seconds": 149.6
+      }
+    },
+    "B_ssl_s42->B_ssl_s43|L0|procrustes": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s43",
+      "layer": 0,
+      "method": "procrustes",
+      "fit_meta": {
+        "scale": 0.8909036249151813,
+        "det_sign": -1.0,
+        "cross_cov_pr": 6.462692839229058,
+        "top5_svals": [
+          1558499.571188017,
+          1276086.551457591,
+          1087466.0003895937,
+          1021363.7843953571,
+          715773.3472476889
+        ],
+        "mean_shift_l2": 7.853702331282586
+      },
+      "frame_eval": {
+        "r2": 0.684835935975006,
+        "cos_raw": 0.8552245371306515,
+        "cos_centered": 0.802381357187945,
+        "norm_ratio": 0.8342814836521103
+      },
+      "decode": {
+        "wer": 0.29200652528548127,
+        "cwer": 0.29200652528548127,
+        "exact": 0.26,
+        "derailed": 0.05,
+        "shuffled_cwer": 0.9869494290375204,
+        "retained_vs_donor": [
+          0.9838337182448037,
+          0.9297801606518313,
+          1.046202866331398
+        ],
+        "retained_vs_recip": [
+          0.9161290322580645,
+          0.8702518729357428,
+          0.9614481000926783
+        ],
+        "seconds": 151.8
+      }
+    },
+    "B_ssl_s42->B_ssl_s43|L0|ridge": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s43",
+      "layer": 0,
+      "method": "ridge",
+      "fit_meta": {
+        "best_alpha": 0.01,
+        "lambda": 88.10695015676497,
+        "internal_val_mse": 0.019203643180183885
+      },
+      "frame_eval": {
+        "r2": 0.7830830439974115,
+        "cos_raw": 0.8999630652888784,
+        "cos_centered": 0.8653736595484167,
+        "norm_ratio": 0.8879143303434628
+      },
+      "decode": {
+        "wer": 0.2724306688417618,
+        "cwer": 0.2724306688417618,
+        "exact": 0.28,
+        "derailed": 0.05,
+        "shuffled_cwer": 0.9885807504078303,
+        "retained_vs_donor": [
+          1.0138568129330254,
+          0.9609750806835616,
+          1.0727750285496764
+        ],
+        "retained_vs_recip": [
+          0.9440860215053763,
+          0.8950862330025008,
+          0.9845840281861209
+        ],
+        "seconds": 140.5
+      }
+    },
+    "B_ssl_s42->B_ssl_s43|L4|raw": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s43",
+      "layer": 4,
+      "method": "raw",
+      "fit_meta": {},
+      "frame_eval": {
+        "r2": -0.5176690172474478,
+        "cos_raw": 0.40333392612600644,
+        "cos_centered": 0.26739312773692386,
+        "norm_ratio": 0.8034851423653551
+      }
+    },
+    "B_ssl_s42->B_ssl_s43|L4|mean_scale": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s43",
+      "layer": 4,
+      "method": "mean_scale",
+      "fit_meta": {
+        "scale": 1.2709256475182336,
+        "mean_shift_l2": 23.30235341132617
+      },
+      "frame_eval": {
+        "r2": -0.4852245741376082,
+        "cos_raw": 0.5241845349927716,
+        "cos_centered": 0.26739312773692386,
+        "norm_ratio": 1.0211698748318763
+      }
+    },
+    "B_ssl_s42->B_ssl_s43|L4|procrustes": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s43",
+      "layer": 4,
+      "method": "procrustes",
+      "fit_meta": {
+        "scale": 0.9205458090750621,
+        "det_sign": 1.0,
+        "cross_cov_pr": 2.4515885247208535,
+        "top5_svals": [
+          20657408.75696674,
+          7430141.89666724,
+          5814153.373406803,
+          5663130.304939665,
+          4830151.902257634
+        ],
+        "mean_shift_l2": 23.30235341132617
+      },
+      "frame_eval": {
+        "r2": 0.4834362784944146,
+        "cos_raw": 0.8153828710208253,
+        "cos_centered": 0.6906038074762484,
+        "norm_ratio": 0.7396448804584139
+      }
+    },
+    "B_ssl_s42->B_ssl_s43|L4|ridge": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s43",
+      "layer": 4,
+      "method": "ridge",
+      "fit_meta": {
+        "best_alpha": 0.1,
+        "lambda": 7579.042624440292,
+        "internal_val_mse": 0.3890990752892982
+      },
+      "frame_eval": {
+        "r2": 0.6435940706024116,
+        "cos_raw": 0.8700637833011504,
+        "cos_centered": 0.7922685664129755,
+        "norm_ratio": 0.7910958333688349
+      }
+    },
+    "B_ssl_s42->B_ssl_s43|L9|raw": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s43",
+      "layer": 9,
+      "method": "raw",
+      "fit_meta": {},
+      "frame_eval": {
+        "r2": -0.3117367513046665,
+        "cos_raw": 0.5255430502462697,
+        "cos_centered": 0.3713614508399222,
+        "norm_ratio": 0.8893507393184524
+      },
+      "decode": {
+        "wer": 0.43066884176182707,
+        "cwer": 0.43066884176182707,
+        "exact": 0.11,
+        "derailed": 0.06,
+        "shuffled_cwer": 0.9690048939641109,
+        "retained_vs_donor": [
+          0.7621247113163973,
+          0.6980656064585157,
+          0.827906976744186
+        ],
+        "retained_vs_recip": [
+          0.7096774193548387,
+          0.6548632882257233,
+          0.7631708510883336
+        ],
+        "seconds": 140.8
+      }
+    },
+    "B_ssl_s42->B_ssl_s43|L9|mean_scale": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s43",
+      "layer": 9,
+      "method": "mean_scale",
+      "fit_meta": {
+        "scale": 1.1324202360759759,
+        "mean_shift_l2": 20.84625461731135
+      },
+      "frame_eval": {
+        "r2": -0.239287037124013,
+        "cos_raw": 0.5827017318436073,
+        "cos_centered": 0.3713614508399222,
+        "norm_ratio": 1.007118774173414
+      }
+    },
+    "B_ssl_s42->B_ssl_s43|L9|procrustes": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s43",
+      "layer": 9,
+      "method": "procrustes",
+      "fit_meta": {
+        "scale": 0.8480204232514748,
+        "det_sign": 1.0,
+        "cross_cov_pr": 2.1807609432799153,
+        "top5_svals": [
+          31712820.43082499,
+          10770503.896905167,
+          7918695.104520194,
+          7125167.279463763,
+          6392455.381168942
+        ],
+        "mean_shift_l2": 20.84625461731135
+      },
+      "frame_eval": {
+        "r2": 0.5291698536793874,
+        "cos_raw": 0.8216015556473047,
+        "cos_centered": 0.7203287472752893,
+        "norm_ratio": 0.7541875903758812
+      },
+      "decode": {
+        "wer": 0.30505709624796085,
+        "cwer": 0.30505709624796085,
+        "exact": 0.23,
+        "derailed": 0.03,
+        "shuffled_cwer": 0.9787928221859706,
+        "retained_vs_donor": [
+          0.953810623556582,
+          0.9044263822737626,
+          1.0089174503010807
+        ],
+        "retained_vs_recip": [
+          0.8881720430107527,
+          0.8402331558656142,
+          0.932783635374818
+        ],
+        "seconds": 141.6
+      }
+    },
+    "B_ssl_s42->B_ssl_s43|L9|ridge": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s43",
+      "layer": 9,
+      "method": "ridge",
+      "fit_meta": {
+        "best_alpha": 0.01,
+        "lambda": 1146.5514237052937,
+        "internal_val_mse": 0.450065406399583
+      },
+      "frame_eval": {
+        "r2": 0.6637201109792232,
+        "cos_raw": 0.873613635765448,
+        "cos_centered": 0.807526105889099,
+        "norm_ratio": 0.8250251105373148
+      }
+    },
+    "B_ssl_s42->B_ssl_s43|L14|raw": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s43",
+      "layer": 14,
+      "method": "raw",
+      "fit_meta": {},
+      "frame_eval": {
+        "r2": -0.3687673113065135,
+        "cos_raw": 0.628816154072101,
+        "cos_centered": 0.40821948639950206,
+        "norm_ratio": 0.9811267905073583
+      }
+    },
+    "B_ssl_s42->B_ssl_s43|L14|mean_scale": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s43",
+      "layer": 14,
+      "method": "mean_scale",
+      "fit_meta": {
+        "scale": 1.0235094844463895,
+        "mean_shift_l2": 22.90677649598701
+      },
+      "frame_eval": {
+        "r2": -0.1637690807646326,
+        "cos_raw": 0.6828838858104266,
+        "cos_centered": 0.40821948639950206,
+        "norm_ratio": 1.0041925755286998
+      }
+    },
+    "B_ssl_s42->B_ssl_s43|L14|procrustes": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s43",
+      "layer": 14,
+      "method": "procrustes",
+      "fit_meta": {
+        "scale": 0.8027969785731778,
+        "det_sign": 1.0,
+        "cross_cov_pr": 2.328766814716777,
+        "top5_svals": [
+          39402940.09440338,
+          14924743.550407331,
+          11168810.973194566,
+          9999413.158781055,
+          8674289.380553745
+        ],
+        "mean_shift_l2": 22.90677649598701
+      },
+      "frame_eval": {
+        "r2": 0.5889297147057058,
+        "cos_raw": 0.8810359926926729,
+        "cos_centered": 0.761831824114335,
+        "norm_ratio": 0.7876456230164686
+      }
+    },
+    "B_ssl_s42->B_ssl_s43|L14|ridge": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s43",
+      "layer": 14,
+      "method": "ridge",
+      "fit_meta": {
+        "best_alpha": 0.01,
+        "lambda": 1529.3970698929636,
+        "internal_val_mse": 0.42225546542339876
+      },
+      "frame_eval": {
+        "r2": 0.7099343553695061,
+        "cos_raw": 0.9174126120897055,
+        "cos_centered": 0.8379532463718644,
+        "norm_ratio": 0.8499177038680537
+      }
+    },
+    "B_ssl_s42->B_ssl_s43|L20|raw": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s43",
+      "layer": 20,
+      "method": "raw",
+      "fit_meta": {},
+      "frame_eval": {
+        "r2": -0.3659655973310929,
+        "cos_raw": 0.5568761017207857,
+        "cos_centered": 0.3559947970669674,
+        "norm_ratio": 0.885773039399984
+      }
+    },
+    "B_ssl_s42->B_ssl_s43|L20|mean_scale": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s43",
+      "layer": 20,
+      "method": "mean_scale",
+      "fit_meta": {
+        "scale": 1.1296575977433116,
+        "mean_shift_l2": 31.606854829649368
+      },
+      "frame_eval": {
+        "r2": -0.2628951639103021,
+        "cos_raw": 0.5865374258148424,
+        "cos_centered": 0.35599479706696735,
+        "norm_ratio": 1.000620243834335
+      }
+    },
+    "B_ssl_s42->B_ssl_s43|L20|procrustes": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s43",
+      "layer": 20,
+      "method": "procrustes",
+      "fit_meta": {
+        "scale": 0.8909409950121989,
+        "det_sign": 1.0,
+        "cross_cov_pr": 3.0944936037002324,
+        "top5_svals": [
+          56747840.630812965,
+          37414243.019357614,
+          16982249.992683712,
+          16205030.803385023,
+          13229501.464084588
+        ],
+        "mean_shift_l2": 31.606854829649368
+      },
+      "frame_eval": {
+        "r2": 0.598008425302066,
+        "cos_raw": 0.8569410566999205,
+        "cos_centered": 0.7684618266579766,
+        "norm_ratio": 0.789171513077982
+      }
+    },
+    "B_ssl_s42->B_ssl_s43|L20|ridge": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s43",
+      "layer": 20,
+      "method": "ridge",
+      "fit_meta": {
+        "best_alpha": 0.01,
+        "lambda": 2329.7731983766907,
+        "internal_val_mse": 0.7371847371410349
+      },
+      "frame_eval": {
+        "r2": 0.7307050627145064,
+        "cos_raw": 0.9057708982713006,
+        "cos_centered": 0.8511374839666431,
+        "norm_ratio": 0.8624042060252618
+      }
+    },
+    "B_ssl_s43->B_ssl_s44|L0|raw": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s44",
+      "layer": 0,
+      "method": "raw",
+      "fit_meta": {},
+      "frame_eval": {
+        "r2": -1.0970324669558087,
+        "cos_raw": 0.18352248323096418,
+        "cos_centered": 0.19210183249685533,
+        "norm_ratio": 1.052768754855925
+      },
+      "decode": {
+        "wer": 1.4910277324632952,
+        "cwer": 0.9836867862969005,
+        "exact": 0.0,
+        "derailed": 0.95,
+        "shuffled_cwer": 1.0,
+        "retained_vs_donor": [
+          0.02150537634408602,
+          0.0023958662169571506,
+          0.043983266030347516
+        ],
+        "retained_vs_recip": [
+          0.023094688221709004,
+          0.0025771539501232344,
+          0.046799158247469226
+        ],
+        "seconds": 303.9
+      }
+    },
+    "B_ssl_s43->B_ssl_s44|L0|mean_scale": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s44",
+      "layer": 0,
+      "method": "mean_scale",
+      "fit_meta": {
+        "scale": 0.9497313766201785,
+        "mean_shift_l2": 7.467018408114642
+      },
+      "frame_eval": {
+        "r2": -0.5513656382597747,
+        "cos_raw": 0.2826849055061064,
+        "cos_centered": 0.1921018324968554,
+        "norm_ratio": 0.9998475188120429
+      }
+    },
+    "B_ssl_s43->B_ssl_s44|L0|procrustes": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s44",
+      "layer": 0,
+      "method": "procrustes",
+      "fit_meta": {
+        "scale": 0.7887776185366145,
+        "det_sign": -1.0,
+        "cross_cov_pr": 6.808547675124252,
+        "top5_svals": [
+          1503812.0225517757,
+          1256597.7324045138,
+          1049420.2362393383,
+          990261.678208274,
+          805284.4195023011
+        ],
+        "mean_shift_l2": 7.467018408114642
+      },
+      "frame_eval": {
+        "r2": 0.6721955752113662,
+        "cos_raw": 0.7919814163597939,
+        "cos_centered": 0.7952934864136821,
+        "norm_ratio": 0.8304004313250505
+      },
+      "decode": {
+        "wer": 0.3034257748776509,
+        "cwer": 0.300163132137031,
+        "exact": 0.36,
+        "derailed": 0.07,
+        "shuffled_cwer": 0.9836867862969005,
+        "retained_vs_donor": [
+          0.9010752688172042,
+          0.8368589114004563,
+          0.9611334939358698
+        ],
+        "retained_vs_recip": [
+          0.9676674364896074,
+          0.9090812584443159,
+          1.0281398947919087
+        ],
+        "seconds": 139.1
+      }
+    },
+    "B_ssl_s43->B_ssl_s44|L0|ridge": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s44",
+      "layer": 0,
+      "method": "ridge",
+      "fit_meta": {
+        "best_alpha": 0.01,
+        "lambda": 99.64472286672826,
+        "internal_val_mse": 0.016210649051605935
+      },
+      "frame_eval": {
+        "r2": 0.798184854866245,
+        "cos_raw": 0.8568253303917688,
+        "cos_centered": 0.8661213037865777,
+        "norm_ratio": 0.9013839686444198
+      }
+    },
+    "B_ssl_s43->B_ssl_s44|L4|raw": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s44",
+      "layer": 4,
+      "method": "raw",
+      "fit_meta": {},
+      "frame_eval": {
+        "r2": -1.1915831496837073,
+        "cos_raw": 0.42373754734310765,
+        "cos_centered": 0.2835643896550649,
+        "norm_ratio": 1.2088955453577706
+      }
+    },
+    "B_ssl_s43->B_ssl_s44|L4|mean_scale": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s44",
+      "layer": 4,
+      "method": "mean_scale",
+      "fit_meta": {
+        "scale": 0.8193162377797455,
+        "mean_shift_l2": 22.891438822390644
+      },
+      "frame_eval": {
+        "r2": -0.4070656492890743,
+        "cos_raw": 0.5419262833200343,
+        "cos_centered": 0.2835643896550649,
+        "norm_ratio": 0.9904677500911846
+      }
+    },
+    "B_ssl_s43->B_ssl_s44|L4|procrustes": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s44",
+      "layer": 4,
+      "method": "procrustes",
+      "fit_meta": {
+        "scale": 0.5868905623138261,
+        "det_sign": -1.0,
+        "cross_cov_pr": 2.995490408898547,
+        "top5_svals": [
+          18833090.344616413,
+          7168771.289189723,
+          6227187.825024098,
+          5852478.324125855,
+          4910359.633826687
+        ],
+        "mean_shift_l2": 22.891438822390644
+      },
+      "frame_eval": {
+        "r2": 0.4776063889861194,
+        "cos_raw": 0.8125864273544443,
+        "cos_centered": 0.6850938042704302,
+        "norm_ratio": 0.7094893863937338
+      }
+    },
+    "B_ssl_s43->B_ssl_s44|L4|ridge": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s44",
+      "layer": 4,
+      "method": "ridge",
+      "fit_meta": {
+        "best_alpha": 0.1,
+        "lambda": 12242.063768729879,
+        "internal_val_mse": 0.23181979560115715
+      },
+      "frame_eval": {
+        "r2": 0.6939260457109473,
+        "cos_raw": 0.8922440535634356,
+        "cos_centered": 0.819376638222929,
+        "norm_ratio": 0.8312738412075381
+      }
+    },
+    "B_ssl_s43->B_ssl_s44|L9|raw": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s44",
+      "layer": 9,
+      "method": "raw",
+      "fit_meta": {},
+      "frame_eval": {
+        "r2": -0.6802648393361168,
+        "cos_raw": 0.4867056757330411,
+        "cos_centered": 0.3448284109912189,
+        "norm_ratio": 1.0680767885274136
+      }
+    },
+    "B_ssl_s43->B_ssl_s44|L9|mean_scale": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s44",
+      "layer": 9,
+      "method": "mean_scale",
+      "fit_meta": {
+        "scale": 0.9309388340376619,
+        "mean_shift_l2": 23.42830883317793
+      },
+      "frame_eval": {
+        "r2": -0.28015174425706424,
+        "cos_raw": 0.5981337269641696,
+        "cos_centered": 0.3448284109912189,
+        "norm_ratio": 0.9943141601743318
+      }
+    },
+    "B_ssl_s43->B_ssl_s44|L9|procrustes": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s44",
+      "layer": 9,
+      "method": "procrustes",
+      "fit_meta": {
+        "scale": 0.6838016738005812,
+        "det_sign": 1.0,
+        "cross_cov_pr": 2.6077049819415214,
+        "top5_svals": [
+          29052918.787598364,
+          10587557.078444192,
+          8421042.226529347,
+          7445318.732996343,
+          6988757.046612991
+        ],
+        "mean_shift_l2": 23.42830883317793
+      },
+      "frame_eval": {
+        "r2": 0.506860608341148,
+        "cos_raw": 0.8320740614012913,
+        "cos_centered": 0.7063496514195154,
+        "norm_ratio": 0.730352695742598
+      }
+    },
+    "B_ssl_s43->B_ssl_s44|L9|ridge": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s44",
+      "layer": 9,
+      "method": "ridge",
+      "fit_meta": {
+        "best_alpha": 0.1,
+        "lambda": 14703.09559671236,
+        "internal_val_mse": 0.3442721794687171
+      },
+      "frame_eval": {
+        "r2": 0.7069742859985324,
+        "cos_raw": 0.9030856644399023,
+        "cos_centered": 0.8317511908399597,
+        "norm_ratio": 0.8351854625726896
+      }
+    },
+    "B_ssl_s43->B_ssl_s44|L14|raw": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s44",
+      "layer": 14,
+      "method": "raw",
+      "fit_meta": {},
+      "frame_eval": {
+        "r2": -0.5107808657059592,
+        "cos_raw": 0.5823261429722298,
+        "cos_centered": 0.36718497441711573,
+        "norm_ratio": 0.9747138708600273
+      }
+    },
+    "B_ssl_s43->B_ssl_s44|L14|mean_scale": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s44",
+      "layer": 14,
+      "method": "mean_scale",
+      "fit_meta": {
+        "scale": 1.019985670990276,
+        "mean_shift_l2": 26.36852863916012
+      },
+      "frame_eval": {
+        "r2": -0.2391353189864427,
+        "cos_raw": 0.6699364661443481,
+        "cos_centered": 0.36718497441711573,
+        "norm_ratio": 0.9941941815927244
+      }
+    },
+    "B_ssl_s43->B_ssl_s44|L14|procrustes": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s44",
+      "layer": 14,
+      "method": "procrustes",
+      "fit_meta": {
+        "scale": 0.7851841014120073,
+        "det_sign": -1.0,
+        "cross_cov_pr": 2.789353277572602,
+        "top5_svals": [
+          35723848.96727757,
+          15407352.972227873,
+          11053367.07251081,
+          10488783.384670442,
+          8982119.251812076
+        ],
+        "mean_shift_l2": 26.36852863916012
+      },
+      "frame_eval": {
+        "r2": 0.5655449585143212,
+        "cos_raw": 0.8766694094720588,
+        "cos_centered": 0.7481674965228586,
+        "norm_ratio": 0.765329834825125
+      }
+    },
+    "B_ssl_s43->B_ssl_s44|L14|ridge": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s44",
+      "layer": 14,
+      "method": "ridge",
+      "fit_meta": {
+        "best_alpha": 0.1,
+        "lambda": 16021.53034574189,
+        "internal_val_mse": 0.42949410298017665
+      },
+      "frame_eval": {
+        "r2": 0.7168294314355834,
+        "cos_raw": 0.9212951300997079,
+        "cos_centered": 0.8425763093753719,
+        "norm_ratio": 0.835121148768865
+      }
+    },
+    "B_ssl_s43->B_ssl_s44|L20|raw": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s44",
+      "layer": 20,
+      "method": "raw",
+      "fit_meta": {},
+      "frame_eval": {
+        "r2": -0.7950809713662084,
+        "cos_raw": 0.5249657197003503,
+        "cos_centered": 0.33647890979491163,
+        "norm_ratio": 1.1220395121567988
+      }
+    },
+    "B_ssl_s43->B_ssl_s44|L20|mean_scale": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s44",
+      "layer": 20,
+      "method": "mean_scale",
+      "fit_meta": {
+        "scale": 0.887607563577558,
+        "mean_shift_l2": 32.71951797222459
+      },
+      "frame_eval": {
+        "r2": -0.30150524793312106,
+        "cos_raw": 0.6519677423434543,
+        "cos_centered": 0.33647890979491163,
+        "norm_ratio": 0.9959307576232325
+      }
+    },
+    "B_ssl_s43->B_ssl_s44|L20|procrustes": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s44",
+      "layer": 20,
+      "method": "procrustes",
+      "fit_meta": {
+        "scale": 0.6796674294829125,
+        "det_sign": 1.0,
+        "cross_cov_pr": 3.1865615590647423,
+        "top5_svals": [
+          52747262.67549708,
+          31632221.022796683,
+          15018509.48102342,
+          14791603.317201704,
+          14094177.095579594
+        ],
+        "mean_shift_l2": 32.71951797222459
+      },
+      "frame_eval": {
+        "r2": 0.5604043603397344,
+        "cos_raw": 0.8740229143064121,
+        "cos_centered": 0.7444720759727352,
+        "norm_ratio": 0.7626137110058555
+      }
+    },
+    "B_ssl_s43->B_ssl_s44|L20|ridge": {
+      "donor": "B_ssl_s43",
+      "recipient": "B_ssl_s44",
+      "layer": 20,
+      "method": "ridge",
+      "fit_meta": {
+        "best_alpha": 0.1,
+        "lambda": 29730.848238506005,
+        "internal_val_mse": 0.6165663282104689
+      },
+      "frame_eval": {
+        "r2": 0.7146466399843003,
+        "cos_raw": 0.9195326873174963,
+        "cos_centered": 0.8400962043513563,
+        "norm_ratio": 0.8329248717874208
+      }
+    },
+    "B_ssl_s44->B_ssl_s43|L0|raw": {
+      "donor": "B_ssl_s44",
+      "recipient": "B_ssl_s43",
+      "layer": 0,
+      "method": "raw",
+      "fit_meta": {},
+      "frame_eval": {
+        "r2": -0.8920786288459501,
+        "cos_raw": 0.18352248323096418,
+        "cos_centered": 0.19210183249685533,
+        "norm_ratio": 0.949876214873848
+      },
+      "decode": {
+        "wer": 1.8825448613376836,
+        "cwer": 0.9934747145187602,
+        "exact": 0.0,
+        "derailed": 0.96,
+        "shuffled_cwer": 1.0,
+        "retained_vs_donor": [
+          0.009237875288683603,
+          0.0021458078686897464,
+          0.018870160064383426
+        ],
+        "retained_vs_recip": [
+          0.008602150537634409,
+          0.0020242914979757085,
+          0.01746820444707748
+        ],
+        "seconds": 322.4
+      }
+    },
+    "B_ssl_s44->B_ssl_s43|L0|mean_scale": {
+      "donor": "B_ssl_s44",
+      "recipient": "B_ssl_s43",
+      "layer": 0,
+      "method": "mean_scale",
+      "fit_meta": {
+        "scale": 1.0529293067674703,
+        "mean_shift_l2": 7.467018408114642
+      },
+      "frame_eval": {
+        "r2": -0.5518388546430015,
+        "cos_raw": 0.4641947425047903,
+        "cos_centered": 0.1921018324968554,
+        "norm_ratio": 1.0001525044421453
+      }
+    },
+    "B_ssl_s44->B_ssl_s43|L0|procrustes": {
+      "donor": "B_ssl_s44",
+      "recipient": "B_ssl_s43",
+      "layer": 0,
+      "method": "procrustes",
+      "fit_meta": {
+        "scale": 0.8744862932033077,
+        "det_sign": 1.0,
+        "cross_cov_pr": 6.8085476751242595,
+        "top5_svals": [
+          1503812.0225517745,
+          1256597.7324045135,
+          1049420.2362393392,
+          990261.6782082735,
+          805284.4195023004
+        ],
+        "mean_shift_l2": 7.467018408114642
+      },
+      "frame_eval": {
+        "r2": 0.672335045765417,
+        "cos_raw": 0.8513874938803477,
+        "cos_centered": 0.7952934864136821,
+        "norm_ratio": 0.8306537301470241
+      },
+      "decode": {
+        "wer": 0.30505709624796085,
+        "cwer": 0.30505709624796085,
+        "exact": 0.24,
+        "derailed": 0.05,
+        "shuffled_cwer": 0.9853181076672104,
+        "retained_vs_donor": [
+          0.9630484988452656,
+          0.899057034514781,
+          1.035480211402363
+        ],
+        "retained_vs_recip": [
+          0.896774193548387,
+          0.8476366166659585,
+          0.9411799226732946
+        ],
+        "seconds": 140.9
+      }
+    },
+    "B_ssl_s44->B_ssl_s43|L0|ridge": {
+      "donor": "B_ssl_s44",
+      "recipient": "B_ssl_s43",
+      "layer": 0,
+      "method": "ridge",
+      "fit_meta": {
+        "best_alpha": 0.01,
+        "lambda": 89.8785124631866,
+        "internal_val_mse": 0.01998057376168841
+      },
+      "frame_eval": {
+        "r2": 0.7715703488786643,
+        "cos_raw": 0.8947654728663231,
+        "cos_centered": 0.8575658914997677,
+        "norm_ratio": 0.8879199465348916
+      }
+    },
+    "B_ssl_s44->B_ssl_s43|L4|raw": {
+      "donor": "B_ssl_s44",
+      "recipient": "B_ssl_s43",
+      "layer": 4,
+      "method": "raw",
+      "fit_meta": {},
+      "frame_eval": {
+        "r2": -0.49961714875674756,
+        "cos_raw": 0.42373754734310765,
+        "cos_centered": 0.2835643896550649,
+        "norm_ratio": 0.8272013275589097
+      }
+    },
+    "B_ssl_s44->B_ssl_s43|L4|mean_scale": {
+      "donor": "B_ssl_s44",
+      "recipient": "B_ssl_s43",
+      "layer": 4,
+      "method": "mean_scale",
+      "fit_meta": {
+        "scale": 1.2205299417840016,
+        "mean_shift_l2": 22.891438822390644
+      },
+      "frame_eval": {
+        "r2": -0.43427913964914366,
+        "cos_raw": 0.5371803182696456,
+        "cos_centered": 0.28356438965506486,
+        "norm_ratio": 1.0096239881691167
+      }
+    },
+    "B_ssl_s44->B_ssl_s43|L4|procrustes": {
+      "donor": "B_ssl_s44",
+      "recipient": "B_ssl_s43",
+      "layer": 4,
+      "method": "procrustes",
+      "fit_meta": {
+        "scale": 0.8742869612783626,
+        "det_sign": -1.0,
+        "cross_cov_pr": 2.9954904088985423,
+        "top5_svals": [
+          18833090.344616424,
+          7168771.289189722,
+          6227187.8250240935,
+          5852478.324125861,
+          4910359.633826679
+        ],
+        "mean_shift_l2": 22.891438822390644
+      },
+      "frame_eval": {
+        "r2": 0.4770544515052849,
+        "cos_raw": 0.8118184197049211,
+        "cos_centered": 0.6850938042704302,
+        "norm_ratio": 0.7232113350368666
+      }
+    },
+    "B_ssl_s44->B_ssl_s43|L4|ridge": {
+      "donor": "B_ssl_s44",
+      "recipient": "B_ssl_s43",
+      "layer": 4,
+      "method": "ridge",
+      "fit_meta": {
+        "best_alpha": 0.1,
+        "lambda": 8217.84151808253,
+        "internal_val_mse": 0.3980948818598762
+      },
+      "frame_eval": {
+        "r2": 0.6363531464645429,
+        "cos_raw": 0.8668890755925028,
+        "cos_centered": 0.7859534049247153,
+        "norm_ratio": 0.7907957035523007
+      }
+    },
+    "B_ssl_s44->B_ssl_s43|L9|raw": {
+      "donor": "B_ssl_s44",
+      "recipient": "B_ssl_s43",
+      "layer": 9,
+      "method": "raw",
+      "fit_meta": {},
+      "frame_eval": {
+        "r2": -0.472898383187351,
+        "cos_raw": 0.4867056757330411,
+        "cos_centered": 0.3448284109912189,
+        "norm_ratio": 0.9362622713472943
+      }
+    },
+    "B_ssl_s44->B_ssl_s43|L9|mean_scale": {
+      "donor": "B_ssl_s44",
+      "recipient": "B_ssl_s43",
+      "layer": 9,
+      "method": "mean_scale",
+      "fit_meta": {
+        "scale": 1.0741844291346259,
+        "mean_shift_l2": 23.42830883317793
+      },
+      "frame_eval": {
+        "r2": -0.29483432499546325,
+        "cos_raw": 0.5631892713790373,
+        "cos_centered": 0.3448284109912189,
+        "norm_ratio": 1.0057183534674767
+      }
+    },
+    "B_ssl_s44->B_ssl_s43|L9|procrustes": {
+      "donor": "B_ssl_s44",
+      "recipient": "B_ssl_s43",
+      "layer": 9,
+      "method": "procrustes",
+      "fit_meta": {
+        "scale": 0.7890197333663524,
+        "det_sign": 1.0,
+        "cross_cov_pr": 2.607704981941525,
+        "top5_svals": [
+          29052918.787598345,
+          10587557.078444183,
+          8421042.226529354,
+          7445318.732996352,
+          6988757.046613004
+        ],
+        "mean_shift_l2": 23.42830883317793
+      },
+      "frame_eval": {
+        "r2": 0.5068463441058637,
+        "cos_raw": 0.8137823707273165,
+        "cos_centered": 0.7063496514195153,
+        "norm_ratio": 0.7387294076993943
+      }
+    },
+    "B_ssl_s44->B_ssl_s43|L9|ridge": {
+      "donor": "B_ssl_s44",
+      "recipient": "B_ssl_s43",
+      "layer": 9,
+      "method": "ridge",
+      "fit_meta": {
+        "best_alpha": 0.01,
+        "lambda": 1274.2395346928097,
+        "internal_val_mse": 0.46061114997683117
+      },
+      "frame_eval": {
+        "r2": 0.6547365243414729,
+        "cos_raw": 0.8702881277846258,
+        "cos_centered": 0.8014646180571201,
+        "norm_ratio": 0.825426141200906
+      }
+    },
+    "B_ssl_s44->B_ssl_s43|L14|raw": {
+      "donor": "B_ssl_s44",
+      "recipient": "B_ssl_s43",
+      "layer": 14,
+      "method": "raw",
+      "fit_meta": {},
+      "frame_eval": {
+        "r2": -0.5901832806604359,
+        "cos_raw": 0.5823261429722298,
+        "cos_centered": 0.36718497441711573,
+        "norm_ratio": 1.0259421045456774
+      }
+    },
+    "B_ssl_s44->B_ssl_s43|L14|mean_scale": {
+      "donor": "B_ssl_s44",
+      "recipient": "B_ssl_s43",
+      "layer": 14,
+      "method": "mean_scale",
+      "fit_meta": {
+        "scale": 0.9804059296530387,
+        "mean_shift_l2": 26.36852863916012
+      },
+      "frame_eval": {
+        "r2": -0.2536499899204585,
+        "cos_raw": 0.6576312880112285,
+        "cos_centered": 0.36718497441711584,
+        "norm_ratio": 1.0058397227773006
+      }
+    },
+    "B_ssl_s44->B_ssl_s43|L14|procrustes": {
+      "donor": "B_ssl_s44",
+      "recipient": "B_ssl_s43",
+      "layer": 14,
+      "method": "procrustes",
+      "fit_meta": {
+        "scale": 0.7547156502171724,
+        "det_sign": -1.0,
+        "cross_cov_pr": 2.789353277572599,
+        "top5_svals": [
+          35723848.967277594,
+          15407352.972227871,
+          11053367.072510809,
+          10488783.384670418,
+          8982119.251812052
+        ],
+        "mean_shift_l2": 26.36852863916012
+      },
+      "frame_eval": {
+        "r2": 0.5655631220959141,
+        "cos_raw": 0.8738491396531132,
+        "cos_centered": 0.7481674965228587,
+        "norm_ratio": 0.7742945625172637
+      }
+    },
+    "B_ssl_s44->B_ssl_s43|L14|ridge": {
+      "donor": "B_ssl_s44",
+      "recipient": "B_ssl_s43",
+      "layer": 14,
+      "method": "ridge",
+      "fit_meta": {
+        "best_alpha": 0.01,
+        "lambda": 1666.8331846764654,
+        "internal_val_mse": 0.43515564530938683
+      },
+      "frame_eval": {
+        "r2": 0.7002346543031283,
+        "cos_raw": 0.9146378832245587,
+        "cos_centered": 0.8321848058460886,
+        "norm_ratio": 0.8520221597646844
+      }
+    },
+    "B_ssl_s44->B_ssl_s43|L20|raw": {
+      "donor": "B_ssl_s44",
+      "recipient": "B_ssl_s43",
+      "layer": 20,
+      "method": "raw",
+      "fit_meta": {},
+      "frame_eval": {
+        "r2": -0.42582997919264587,
+        "cos_raw": 0.5249657197003503,
+        "cos_centered": 0.33647890979491163,
+        "norm_ratio": 0.891234211599008
+      }
+    },
+    "B_ssl_s44->B_ssl_s43|L20|mean_scale": {
+      "donor": "B_ssl_s44",
+      "recipient": "B_ssl_s43",
+      "layer": 20,
+      "method": "mean_scale",
+      "fit_meta": {
+        "scale": 1.1266240183549554,
+        "mean_shift_l2": 32.71951797222459
+      },
+      "frame_eval": {
+        "r2": -0.3121625349682602,
+        "cos_raw": 0.5707648366690399,
+        "cos_centered": 0.3364789097949117,
+        "norm_ratio": 1.0040858687670817
+      }
+    },
+    "B_ssl_s44->B_ssl_s43|L20|procrustes": {
+      "donor": "B_ssl_s44",
+      "recipient": "B_ssl_s43",
+      "layer": 20,
+      "method": "procrustes",
+      "fit_meta": {
+        "scale": 0.8626894158750751,
+        "det_sign": 1.0,
+        "cross_cov_pr": 3.186561559064746,
+        "top5_svals": [
+          52747262.67549706,
+          31632221.022796668,
+          15018509.481023423,
+          14791603.317201715,
+          14094177.095579602
+        ],
+        "mean_shift_l2": 32.71951797222459
+      },
+      "frame_eval": {
+        "r2": 0.560354688417384,
+        "cos_raw": 0.8430382156345437,
+        "cos_centered": 0.7444720759727351,
+        "norm_ratio": 0.7688583214121957
+      }
+    },
+    "B_ssl_s44->B_ssl_s43|L20|ridge": {
+      "donor": "B_ssl_s44",
+      "recipient": "B_ssl_s43",
+      "layer": 20,
+      "method": "ridge",
+      "fit_meta": {
+        "best_alpha": 0.01,
+        "lambda": 2342.3365149455267,
+        "internal_val_mse": 0.766700940181769
+      },
+      "frame_eval": {
+        "r2": 0.7195157346724408,
+        "cos_raw": 0.9018754095697145,
+        "cos_centered": 0.844472490987341,
+        "norm_ratio": 0.8603966260702038
+      }
+    },
+    "B_ssl_s42->B_ssl_s44|L0|raw": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s44",
+      "layer": 0,
+      "method": "raw",
+      "fit_meta": {},
+      "frame_eval": {
+        "r2": -0.28752229737029045,
+        "cos_raw": 0.37164409422795297,
+        "cos_centered": 0.37927892595379464,
+        "norm_ratio": 0.9858591369268086
+      },
+      "decode": {
+        "wer": 0.3833605220228385,
+        "cwer": 0.3735725938009788,
+        "exact": 0.25,
+        "derailed": 0.1,
+        "shuffled_cwer": 0.9902120717781403,
+        "retained_vs_donor": [
+          0.8729792147806004,
+          0.8044869175768052,
+          0.9366626260048486
+        ],
+        "retained_vs_recip": [
+          0.8729792147806004,
+          0.7912811633568514,
+          0.9564158163265304
+        ],
+        "seconds": 143.0
+      }
+    },
+    "B_ssl_s42->B_ssl_s44|L0|mean_scale": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s44",
+      "layer": 0,
+      "method": "mean_scale",
+      "fit_meta": {
+        "scale": 1.0100034420769737,
+        "mean_shift_l2": 3.928392750556443
+      },
+      "frame_eval": {
+        "r2": -0.17608802251068978,
+        "cos_raw": 0.4246315033127378,
+        "cos_centered": 0.37927892595379464,
+        "norm_ratio": 0.9957211216990404
+      }
+    },
+    "B_ssl_s42->B_ssl_s44|L0|procrustes": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s44",
+      "layer": 0,
+      "method": "procrustes",
+      "fit_meta": {
+        "scale": 0.871762799642914,
+        "det_sign": 1.0,
+        "cross_cov_pr": 7.0440584014783125,
+        "top5_svals": [
+          1446628.2112665747,
+          1195687.5988347947,
+          1061273.7601360758,
+          998052.4772383281,
+          728196.8090482294
+        ],
+        "mean_shift_l2": 3.928392750556443
+      },
+      "frame_eval": {
+        "r2": 0.7320037791257683,
+        "cos_raw": 0.820993025095234,
+        "cos_centered": 0.8279808726343767,
+        "norm_ratio": 0.8594353212607913
+      },
+      "decode": {
+        "wer": 0.28548123980424145,
+        "cwer": 0.2805872756933116,
+        "exact": 0.35,
+        "derailed": 0.07,
+        "shuffled_cwer": 0.9902120717781403,
+        "retained_vs_donor": [
+          1.004618937644342,
+          0.9492744427278746,
+          1.0628089868617094
+        ],
+        "retained_vs_recip": [
+          1.004618937644342,
+          0.9544395612558186,
+          1.0660625912104127
+        ],
+        "seconds": 139.3
+      }
+    },
+    "B_ssl_s42->B_ssl_s44|L0|ridge": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s44",
+      "layer": 0,
+      "method": "ridge",
+      "fit_meta": {
+        "best_alpha": 0.01,
+        "lambda": 88.10695015676497,
+        "internal_val_mse": 0.014512084275194096
+      },
+      "frame_eval": {
+        "r2": 0.820259794198775,
+        "cos_raw": 0.8748521358760436,
+        "cos_centered": 0.8820771306466001,
+        "norm_ratio": 0.9071153202999186
+      }
+    },
+    "B_ssl_s42->B_ssl_s44|L4|raw": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s44",
+      "layer": 4,
+      "method": "raw",
+      "fit_meta": {},
+      "frame_eval": {
+        "r2": -0.04506739624724121,
+        "cos_raw": 0.6443782549944531,
+        "cos_centered": 0.5193969877646026,
+        "norm_ratio": 0.9713296093666318
+      }
+    },
+    "B_ssl_s42->B_ssl_s44|L4|mean_scale": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s44",
+      "layer": 4,
+      "method": "mean_scale",
+      "fit_meta": {
+        "scale": 1.041290020022426,
+        "mean_shift_l2": 12.613189132873424
+      },
+      "frame_eval": {
+        "r2": 0.06005731396917835,
+        "cos_raw": 0.6929910278546124,
+        "cos_centered": 0.5193969877646027,
+        "norm_ratio": 1.011435828385652
+      }
+    },
+    "B_ssl_s42->B_ssl_s44|L4|procrustes": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s44",
+      "layer": 4,
+      "method": "procrustes",
+      "fit_meta": {
+        "scale": 0.8265487388251095,
+        "det_sign": -1.0,
+        "cross_cov_pr": 2.689695925816903,
+        "top5_svals": [
+          18021887.374649815,
+          6065310.376891893,
+          5454185.64174547,
+          5140787.170349069,
+          4869086.439699935
+        ],
+        "mean_shift_l2": 12.613189132873424
+      },
+      "frame_eval": {
+        "r2": 0.6063607735795321,
+        "cos_raw": 0.860355790018258,
+        "cos_centered": 0.7649770730558335,
+        "norm_ratio": 0.8028512636054286
+      }
+    },
+    "B_ssl_s42->B_ssl_s44|L4|ridge": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s44",
+      "layer": 4,
+      "method": "ridge",
+      "fit_meta": {
+        "best_alpha": 0.1,
+        "lambda": 7579.042624440292,
+        "internal_val_mse": 0.20546832097194132
+      },
+      "frame_eval": {
+        "r2": 0.7319867072457682,
+        "cos_raw": 0.9058692539058807,
+        "cos_centered": 0.8424294533661436,
+        "norm_ratio": 0.8465648236164113
+      }
+    },
+    "B_ssl_s42->B_ssl_s44|L9|raw": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s44",
+      "layer": 9,
+      "method": "raw",
+      "fit_meta": {},
+      "frame_eval": {
+        "r2": 0.12766546113039923,
+        "cos_raw": 0.7156046119985542,
+        "cos_centered": 0.5877116097660666,
+        "norm_ratio": 0.9498948815257336
+      }
+    },
+    "B_ssl_s42->B_ssl_s44|L9|mean_scale": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s44",
+      "layer": 9,
+      "method": "mean_scale",
+      "fit_meta": {
+        "scale": 1.0542139742132228,
+        "mean_shift_l2": 14.335798554225665
+      },
+      "frame_eval": {
+        "r2": 0.2097711901544047,
+        "cos_raw": 0.7516161838197968,
+        "cos_centered": 0.5877116097660666,
+        "norm_ratio": 1.0013924581380556
+      }
+    },
+    "B_ssl_s42->B_ssl_s44|L9|procrustes": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s44",
+      "layer": 9,
+      "method": "procrustes",
+      "fit_meta": {
+        "scale": 0.8493307037694282,
+        "det_sign": -1.0,
+        "cross_cov_pr": 2.8527088975636317,
+        "top5_svals": [
+          27956360.10266197,
+          10212777.682639793,
+          9641965.08382956,
+          8242490.316305241,
+          7287533.903711558
+        ],
+        "mean_shift_l2": 14.335798554225665
+      },
+      "frame_eval": {
+        "r2": 0.6362296554102335,
+        "cos_raw": 0.8784359241593724,
+        "cos_centered": 0.7861033734964832,
+        "norm_ratio": 0.8067748882332647
+      }
+    },
+    "B_ssl_s42->B_ssl_s44|L9|ridge": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s44",
+      "layer": 9,
+      "method": "ridge",
+      "fit_meta": {
+        "best_alpha": 0.01,
+        "lambda": 1146.5514237052937,
+        "internal_val_mse": 0.29469685844607246
+      },
+      "frame_eval": {
+        "r2": 0.754285731895872,
+        "cos_raw": 0.9192840932200254,
+        "cos_centered": 0.8593679140154926,
+        "norm_ratio": 0.8718663920374289
+      }
+    },
+    "B_ssl_s42->B_ssl_s44|L14|raw": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s44",
+      "layer": 14,
+      "method": "raw",
+      "fit_meta": {},
+      "frame_eval": {
+        "r2": 0.2134353729431947,
+        "cos_raw": 0.7849634327085824,
+        "cos_centered": 0.6332218045962056,
+        "norm_ratio": 0.9563178917799023
+      }
+    },
+    "B_ssl_s42->B_ssl_s44|L14|mean_scale": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s44",
+      "layer": 14,
+      "method": "mean_scale",
+      "fit_meta": {
+        "scale": 1.0439650082579621,
+        "mean_shift_l2": 15.154891576456855
+      },
+      "frame_eval": {
+        "r2": 0.286729448176665,
+        "cos_raw": 0.8101462269598408,
+        "cos_centered": 0.6332218045962056,
+        "norm_ratio": 0.9983624157892017
+      }
+    },
+    "B_ssl_s42->B_ssl_s44|L14|procrustes": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s44",
+      "layer": 14,
+      "method": "procrustes",
+      "fit_meta": {
+        "scale": 0.8567831897021183,
+        "det_sign": 1.0,
+        "cross_cov_pr": 2.7831636187180804,
+        "top5_svals": [
+          37863885.47309484,
+          15833479.22196503,
+          13175460.395947633,
+          10855786.97053704,
+          9443939.08019136
+        ],
+        "mean_shift_l2": 15.154891576456855
+      },
+      "frame_eval": {
+        "r2": 0.6596194036529677,
+        "cos_raw": 0.9048048271281315,
+        "cos_centered": 0.8063837314388724,
+        "norm_ratio": 0.8193570936883254
+      }
+    },
+    "B_ssl_s42->B_ssl_s44|L14|ridge": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s44",
+      "layer": 14,
+      "method": "ridge",
+      "fit_meta": {
+        "best_alpha": 0.01,
+        "lambda": 1529.3970698929636,
+        "internal_val_mse": 0.3634603958452051
+      },
+      "frame_eval": {
+        "r2": 0.7666910215047811,
+        "cos_raw": 0.9355398524344852,
+        "cos_centered": 0.8712265692100843,
+        "norm_ratio": 0.8777328232915751
+      }
+    },
+    "B_ssl_s42->B_ssl_s44|L20|raw": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s44",
+      "layer": 20,
+      "method": "raw",
+      "fit_meta": {},
+      "frame_eval": {
+        "r2": 0.24580426108249198,
+        "cos_raw": 0.8002158245507842,
+        "cos_centered": 0.6590629276064104,
+        "norm_ratio": 0.9938723490100029
+      }
+    },
+    "B_ssl_s42->B_ssl_s44|L20|mean_scale": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s44",
+      "layer": 20,
+      "method": "mean_scale",
+      "fit_meta": {
+        "scale": 1.0026926280098178,
+        "mean_shift_l2": 18.078115580973602
+      },
+      "frame_eval": {
+        "r2": 0.34136347594709204,
+        "cos_raw": 0.8214242753981881,
+        "cos_centered": 0.6590629276064104,
+        "norm_ratio": 0.9965484775351231
+      }
+    },
+    "B_ssl_s42->B_ssl_s44|L20|procrustes": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s44",
+      "layer": 20,
+      "method": "procrustes",
+      "fit_meta": {
+        "scale": 0.8247191555652061,
+        "det_sign": 1.0,
+        "cross_cov_pr": 2.9005393127451247,
+        "top5_svals": [
+          53610499.15231136,
+          30634583.740863968,
+          15548280.578537934,
+          14462831.071214864,
+          13090469.19781364
+        ],
+        "mean_shift_l2": 18.078115580973602
+      },
+      "frame_eval": {
+        "r2": 0.6641131357201717,
+        "cos_raw": 0.9044431139414796,
+        "cos_centered": 0.8083066881575075,
+        "norm_ratio": 0.8196655644150966
+      }
+    },
+    "B_ssl_s42->B_ssl_s44|L20|ridge": {
+      "donor": "B_ssl_s42",
+      "recipient": "B_ssl_s44",
+      "layer": 20,
+      "method": "ridge",
+      "fit_meta": {
+        "best_alpha": 0.01,
+        "lambda": 2329.7731983766907,
+        "internal_val_mse": 0.5177414881398958
+      },
+      "frame_eval": {
+        "r2": 0.7663379188649413,
+        "cos_raw": 0.934392233561647,
+        "cos_centered": 0.8703664191288477,
+        "norm_ratio": 0.8791713895419905
+      }
+    }
+  }
+}

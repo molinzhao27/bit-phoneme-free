@@ -1032,6 +1032,275 @@ Moved share in the B runs: phon 0.39–0.46, rest 0.57–0.64, PCs 0.71–0.77, 
    in place of the thresholded shares; ~50 min.
 2. Stop the SAE line, keeping the descriptive points above.
 
+### 6m. Phase 2, batch 1 rules: T1, what the LLM's tuning does (LoRA off, scaled, by layer band, swapped) (fixed 2026-11-12, before any run)
+
+The user said on 2026-11-12: "OK lets do it" (T1, then the convergence test T4 and the grounding direction T6, each
+with its own rules). The question: how did the LLM change when it learned to read neural input? Each Stage 2 run has
+three trained parts: the encoder, the projector, and a rank-8 LoRA on the LLM's attention and MLP projections (28
+layers × 7 modules). The base LLM is frozen. T1 changes only which LoRA runs with which encoder + projector, and
+decodes. Code: `scripts/mechinterp_lora.py`, run on GPU host 2.
+
+- **Data and decoding:** all 713 BIT-val trials, free generation, greedy, as `train_stage2.py --eval-only` (the same
+  `stage2.generate`). Test is not touched.
+- **Conditions per run** (its own encoder + projector), each with real input, and those marked * also with shuffled
+  input (`null_shuffled`: another trial's neural data, same seed for every condition):
+  - **full*:** the trained LoRA (scale 1).
+  - **off*:** LoRA scale 0, which is the base LLM exactly.
+  - **dose:** scale 0.25, 0.5, 0.75 on every layer.
+  - **band off*:** scale 0 in layers 0–8, 9–18 or 19–27 only (early / middle / late), 1 elsewhere.
+- **Swaps*** (the six B runs): the model of run j (its LoRA, its decoder type) with run i's encoder + projector (all
+  trained tensors outside the LLM), for every i ≠ j. Within a decoder type this is the LoRA swap. Across types it asks
+  whether one decoder's tuning can read the other's encoder without retraining.
+- **Runs:** dose and bands for all ten runs of batch 2 (B AR and B diffusion × 3 seeds, arms A and C × both decoders).
+- **Score:** clipped WER: each sentence's word errors capped at its reference length, summed over sentences, so a
+  runaway output counts as 100% and a shuffled-input decode can't exceed 100%. **Grounded gain** G = clipped WER with
+  shuffled input − with real input. **Retained share** R = G(condition) / G(full of the same encoder + projector).
+  Paired bootstrap over trials, 2,000 draws. Plain WER, exact-match and derailed (sentence WER ≥ 100%) rates are
+  reported beside it.
+- **Checks** (stop and report if any fails):
+  - **Reproduction:** each run's full decode against its stored BIT-val greedy decode: WER within 0.5 pp and ≥ 95% of
+    decodes identical (the two hosts agreed on 97.6% for B_ssl_s42).
+    - **Amended 2026-11-12, after the first full job (GPU host 2 job 497) stopped on this check; no claim had been
+      read.** B_ssl_s42 passed (95.8% identical, WER 31.66 vs 31.64%). B_ssl_s43 failed: 91.7% identical, though its
+      WER matched (26.52 vs 26.37%). Both stored decodes came from GPU host 1, and the 95% line came from one run's
+      host-to-host parity, so it tested the hosts as much as this script. The reference is now a same-host decode:
+      `train_stage2.py --eval-only` on GPU host 2 for the seven runs first decoded on host 1 (job 500; the B
+      diffusion seeds already had one). The thresholds are unchanged, so the check is stricter about the script
+      and no longer depends on the host. The host-1 decodes are kept in `lora_refs/host1/`.
+  - **LoRA census:** 196 LoRA modules in the LLM decoder per run, all with the trained scale 4.0 (α 32 / r 8), and
+    every scale restored after each condition.
+  - **Swap:** the donor's non-LLM tensors have exactly the recipient's keys and shapes; after the swaps the run's own
+    tensors are reloaded and the full decode is repeated on the first 50 trials and must be identical.
+- **Claims** (B runs; a claim needs all three seeds of a decoder type; arms A and C are descriptive):
+  - **T1a, "the projector does the translating" (AR only):** R(off) ≥ 0.8 in every seed. **"The LLM's tuning is
+    necessary":** R(off) ≤ 0.2 in every seed (upper CI). Otherwise partial.
+    Diffusion's off condition is reported but not read: the base LLM never saw mask tokens or two-way attention, so
+    it fails for reasons unrelated to neural input.
+  - **T1b, "a shared way of reading" vs "a private code" (within type):** every off-diagonal R(swap) ≥ 0.8 = shared;
+    every one ≤ 0.2 = private; otherwise mixed, with the 3 × 3 table.
+  - **T1c, "a foreign LoRA is worse than none" (AR only):** per (i, j), G(swap) − G(off of i), CI below 0 for all six
+    pairs; "better than none" if above 0 for all six.
+  - **T1d, "the late layers' tuning matters most":** the late band's cost (clipped WER of band-off − full, paired)
+    exceeds both other bands' with the CI of each difference above 0, in all three seeds. The same is read for the
+    early and middle band.
+  - **T1e, cross-type asymmetry:** mean R of (AR LoRA on a diffusion encoder + projector) − mean R of (diffusion LoRA
+    on an AR one), over the nine pairs each, bootstrap CI excluding 0. The frozen-encoder runs predict a positive
+    sign (the diffusion-trained encoder served both decoders after retraining; the AR-trained one only AR).
+- **Descriptive:** the dose curves; whether B AR s43 (the late reader of batch 2) differs in its bands; arms A and C.
+- **Limits:**
+  - A LoRA scaled or removed takes the model off the weights it was trained with, so a cost shows that the tuning
+    is used as trained, not where information is stored.
+  - Swaps are zero-shot. The frozen-encoder runs showed that retraining a decoder on a foreign encoder can succeed
+    where this fails.
+  - One greedy decode per condition, val only.
+
+### 6n. Phase 2, batch 2 rules: T4 (where a neural word meets a text word) and T6 (a grounding direction) (fixed 2026-11-12, before any run)
+
+Both read the same residual-stream states, so one script extracts them (`scripts/mechinterp_states.py`, GPU host 2)
+and analyses them. The causal steps (patching a text state into the neural span; steering along the direction)
+depend on which layer and direction this batch finds. They get their own rules afterwards.
+
+- **Trials:** every BIT-val trial that passes batch 1's eligibility (arm A's alignment gives each word a frame span).
+  Runs: the ten of batch 2. Points: the residual entering layers 0, 2, …, 26 and the last layer's output (15).
+- **Passes per trial** (teacher forcing; diffusion: the fair layout per word, and the all-masked layout for spans):
+  - **neural, tuned:** the reference sentence with the trial's neural tokens. Stored per word k: the mean state over
+    its frame span (*span*), the state at the position that predicts its first token (*pred*), its log p, and the
+    entropy and top probability of that prediction.
+  - **swapped:** the same with two other trials' neural tokens (seeded). **Brain dependence** Δ_k = log p(word k |
+    own input) − mean log p(word k | another trial's input).
+  - **text only, tuned:** prompt and sentence without neural tokens. Stored per word: the mean state over its own
+    tokens (*text*), and its log p (the tuned model's language prior).
+  - **neural and text only with the LoRA off** (scale 0, as T1): *span* and *text* of the base LLM, and the base
+    LLM's prior.
+  - **own output:** the run's greedy decode from T1 (`full.csv`), teacher-forced with the neural tokens and text
+    only (tuned and LoRA off), for every val trial: *pred*, log p, entropy, top probability and both priors per
+    decoded word. A decoded word is **wrong** if the word-level alignment to the reference doesn't match it.
+- **Checks** (stop and report if any fails): the neural pass reproduces the foil scorer's sentence log p (batch 1's
+  tolerance); *span* doesn't depend on the sentence (three trials: the same words in another order, so the sequence
+  length is unchanged, relative difference ≤ 1e-6; another trial's sentence, ≤ 2%); at point 0, *span* and *text* are
+  identical with the LoRA on and off.
+  - **Amended 2026-11-12 after plumbing smokes (GPU host 2 jobs 492, 494, 496; 8 and 40 trials), before any real
+    run.** The check was "another sentence: ≤ 1e-6". AR gives exactly 0. Diffusion gave 0.2–0.5%, for two reasons
+    that aren't text dependence. First, my check compared a one-row forward with row 0 of a larger batch, and rows of
+    different batch sizes differ by bf16's rounding step (2⁻⁸ ≈ 0.39%; seen: 0.24–0.44%). Batch 2 compared one-row
+    forwards, and the check now does too. Second, another sentence can change the sequence length, and with it the
+    attention kernel's block layout (seen: 0.29% on one trial of three, 0 on the others). With the length held
+    fixed the difference is exactly 0 on all three trials, so that is the exact check, and the other-length
+    difference is bounded at 2% and reported. The stored diffusion states come from multi-row batches, so they carry
+    that rounding noise (≤ 0.5% of the largest value).
+
+**T4.** Per run and point, a map from *span* to *text* of the same word: both sides centred and reduced to 256
+principal components on the fitting trials, then ridge (λ picked on a held-out fifth of the fitting trials), 5 folds
+by trial. Also **no map:** the cosine of the centred states directly, since both live in the same residual stream.
+- **Score:** rank accuracy. For each held-out word, the share of candidates that its own *text* state beats, by
+  cosine with the mapped *span*. Candidates are held-out words of another word type at the same word index, so
+  sentence position can't carry it; ≥ 5 candidates needed. Chance 0.5. Mean over words, trial-cluster bootstrap
+  (2,000 draws).
+- **Controls and variants:** a map fitted on pairs shuffled within word index; **new words** (held-out words whose
+  type isn't among the fitting targets); **length-matched** candidates (word length within one character); targets
+  word k − 1 and k + 1; the base LLM (LoRA off on both sides); and, descriptive, top-1 among all held-out words of
+  other types (added after the plumbing smoke, before any real run: rank accuracy among a handful of same-index
+  candidates sat near its ceiling there).
+- **Claims** (B runs, all three seeds of a decoder type; arms A and C descriptive):
+  - **T4a, "neural words and text words meet":** the best point's rank accuracy exceeds the shuffled map's best
+    point, with the best point re-picked inside every bootstrap draw for both. **T4a-new:** the same on new words
+    (a lexical code, not memorised pairs).
+  - **T4b, where:** the meeting point = the first point reaching half of the maximum (rank accuracy − 0.5). AR −
+    diffusion by the pair rule (the s42 CI excludes 0; s43 and s44 have the same sign). Prediction: diffusion
+    earlier.
+  - **T4c, "tuning creates the meeting":** tuned − base rank accuracy at the tuned run's best point (re-picked per
+    draw), CI above 0.
+  - **T4d, "the same coordinates":** the no-map rank accuracy above 0.5 (CI), at the point picked on a seeded half
+    of the trials and scored on the other half; and whether that needs the tuning (tuned − base at that point).
+- **Limits:** *text* states come from the reference sentence in context, so a match can also reflect the words
+  around it. Rank accuracy among other word types can be carried by coarse classes (function vs content words); the
+  length-matched variant bounds part of that. Diffusion's text-only pass uses the training layout without neural
+  tokens, which it never saw in training.
+
+**T6.** Per run, a ridge regression of Δ_k (reference sentences, winsorised at its 1st and 99th percentiles) on
+*pred*, 5 folds by trial (the same folds as T4, defined over all val trials).
+- **Baseline features:** the word's log p, entropy, top probability, word index, token count, log training
+  frequency, and the tuned and base priors; standardised, with squares.
+- **Probe:** baseline + 256 principal components of *pred* at one point, the point picked on a held-out fifth of
+  the fitting trials.
+- **Claims** (as above, all three seeds of a type):
+  - **T6a, "the model's state says how much a word depends on the brain, beyond confidence":** held-out R² of
+    baseline + probe − baseline alone, trial-cluster bootstrap CI above 0.
+  - **T6b, "that signal flags wrong words":** on the run's own output, a logistic error detector with the baseline
+    features (5 folds by trial), with and without one extra feature: the T6a probe's state-only score (the
+    direction, applied by fold so no trial scores itself). AUROC gain CI above 0.
+  - **T6c, derailed sentences (sentence WER ≥ 100%):** the same with per-sentence means and minima. Read as a claim
+    only for runs with ≥ 30 derailed val sentences; otherwise descriptive.
+- **Descriptive:** state-only R² per point; where B AR s43 (2.9% derailed on test) sits against s42 (9.3%).
+- **Limits:** Δ is measured under teacher forcing, and for diffusion in the fair layout, which isn't how it decodes.
+  A state-only probe can read the output distribution itself, so only the gain over the baseline counts.
+
+### 6o. Phase 2, batch 1 results: T1 (2026-11-13)
+
+GPU host 2 jobs 500 (same-host reference decodes) and 501 (T1, 4 h 36 min). Pulled to
+`results/mechinterp/phase2/lora/` (`lora.md`, `lora.json`, one csv per condition). All 713 BIT-val trials, greedy.
+Checks: every run's full decode is identical to its same-host stored decode (100% of sentences, ten runs); 196 LoRA
+modules at scale 4.0 in every run; after the swaps every B run's own decode is identical on the 50 recheck trials.
+cWER = clipped WER; R = retained share of the full model's grounded gain. One greedy decode per condition.
+
+**By the rules.**
+- **T1a, AR: the LLM's tuning is necessary.** With the LoRA off, R = 0.000 / 0.002 / 0.001 (s42 / s43 / s44; cWER
+  100%, 99–100% of sentences derailed). The projector alone doesn't make the base LLM read neural input, in any arm
+  (arm A AR 0.04, arm C AR 0.00). Diffusion: 0.00–0.01, reported but not read.
+- **T1b: mixed for both decoder types, in different ways.**
+  - **AR:** s42 and s44 read each other's encoder + projector almost as well as their own (R 0.92 [0.90, 0.95]
+    both ways). Every pair with s43 gives 0.00–0.03, in both directions. So two seeds found the same way of reading
+    and the third a private one.
+  - **Diffusion:** all six pairs keep 0.73–0.89, just short of the 0.8 line for "shared" (four of six are above
+    it). No private seed.
+- **T1c: neither.** A foreign AR LoRA is far better than none between s42 and s44 (+0.62 / +0.63) and no better
+  than none with s43.
+- **T1d: no band stands out in all three seeds of either type.**
+  - **AR:** s42 and s44 lean on the middle layers (cost of switching the band off, cWER: early 0.04 / 0.11, middle
+    0.50 / 0.28, late 0.34 / 0.17). s43 is the reverse: early 0.70 and late 0.73 (each alone takes it to chance),
+    middle 0.26.
+  - **Diffusion:** the late band matters least in every seed (0.15 / 0.14 / 0.17), the early band most or tied
+    (0.39 / 0.69 / 0.69; middle 0.38 / 0.47 / 0.51). In s42 early and middle tie (+0.01 [−0.02, +0.03]), so the
+    rule's "one band above both others in all three seeds" isn't met.
+- **T1e: asymmetric by the rule, but the difference is small** (+0.04 [+0.02, +0.06]: AR LoRA on a diffusion
+  encoder + projector 0.41, diffusion LoRA on an AR one 0.37), and both means are pulled down by s43's zeros.
+
+**Descriptive.**
+- **Cross-type swaps work without retraining, except with s43.** Leaving s43 out: an AR LoRA on a diffusion
+  encoder + projector keeps 0.56–0.73 (mean 0.62), a diffusion LoRA on an AR one 0.50–0.65 (mean 0.55; val WER
+  54–64% against 20–21% with its own). The frozen-encoder runs had found that a diffusion decoder couldn't learn
+  on B_ssl_s42's frozen encoder (85% val WER at epoch 5, memorising). Here the same encoder with its own trained
+  projector is read zero-shot at 62%. The difference between the two set-ups is the projector: there it started
+  fresh. So what the decoders share is the projector's output format, not the encoder's.
+- **B AR s43 is the odd seed throughout:** private in every swap, brittle to scaling (LoRA × 0.75 costs 9 pp of
+  cWER, × 0.5 takes it to 92%; s42 and s44 lose 1 pp and 7–13 pp), and dependent on the early and late bands.
+  It is also the seed with the best WER, the fewest derailments, the late readout in batch 2 and the failed R2 /
+  R4 in batch 1.
+- **Dose:** every run tolerates × 0.75 (cost ≤ 1 pp) except s43; × 0.5 costs 1–13 pp (s43 66); × 0.25 is near
+  chance for arm B and C (cWER 80–100%) but not for arm A (29–31%).
+- **Arm A needs less of the tuning.** AR: only the late band matters (cost 0.64; early 0.05, middle 0.01).
+  Diffusion: early 0.27, middle 0.16, late 0.03. Arm C looks like arm B (AR: late 0.46, middle 0.25, early 0.10;
+  diffusion: early 0.64, middle 0.57, late 0.28).
+
+**Reading.** The LLM doesn't stay a stock language model with a translating projector in front: with the tuning
+removed it reads nothing. But the tuning isn't one fixed solution either. Diffusion finds nearly the same one every
+seed, which fits its 8× smaller seed spread in WER. AR finds at least two, and they don't interoperate.
+
+**Limits.** Scaling or removing a LoRA takes the model off its trained weights, so a cost shows the tuning is used
+as trained, not where information sits. Swaps are zero-shot. Val only, one decode per condition, three seeds per
+type (so "two of three AR seeds share" is one observation, not a rate).
+
+### 6p. Phase 2, batch 2 results: T4 and T6 (2026-11-13)
+
+GPU host 2 job 502 (extraction 57 min, analysis 30 min). Pulled to `results/mechinterp/phase2/states/`
+(`states.md`, `states.json`, per-run `analysis.json`, `t4.npz`, `t6.npz`; the 1.2 GB `states.npz` per run stays on
+the host). All 713 BIT-val trials were eligible: 4,675 reference words, 4,659 scored in T4, 4,605–4,668 own-output
+words. Checks pass in all ten runs: the foil scorer's log p is reproduced; *span* is exactly equal with the same
+words in another order; another sentence changes it by 0 (AR) or 0.19–0.29% (diffusion; arm A diffusion 1.7%, near
+the 2% bound); point 0 is identical with the LoRA off.
+
+**T4 by the rules.**
+- **T4a holds, both decoder types, and on new words (T4a-new).** Rank accuracy at the best point 0.987–0.994
+  against the shuffled map's 0.52–0.54 (difference +0.46 in every run). On words whose type the map never saw:
+  0.97–0.99.
+- **T4b doesn't hold, because the measure can't tell.** Rank accuracy is already 0.965–0.970 at point 0, the LLM's
+  input, so the "meeting point" is layer 0 for every run and AR − diffusion is 0.
+- **T4c holds, but on a saturated scale:** tuned − base +0.005 to +0.011 (AR), +0.019 to +0.020 (diffusion).
+- **T4d holds:** with no fitted map, rank accuracy 0.983–0.988; tuned − base +0.01 to +0.03 (AR), +0.07 to +0.09
+  (diffusion).
+
+**The rule's score saturated, so the descriptive top-1 score carries the result** (is the word's own text state the
+nearest among all ~930 held-out words of other types; chance ≈ 0.1%). Not a claim under §6n.
+
+| | point 0 | tuned, best point | LoRA off, best point |
+|---|---|---|---|
+| B AR, fitted map (s42 / s43 / s44) | 0.54 / 0.56 / 0.53 | 0.66 / 0.71 / 0.71 (layers 14–22) | 0.60 / 0.62 / 0.60 (layer 2) |
+| B diffusion, fitted map | 0.54 / 0.54 / 0.53 | 0.80 / 0.80 / 0.76 (layers 14–22) | 0.57 / 0.58 / 0.56 (layer 2) |
+| B AR, no map | 0.21 / 0.07 / 0.22 | 0.56 / 0.56 / 0.60 | 0.41 / 0.36 / 0.44 |
+| B diffusion, no map | 0.14 / 0.19 / 0.20 | 0.61 / 0.67 / 0.63 | 0.34 / 0.36 / 0.30 |
+| A AR / A diffusion, fitted map | 0.67 / 0.68 | 0.91 / 0.92 (layer 14) | 0.82 / 0.81 |
+| C AR / C diffusion, fitted map | 0.54 / 0.51 | 0.72 / 0.73 | 0.60 / 0.54 |
+
+- **Word identity is already linearly readable at the LLM's input.** A linear map from the projector's output on
+  a word's frames picks that word's token embedding out of ~930 in 53–56% of cases (arm A 67%).
+- **The tuned layers sharpen it, the base LLM's layers don't.** Tuned: up to 0.66–0.71 (AR) and 0.76–0.80
+  (diffusion) in the middle and upper layers, then down again at the output. LoRA off: flat at 0.56–0.62 and
+  falling. So the tuning's gain is about +0.07 to +0.11 for AR and +0.20 to +0.23 for diffusion.
+- **The two sides share coordinates, more so after tuning.** With no map at all, top-1 goes from 0.07–0.22 at the
+  input to 0.56–0.67 in the tuned middle layers (LoRA off: 0.30–0.44).
+- **B AR s43's input sits furthest from the text coordinates** (no-map top-1 0.07 at point 0, against 0.21 / 0.22
+  for s42 / s44), which fits its private code in T1.
+- **Neighbours are in there too.** The same map aimed at the previous or next word reaches rank accuracy
+  0.85–0.99 in the upper layers (0.69–0.74 at the input), so the span states carry the words around them.
+
+**T6 by the rules.**
+- **T6a holds, and it is small.** The prediction state adds +0.008 to +0.050 of held-out R² to a baseline that
+  already explains 0.38–0.69 (AR: +0.013 / +0.050 / +0.008; diffusion: +0.010 / +0.026 / +0.021; every CI above 0).
+- **T6b doesn't hold.** Adding the direction's score to a confidence-based detector of wrong words changes AUROC by
+  −0.001 to +0.003 (one seed's CI above 0, B AR s44). The baseline is already at 0.885–0.907.
+- **T6c doesn't hold where it can be read.** B AR s42 and s44 have 41 and 46 derailed sentences: gain −0.016
+  [−0.032, −0.001] and −0.003 [−0.032, +0.024]. The other runs have 3–26 (descriptive; gains −0.05 to +0.01).
+
+**T6, descriptive.**
+- **Confidence alone flags errors well:** wrong-word AUROC 0.89–0.92 in every run; derailed-sentence AUROC
+  0.82–0.85 for B AR s42 / s44 and 0.93–0.98 for diffusion (12–17 derailed sentences, so loose).
+- **Almost every word is strongly brain-dependent under teacher forcing:** mean Δ 12 nats (AR), 20–22 (diffusion,
+  fair layout; not comparable across types). Words with Δ < 0.5 nats: 7–9% for AR arms A, B s42 / s44 and C, 0%
+  for B AR s43 and for every diffusion run.
+- **State-only R² rises towards the upper layers** (B AR s42 0.39 → 0.51, B diffusion 0.16 → 0.40) except for B AR
+  s43, which is flat at 0.29–0.31.
+
+**Reading.**
+- **T4:** the projector delivers something close to word tokens, and the tuning makes the LLM treat a neural word
+  more and more like the text word through the middle layers, most strongly under diffusion. "Where they meet" has
+  no sharp answer on this score: they start half met.
+- **T6:** there is no useful grounding signal beyond the model's own confidence. What the state knows about brain
+  dependence, the output probabilities mostly say already.
+
+**Limits.** Top-1 wasn't a claim under the rules, and its candidates include words at other sentence positions.
+Text states come from the reference sentence in context, and the neighbour results show that context is in the
+span states too, so part of every match can be sentence-level. Δ is measured under teacher forcing. Val only.
+
 ## 7. Paper shape
 
 Working title: *What do LLM brain-to-text decoders read?*

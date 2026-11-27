@@ -1,0 +1,12 @@
+{
+ "run": "A_ssl_aero-1-audio-diffusion_s42",
+ "encoder_projector": "A_ssl_aero-1-audio-diffusion_s42",
+ "split": "val",
+ "decoding": "greedy",
+ "condition": "dose_0.75",
+ "scale": {
+  "factor": 0.75
+ },
+ "lora_changed": 196,
+ "seconds": 49.7
+}

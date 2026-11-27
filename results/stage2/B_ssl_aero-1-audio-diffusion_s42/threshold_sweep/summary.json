@@ -1,0 +1,114 @@
+{
+ "run": "B_ssl_aero-1-audio-diffusion_s42",
+ "device": "cuda",
+ "gpu": "NVIDIA GeForce RTX 4070",
+ "sampler": {
+  "block_size": 32,
+  "small_block_size": 8,
+  "threshold": 0.9,
+  "mask_id": 151665
+ },
+ "own_threshold": 0.9,
+ "limit": null,
+ "rules": "see the script docstring (fixed before any run)",
+ "splits": {
+  "val": {
+   "0.9": {
+    "wer": 0.20898395721925134,
+    "exact": 0.3744740532959327,
+    "mean_passes": 3.312762973352034,
+    "n": 713
+   },
+   "0.95": {
+    "wer": 0.2079144385026738,
+    "exact": 0.3800841514726508,
+    "mean_passes": 3.5133239831697054,
+    "n": 713,
+    "vs_own": {
+     "delta_pp": -0.10695187165775401,
+     "ci95": [
+      -0.25125891291396235,
+      0.02168268477487843
+     ]
+    }
+   },
+   "0.99": {
+    "wer": 0.20385026737967915,
+    "exact": 0.391304347826087,
+    "mean_passes": 3.964936886395512,
+    "n": 713,
+    "vs_own": {
+     "delta_pp": -0.5133689839572193,
+     "ci95": [
+      -0.7617596781383474,
+      -0.2774798429983543
+     ]
+    }
+   },
+   "1": {
+    "wer": 0.20149732620320857,
+    "exact": 0.39831697054698456,
+    "mean_passes": 10.73913043478261,
+    "n": 713,
+    "vs_own": {
+     "delta_pp": -0.7486631016042781,
+     "ci95": [
+      -1.056038352417581,
+      -0.4607208135364418
+     ]
+    }
+   },
+   "reproduction": {
+    "exact_vs_run": 0.9719,
+    "run_wer": 0.2077,
+    "passed": true,
+    "note": "from the gq pc:658 log"
+   },
+   "reading": {
+    "best_threshold": 1.0,
+    "best_vs_own": {
+     "delta_pp": -0.7486631016042781,
+     "ci95": [
+      -1.056038352417581,
+      -0.4607208135364418
+     ]
+    },
+    "outcome": "more passes help: decode test at own and best"
+   }
+  },
+  "test": {
+   "0.9": {
+    "wer": 0.21740041928721174,
+    "exact": 0.3520336605890603,
+    "mean_passes": 3.3604488078541372,
+    "seconds": 120.8,
+    "n": 713
+   },
+   "reproduction": {
+    "exact_vs_run": 0.9593267882187938,
+    "run_wer": 0.21761006289308177,
+    "delta_pp": -0.020964360587003017,
+    "passed": true
+   },
+   "1": {
+    "wer": 0.20985324947589098,
+    "exact": 0.37307152875175315,
+    "mean_passes": 10.837307152875175,
+    "seconds": 293.2,
+    "n": 713,
+    "vs_own": {
+     "delta_pp": -0.7547169811320755,
+     "ci95": [
+      -1.1209873160878376,
+      -0.39715511562400624
+     ]
+    }
+   }
+  }
+ },
+ "jobs": {
+  "val": "pc:658",
+  "test": "pc:659",
+  "smoke": "pc:657"
+ }
+}

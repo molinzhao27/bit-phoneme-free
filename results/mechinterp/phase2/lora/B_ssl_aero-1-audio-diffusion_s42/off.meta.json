@@ -1,0 +1,12 @@
+{
+ "run": "B_ssl_aero-1-audio-diffusion_s42",
+ "encoder_projector": "B_ssl_aero-1-audio-diffusion_s42",
+ "split": "val",
+ "decoding": "greedy",
+ "condition": "off",
+ "scale": {
+  "factor": 0.0
+ },
+ "lora_changed": 196,
+ "seconds": 250.7
+}

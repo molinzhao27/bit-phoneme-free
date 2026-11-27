@@ -123,3 +123,42 @@ leak included, so they replicate it.
 
 All on the GPU host after the B diffusion seeds (~Thu 11-05 morning): the diffusion check, the frozen pair, then
 Stage 1 and C AR per seed (~38 GPU-h). The retrieval check runs on the host's CPU queue now.
+
+## 6. Stage 1 scored as a sentence-embedding decoder (2026-11-12; descriptive, no claim rule)
+
+Why: a conference abstract reports "semantic intent" decoding on T15 (a neural encoder into an LLM sentence space; cosine
+0.898 vs shuffled 0.425; six categories 82.5%; nearest-sentence lookup cosine 0.779 vs 0.238). Stage 1 is the same idea
+with a contrastive loss, so it is scored the same way here, next to "decode words with Stage 2, then embed the text".
+Code: `scripts/stage1_semantic_embed.py` (a 12 GB GPU host, 1 min; reproduces the clean 32.3% / 61.2% test retrieval
+exactly), `scripts/stage1_semantic_report.py` (CPU) → `results/arm_c/semantic/{report.md,report.json,retrieved.csv}`.
+BIT-test, 713 trials, one Stage 1 seed. Levels are not comparable with the abstract's (different sentences, embedding
+model, loss and corpus); the comparison that holds is within this table.
+
+| | Stage 1 neural embedding | B diffusion text, embedded | Arm A AR text, embedded |
+|---|---|---|---|
+| Cosine to the intended sentence, shared space (shuffled) | 0.554 (0.028) | 0.914 (0.123) | 0.943 (0.125) |
+| Nearest of 8,565 sentences: exact | 9.1% | 81.2% | 86.8% |
+| … sentence-model cosine to the intended sentence (permuted ~0.076) | 0.206 | 0.837 | 0.885 |
+| … BERTScore F1 / WER of the retrieved sentence | 0.305 / 93.6% | 0.851 / 16.6% | 0.893 / 11.2% |
+| Six categories (majority 23.3%) | 26.8% zero-shot, 27.6% trained on val | 72.7% | 78.0% |
+
+- **Stage 1 is a weak sentence-embedding decoder on open sentences.** Its 32.3% top-1 among the 704 test sentences
+  falls to 9.1% among 8,565, and the sentence it retrieves is close to the intended one only when it is the intended one
+  (with the intended sentence left out: sentence-model cosine 0.132 vs permuted 0.075).
+- **Decoding words and then embedding them is far better on every score**, for every Stage 2 run (B AR seeds 70–75%
+  exact; C AR 73%, C diffusion 79%). A lookup also repairs word decodes: B diffusion 21.8% → 16.6% WER, BERTScore
+  0.683 → 0.851; arm A 15.5% → 11.2%. That gain needs the intended sentence to be in the corpus (left out: WER ~82%).
+- **Six categories:** k-means on the train sentences in an independent sentence model (all-mpnet-base-v2), since these
+  sentences have no designed categories. Stage 1 is barely above the majority rate; decoded text gets 64–79%.
+- **Two measurement notes.** Raw layer-14 mean pools all have cosine ~1.000 with each other (one shared direction), so
+  cosines in an LLM's own space need centring or a shuffled baseline to mean anything. InfoNCE does not push matched
+  cosines towards 1, so 0.554 is not comparable with a regression-trained encoder's cosine; rank-based scores are.
+
+### Six-way choice with matched distractors (`scripts/stage1_semantic_matched.py` → `results/arm_c/semantic/matched.json`)
+
+Pick the intended sentence among six (chance 16.7%); distractors from the 8,565 corpus sentences. Stage 1's neural
+embedding / B diffusion's decoded text, embedded: random 92.1 / 98.8%; same word count 88.9 / 97.9%; same word count
+and nearest character length 86.5 / 97.1%; same word count and first two words 59.6% [51, 68] / 96.2% (98 trials);
+five highest word-overlap sentences 72.2 / 94.1%; five nearest in meaning (all-mpnet-base-v2) 81.1 / 97.1%. Top-1 among
+all sentences with the same word count (1,134 on average): 22.6 / 84.7%. So length explains little of Stage 1's
+retrieval (−3 to −6 pp); shared wording is what it confuses (same opening: −32 pp), more than shared meaning (−11 pp).

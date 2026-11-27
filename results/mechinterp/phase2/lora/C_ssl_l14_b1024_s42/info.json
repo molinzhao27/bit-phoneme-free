@@ -1,0 +1,55 @@
+{
+ "run": "C_ssl_l14_b1024_s42",
+ "diffusion": false,
+ "checkpoint": "/workspace/mechinterp/checkpoints/stage2/C_ssl_l14_b1024_s42/BEST",
+ "load": {
+  "file": "slim.safetensors",
+  "missing_base_llm": 828,
+  "unexpected": 0
+ },
+ "census": {
+  "n_lora": 196,
+  "scales": [
+   4.0
+  ],
+  "layers": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27
+  ]
+ },
+ "n_trials": 713,
+ "prompt": "<|neural_activity|>#<|/neural_activity|> decode the above neural activity into an English sentence:",
+ "reproduction": {
+  "identical": 1.0,
+  "wer": 0.2883422459893048,
+  "stored_wer": 0.2883422459893048,
+  "ok": true
+ },
+ "max_mem_gb": 26.02
+}

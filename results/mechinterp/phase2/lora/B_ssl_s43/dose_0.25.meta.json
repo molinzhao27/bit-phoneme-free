@@ -1,0 +1,12 @@
+{
+ "run": "B_ssl_s43",
+ "encoder_projector": "B_ssl_s43",
+ "split": "val",
+ "decoding": "greedy",
+ "condition": "dose_0.25",
+ "scale": {
+  "factor": 0.25
+ },
+ "lora_changed": 196,
+ "seconds": 266.4
+}

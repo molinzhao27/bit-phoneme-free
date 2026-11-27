@@ -1,0 +1,10 @@
+{
+ "run": "B_ssl_s44",
+ "encoder_projector": "B_ssl_s44",
+ "split": "val",
+ "decoding": "greedy",
+ "condition": "full",
+ "scale": {},
+ "lora_changed": 0,
+ "seconds": 174.9
+}

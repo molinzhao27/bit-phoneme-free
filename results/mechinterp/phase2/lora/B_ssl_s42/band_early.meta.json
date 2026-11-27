@@ -1,0 +1,15 @@
+{
+ "run": "B_ssl_s42",
+ "encoder_projector": "B_ssl_s42",
+ "split": "val",
+ "decoding": "greedy",
+ "condition": "band_early",
+ "scale": {
+  "band": [
+   0,
+   8
+  ]
+ },
+ "lora_changed": 63,
+ "seconds": 177.5
+}

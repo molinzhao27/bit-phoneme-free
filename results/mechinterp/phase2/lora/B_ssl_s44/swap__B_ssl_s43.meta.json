@@ -1,0 +1,9 @@
+{
+ "run": "B_ssl_s44",
+ "encoder_projector": "B_ssl_s43",
+ "split": "val",
+ "decoding": "greedy",
+ "condition": "swap",
+ "tensors": 148,
+ "seconds": 412.9
+}

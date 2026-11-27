@@ -1,0 +1,12 @@
+{
+ "run": "C_ssl_l14_b1024_s42",
+ "encoder_projector": "C_ssl_l14_b1024_s42",
+ "split": "val",
+ "decoding": "greedy",
+ "condition": "dose_0.5",
+ "scale": {
+  "factor": 0.5
+ },
+ "lora_changed": 196,
+ "seconds": 94.4
+}

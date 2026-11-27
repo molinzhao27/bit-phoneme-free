@@ -1,0 +1,69 @@
+{
+ "run": "C_ssl_aero-1-audio-diffusion_s42",
+ "diffusion": true,
+ "n_trials": 713,
+ "eligibility": {
+  "eligible": 713,
+  "skipped": {
+   "unlabelled": 0,
+   "word_count": 0,
+   "word_without_frames": 0,
+   "one_word": 0
+  }
+ },
+ "n_words": 4675,
+ "n_own_words": 4653,
+ "checks": {
+  "reference": {
+   "trial": 0,
+   "mine": -33.60219192504883,
+   "reference": -33.48991775512695,
+   "tolerance": 0.769798355102539
+  },
+  "text_independence": [
+   {
+    "trial": 0,
+    "batch_rows": 0.0035052578896284103,
+    "same_length": 0.0,
+    "other_length": 0.0029106158763170242
+   },
+   {
+    "trial": 1,
+    "batch_rows": 0.003242924576625228,
+    "same_length": 0.0,
+    "other_length": 0.0
+   },
+   {
+    "trial": 2,
+    "batch_rows": 0.002104155719280243,
+    "same_length": 0.0,
+    "other_length": 0.0
+   }
+  ],
+  "point0": 0.0
+ },
+ "load": {
+  "file": "slim.safetensors",
+  "missing_base_llm": 339,
+  "unexpected": 0
+ },
+ "points": [
+  0,
+  2,
+  4,
+  6,
+  8,
+  10,
+  12,
+  14,
+  16,
+  18,
+  20,
+  22,
+  24,
+  26,
+  28
+ ],
+ "minutes": 8.9,
+ "max_mem_gb": 25.84
+}
