@@ -128,6 +128,8 @@ def main() -> int:
                     help="enable use_reentrant=False activation checkpointing on the LLM decoder")
     ap.add_argument("--save-last-every-eval", action="store_true", default=argparse.SUPPRESS,
                     help="refresh LAST accelerator state on every eval (for preemptible Colab runtimes)")
+    ap.add_argument("--slim-checkpoints", action="store_true", default=argparse.SUPPRESS,
+                    help="save trainable weights + optimizer only (~240 MB vs 8.5 GB full LLM dump) for BEST/LAST")
     ap.add_argument("--resume", action="store_true", default=argparse.SUPPRESS,
                     help="resume training from <checkpoint-dir>/<name>/LAST if present (implies deferred trainer)")
     args = ap.parse_args()
@@ -146,12 +148,16 @@ def main() -> int:
         out_root = ROOT / out_root
     grad_ckpt = getattr(args, "gradient_checkpointing", False)
     save_last_every_eval = getattr(args, "save_last_every_eval", False)
+    slim_checkpoints = getattr(args, "slim_checkpoints", False)
     resume = getattr(args, "resume", False)
     t0 = time.time()
     out = out_root / args.name
     run_ckpt = ckpt_root / args.name
     last_ckpt = run_ckpt / "LAST"
-    can_resume = resume and (last_ckpt / "epoch.pth").exists() and not (out / "summary.json").exists()
+    has_resumable_last = (last_ckpt / "epoch.pth").exists() and (
+        (last_ckpt / stage2.SLIM_OPTIMIZER).exists() or (last_ckpt / "model.safetensors").exists()
+    )
+    can_resume = resume and has_resumable_last and not (out / "summary.json").exists()
     if resume and (out / "summary.json").exists() and not args.eval_only and not args.no_train:
         print(f"[stage2] {args.name}: summary.json already exists at {out / 'summary.json'}; skipping.", flush=True)
         return 0
@@ -287,14 +293,20 @@ def main() -> int:
             configure_collators(self, args.runtime)
 
         def train(self):
-            if args.runtime == "reference" and not save_last_every_eval and not can_resume:
+            if args.runtime == "reference" and not save_last_every_eval and not slim_checkpoints and not can_resume:
                 return super().train()
             from bit_experiments.training_runtime import train_stage2_deferred
 
             start_global_step = 1
             best_metric = -float("inf")
             if can_resume:
-                self.accelerator.load_state(str(last_ckpt))
+                if (last_ckpt / stage2.SLIM_OPTIMIZER).exists():
+                    unwrapped = self.accelerator.unwrap_model(self.model)
+                    stage2.load_slim_resume_state(
+                        unwrapped, last_ckpt, optimizer=self.optimizer, lr_scheduler=self.lr_scheduler
+                    )
+                else:
+                    self.accelerator.load_state(str(last_ckpt))
                 saved_epoch = int(torch.load(last_ckpt / "epoch.pth", map_location="cpu", weights_only=True))
                 meta_path = last_ckpt / "resume_meta.json"
                 if meta_path.exists():
@@ -310,13 +322,16 @@ def main() -> int:
 
             def _write_resume_meta(epoch: int, best_metric: float, global_step: int) -> None:
                 if self.accelerator.is_main_process:
-                    (last_ckpt / "resume_meta.json").write_text(json.dumps(
+                    meta_tmp = last_ckpt / ".resume_meta.json.tmp"
+                    meta_tmp.write_text(json.dumps(
                         {"epoch": epoch, "best_metric": best_metric, "global_step": global_step,
                          "n_evals": getattr(self, "n_evals", 0)}, indent=1))
+                    os.replace(meta_tmp, last_ckpt / "resume_meta.json")
 
             return train_stage2_deferred(
                 self,
                 save_last_every_eval=save_last_every_eval,
+                slim_checkpoints=slim_checkpoints,
                 start_global_step=start_global_step,
                 best_metric=best_metric,
                 on_save_last=_write_resume_meta if (save_last_every_eval or resume) else None,
