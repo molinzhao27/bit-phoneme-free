@@ -1,0 +1,441 @@
+trial,reference,decoded,seen_in_train
+0,i don't live in a house,encode the activity,False
+1,was also kind of tough,encode the activity,False
+2,well i liked the seventies,encode the activity,False
+3,the drug dealers,encode the activity,False
+4,it's all ready quit playing,encode the activity,False
+5,that's probably one of the reasons,encode the activity,False
+6,he made a real big cake himself,encode the activity,False
+7,that's a nice car,encode the activity,False
+8,these are done with a flour tortilla,encode the activity,False
+9,nurses get so worn down,encode the activity,False
+10,you learn more about the characters and stuff,encode the activity,False
+11,i have never skied before,encode the activity,False
+12,fifty nine kilometers per gallon,encode the activity,False
+13,i kind of wish that they had a little league for the boys,encode the activity,False
+14,enjoyable to use,encode the activity,True
+15,to the price of what i buy,encode the activity,False
+16,you make such a choice,encode the activity,False
+17,they are lovely,encode the activity,False
+18,my son plays football,encode the activity,False
+19,big closet space,encode the activity,False
+20,pour in the red wine and bring to a boil,encode the activity,False
+21,i'm wearing shorts,encode the activity,False
+22,i don't know why,encode the activity,False
+23,i'll slice white grape,encode the activity,False
+24,that's the only way you can get to canada from here,encode the activity,False
+25,the decision to censor the articles,encode the activity,False
+26,i have to think about it some more now,encode the activity,False
+27,it'd be kind of fun,encode the activity,False
+28,do you know where it might have gone,encode the activity,False
+29,i don't know the details,encode the activity,False
+30,where did you get this cook book,encode the activity,False
+31,she's one of those that loves,encode the activity,False
+32,do you really not remember,encode the activity,False
+33,i don't like it cold,encode the activity,False
+34,i can't remember where,encode the activity,False
+35,you've got to find an even line,encode the activity,False
+36,recent legislation,encode the activity,False
+37,it all did look very efficient and shipshape,encode the activity,False
+38,i've had so many people,encode the activity,False
+39,the ranks of asian riders are swelling too,encode the activity,False
+40,it's a package deal,encode the activity,False
+41,you just call him direct,encode the activity,False
+42,even in my case,encode the activity,False
+43,i don't read as much as i would like to either,encode the activity,False
+44,question and answer period,encode the activity,False
+45,they are the detroit delegates,encode the activity,True
+46,and i don't know what's going to happen,encode the activity,False
+47,parents aren't parents any more,encode the activity,False
+48,i make a lot of my christmas presents,encode the activity,False
+49,blockade is one answer offered by experts,encode the activity,False
+50,two different parts of the country,encode the activity,False
+51,it's a telecommunications type of company,encode the activity,False
+52,so when you get in tight situations,encode the activity,False
+53,that's something i miss quite a bit,encode the activity,False
+54,i don't see much tv mostly when i'm in school,encode the activity,False
+55,i felt that was a little insensitive,encode the activity,False
+56,you've got to eat most of the time,encode the activity,False
+57,shaving cream is a popular item on halloween,encode the activity,False
+58,it's the original,encode the activity,False
+59,the experience,encode the activity,False
+60,we might as well,encode the activity,False
+61,it's second nature,encode the activity,False
+62,it's nice and small,encode the activity,False
+63,go to the zoo and see elephants and tigers and things like that,encode the activity,False
+64,what do you think are some current trends,encode the activity,False
+65,he helps by giving little pointers,encode the activity,False
+66,you get programming,encode the activity,False
+67,do you have some vacation time,encode the activity,False
+68,i am close to receiving my english degree,encode the activity,False
+69,you just like to sit down and watch it,encode the activity,False
+70,the mental capacity to raise them,encode the activity,False
+71,i typically am not a cat person,encode the activity,False
+72,if there starts to be a lot of violence,encode the activity,False
+73,he really likes it and i don't,encode the activity,False
+74,academic aptitude guarantees your diploma,encode the activity,False
+75,i call and find out,encode the activity,False
+76,part of it would probably work out,encode the activity,False
+77,everyone knows they're going to get it,encode the activity,False
+78,i don't know too much about it,encode the activity,False
+79,the cleaned version is given below,encode the activity,True
+80,so i think it's going to be a lot easier,encode the activity,False
+81,all the money,encode the activity,False
+82,just about any kind of music,encode the activity,False
+83,so you've got a lot of traffic noise real close,encode the activity,False
+84,these rich people started,encode the activity,False
+85,you can just say i'm sorry,encode the activity,False
+86,solving the variables in the equation,encode the activity,True
+87,summary points,encode the activity,True
+88,i mean lunch today was eighteen dollars,encode the activity,False
+89,those answers will be straightforward if you think them through carefully first,encode the activity,False
+90,if they're around anymore,encode the activity,False
+91,i think there is confusion,encode the activity,False
+92,you get a little taste of it and you say no,encode the activity,False
+93,was it six weeks old,encode the activity,False
+94,that's still not enough for a total,encode the activity,False
+95,my job tends to be very demanding,encode the activity,False
+96,if you drink a lot of caffeine you'll stay awake,encode the activity,False
+97,reports and papers and that sort of thing,encode the activity,False
+98,i think we have about thirteen months left on it,encode the activity,False
+99,that's kind of like what we'd like to do,encode the activity,False
+100,i kind of look at it this way,encode the activity,False
+101,well tell me this,encode the activity,False
+102,i heard the opposite,encode the activity,False
+103,i know they will,encode the activity,False
+104,when you found out who it was,encode the activity,False
+105,they don't have the ability to develop it,encode the activity,False
+106,clothing and gas,encode the activity,False
+107,she radiated warmth and good fellowship,encode the activity,False
+108,i enjoy them coming,encode the activity,False
+109,once every year or two,encode the activity,False
+110,you're with the home office now,encode the activity,False
+111,as any city grows up,encode the activity,False
+112,sometimes desperate measures can also turn into solid moves for the future,encode the activity,False
+113,it's really beautiful,encode the activity,False
+114,join us on twitter and facebook,encode the activity,False
+115,it's a pretty good size church,encode the activity,False
+116,it's like one second of recording,encode the activity,False
+117,you have to have a pretty good frame,encode the activity,False
+118,they say if you're not taller than this line,encode the activity,False
+119,do you have friends with older children,encode the activity,False
+120,it was something easy i could do,encode the activity,False
+121,it is pretty okay,encode the activity,False
+122,this morning it was twenty nine,encode the activity,False
+123,ralph prepared red snapper with fresh lemon sauce for dinner,encode the activity,False
+124,it's just tough,encode the activity,False
+125,but it's kind of hard,encode the activity,False
+126,which i thought was a real interesting question,encode the activity,False
+127,i don't have too much either,encode the activity,False
+128,don't collect unemployment,encode the activity,True
+129,the saw is broken so chop the wood instead,encode the activity,False
+130,one thing led to another,encode the activity,False
+131,i'll try that next week,encode the activity,False
+132,were thoroughbreds,encode the activity,False
+133,i really don't have any job benefits to speak of,encode the activity,False
+134,temperature swing in about four hours,encode the activity,False
+135,i think he barely makes it,encode the activity,False
+136,the best teachers and the best students,encode the activity,False
+137,we just keep track of it on paper,encode the activity,False
+138,sometimes they're not very open,encode the activity,False
+139,one is eight and one is eleven,encode the activity,False
+140,put a cramp in your viewing,encode the activity,False
+141,we like mexican food,encode the activity,False
+142,their self identity is stronger,encode the activity,False
+143,it really helps those people,encode the activity,False
+144,that is a sad situation,encode the activity,False
+145,started investigating,encode the activity,False
+146,it doesn't have an air conditioner,encode the activity,False
+147,a food processor,encode the activity,False
+148,over a very long period of time,encode the activity,False
+149,used to be six bucks,encode the activity,False
+150,noise causes air pollution,encode the activity,False
+151,satan rejoiced with his birth,encode the activity,True
+152,it's far beyond me,encode the activity,False
+153,they told me that this was a topic,encode the activity,False
+154,do you go like home cooking,encode the activity,False
+155,i noticed something interesting last time,encode the activity,False
+156,fish chunks and dip it in the fondue,encode the activity,False
+157,i just kind of went through,encode the activity,False
+158,the guttural language from the ghetto stopped,encode the activity,False
+159,the way it works,encode the activity,False
+160,i'd like to see it be more of an amateur sport,encode the activity,False
+161,where is it going to be,encode the activity,False
+162,i'm getting pretty,encode the activity,False
+163,i've been following through on that,encode the activity,False
+164,sewing and quilting,encode the activity,False
+165,the word means it won't boil away easily nothing else,encode the activity,False
+166,we've gained an awful lot from the space program,encode the activity,False
+167,energy suppliers usually deal with this by conducting regular inspections and trimming,encode the activity,False
+168,people put them in,encode the activity,False
+169,so it was really too late to do much,encode the activity,False
+170,i haven't been to a baseball game in years,encode the activity,False
+171,that would be a really good thing to do,encode the activity,False
+172,i like to listen to piano music a whole lot,encode the activity,False
+173,i don't own my home,encode the activity,False
+174,that's the way i feel,encode the activity,False
+175,it am enjoying that side of it,encode the activity,False
+176,that's from the child's standpoint,encode the activity,False
+177,when we were in high school it was always fun,encode the activity,False
+178,pay and exhaustion and you know,encode the activity,False
+179,i work out of my home,encode the activity,False
+180,that's true i didn't think about that,encode the activity,False
+181,i'm different from that,encode the activity,False
+182,see how the family liked it,encode the activity,False
+183,we get out on the water occasionally,encode the activity,False
+184,that's what i was going to point out,encode the activity,False
+185,a good positive direction,encode the activity,False
+186,we put some papers on the floor,encode the activity,False
+187,no you don't have to put it down,encode the activity,False
+188,that's the closest thing,encode the activity,False
+189,i'm glad it's done,encode the activity,False
+190,take your sick leave,encode the activity,False
+191,it was the big one,encode the activity,False
+192,public transportation,encode the activity,False
+193,that's a science in itself,encode the activity,False
+194,to grow up and to decide what they want to do,encode the activity,False
+195,if you're ever looking for that,encode the activity,False
+196,cause they all grew up in new york city,encode the activity,False
+197,the high school i went to,encode the activity,False
+198,wait a minute,encode the activity,False
+199,draw your own conclusions,encode the activity,True
+200,quite a few movies are based off of that,encode the activity,False
+201,that is good that they're like that,encode the activity,False
+202,friday afternoon at five thirty,encode the activity,False
+203,so you know it keeps us pretty busy,encode the activity,False
+204,our point of view,encode the activity,False
+205,if i don't know the story line,encode the activity,False
+206,you can do so much with them,encode the activity,False
+207,my husband has a tool shed out back,encode the activity,False
+208,where another one won't,encode the activity,False
+209,an economic incentive for people to vote,encode the activity,False
+210,the ranks of asian riders are swelling too,encode the activity,False
+211,what happened to get us to this point,encode the activity,False
+212,i mean a large flat plate,encode the activity,False
+213,you got any more,encode the activity,False
+214,i think it would do something for it,encode the activity,False
+215,they're welcome to go some place else,encode the activity,False
+216,they didn't strip it so i got it back,encode the activity,False
+217,we sit around and eat popcorn,encode the activity,False
+218,we do a lot of things on the weekends together,encode the activity,False
+219,that would make me happy though,encode the activity,False
+220,if you've only got a token force there,encode the activity,False
+221,to upholster chairs,encode the activity,False
+222,it all starts to become similar,encode the activity,False
+223,i read a lot and then i know people,encode the activity,False
+224,don't let them see violence at home,encode the activity,False
+225,camping for you in a motor home,encode the activity,False
+226,that's how we got started,encode the activity,False
+227,that's the other bar that we went to that night,encode the activity,False
+228,on a working farm,encode the activity,False
+229,it's beautifully done,encode the activity,False
+230,since this time last year i've changed,encode the activity,False
+231,and then you sprinkle the cheese on top of that,encode the activity,False
+232,where do you have to do a whole bunch of work,encode the activity,False
+233,i'm not counting on it,encode the activity,False
+234,he doesn't really pay attention,encode the activity,False
+235,public broadcasting,encode the activity,False
+236,without the visual it's meaningless,encode the activity,False
+237,really kind of gone the rounds,encode the activity,False
+238,i take it she was an accountant,encode the activity,False
+239,i'm beginning to think it's not,encode the activity,False
+240,did you pull them,encode the activity,False
+241,you might even be able to get a job there,encode the activity,False
+242,usually busy fighting for survival,encode the activity,False
+243,and we play out here in the summertime,encode the activity,False
+244,i do not have much to compare it to,encode the activity,False
+245,my brother can do it,encode the activity,False
+246,i don't know if you have ever heard of it,encode the activity,False
+247,i have to make this one last as long as i can,encode the activity,False
+248,because you don't know,encode the activity,False
+249,a commercial project on hair conditioner,encode the activity,False
+250,i have some games,encode the activity,False
+251,click here to join freelancer,encode the activity,True
+252,contact points,encode the activity,False
+253,if i don't have a reel with a button on it,encode the activity,False
+254,if we can't get a handle on that,encode the activity,False
+255,i think a cup or two,encode the activity,False
+256,football is an exciting sport,encode the activity,False
+257,newer neighborhoods and development communities,encode the activity,False
+258,it was a great pleasure speaking with you,encode the activity,False
+259,i like that kind of stuff,encode the activity,False
+260,about a thousand bad checks,encode the activity,False
+261,things that are under state jurisdiction,encode the activity,False
+262,that was a great little car,encode the activity,False
+263,i had friends,encode the activity,False
+264,that's certainly true,encode the activity,False
+265,walking seems to be the best,encode the activity,False
+266,we can keep that out of our minds,encode the activity,False
+267,they are both remarried,encode the activity,False
+268,how do you like your tread mill,encode the activity,False
+269,assure the government that he was employed,encode the activity,False
+270,buy a sewing machine,encode the activity,False
+271,it's necessarily going to involve more taxes,encode the activity,False
+272,twelve men tried and true,encode the activity,False
+273,they're grown now,encode the activity,False
+274,the avocado should have a give to it as you hold it when it is ripe,encode the activity,False
+275,it really doesn't make any difference,encode the activity,False
+276,he went to vietnam one man and came back another,encode the activity,False
+277,it was worth the buck i guess,encode the activity,False
+278,they can pretty much get everybody there,encode the activity,False
+279,i don't think too many of them are anymore,encode the activity,False
+280,then we put our receipts in there,encode the activity,False
+281,android tv box,encode the activity,False
+282,no one can drive on ice,encode the activity,False
+283,i only saw the end of the first quarter,encode the activity,False
+284,so you enjoy camping,encode the activity,False
+285,fiction books that i really like,encode the activity,False
+286,i think it does help,encode the activity,False
+287,it looks like it would be,encode the activity,False
+288,that's what he grew up listening to,encode the activity,False
+289,the last time he came was in march,encode the activity,False
+290,it's all traditional cooking,encode the activity,False
+291,it's probably going to be a very old used one,encode the activity,False
+292,how do you feel about your game,encode the activity,False
+293,he didn't eat flies,encode the activity,False
+294,the tooth fairy forgot to come when roger's tooth fell out,encode the activity,False
+295,i don't have boys,encode the activity,False
+296,a record of the rap songs of the eighties,encode the activity,False
+297,golden retriever,encode the activity,False
+298,i could go along with that,encode the activity,False
+299,does it have to be a special color,encode the activity,False
+300,we don't have enough,encode the activity,False
+301,we've had lots of them in the past,encode the activity,False
+302,which i use as a reference and has been real handy,encode the activity,False
+303,absolutely nothing,encode the activity,False
+304,basically adults,encode the activity,False
+305,capital punishment,encode the activity,True
+306,does insurance pay for the body damage,encode the activity,False
+307,in the pity for them his loneliness was gone,encode the activity,False
+308,the museum hires musicians every evening,encode the activity,False
+309,i say that but yet i know too,encode the activity,False
+310,one of those generation novels,encode the activity,False
+311,did you buy any corduroy overalls,encode the activity,False
+312,i just flat didn't spend any money,encode the activity,False
+313,that is realistic for some people,encode the activity,False
+314,maybe once every quarter or so,encode the activity,False
+315,the news is a good way to keep up to date,encode the activity,False
+316,i don't get to watch,encode the activity,False
+317,but you don't know that,encode the activity,False
+318,through oklahoma city,encode the activity,False
+319,for your next vehicle do you want a truck,encode the activity,False
+320,i'm originally a texan,encode the activity,False
+321,he seemed to know what he was doing,encode the activity,False
+322,i 'll take it out,encode the activity,False
+323,it can project longrange goals for itself,encode the activity,False
+324,not that i like reading,encode the activity,False
+325,we have that here,encode the activity,False
+326,i am not even aware that i could have seen it,encode the activity,False
+327,they think it's kind of cool,encode the activity,False
+328,the victims' families and things,encode the activity,False
+329,do you hear the sleigh bells ringing,encode the activity,False
+330,and it was not a judge but a justice of the peace who made the decision,encode the activity,False
+331,i'm in the speech processing business,encode the activity,False
+332,a sharp tremor was followed by a jerky roll,encode the activity,False
+333,how to do things,encode the activity,False
+334,point blank in the face,encode the activity,False
+335,focal point,encode the activity,True
+336,in the houston area,encode the activity,False
+337,unfortunately we tend to make these equations,encode the activity,True
+338,a third shot doused the light,encode the activity,False
+339,do you know that i've never seen a monkey,encode the activity,False
+340,i'm originally from maine,encode the activity,False
+341,they would vote pro choice,encode the activity,False
+342,if they work at it a little bit,encode the activity,False
+343,i remember difficult times in school being behind on work,encode the activity,False
+344,buying of our fish,encode the activity,False
+345,pass me that joint bank account statement,encode the activity,False
+346,what are you making,encode the activity,False
+347,that has got to be blooming this time of year,encode the activity,False
+348,in that time frame,encode the activity,False
+349,getting pledge sheets for the boy scouts,encode the activity,False
+350,you can fake sex love explosions special effects horror,encode the activity,False
+351,it wasn't organized enough for me,encode the activity,False
+352,she thought for a few minutes,encode the activity,False
+353,i don't want stubs in my lawn,encode the activity,False
+354,although he's probably better than a lot of them,encode the activity,False
+355,lawmakers passed a measure last year,encode the activity,False
+356,sometimes it will skip,encode the activity,False
+357,we're real close,encode the activity,False
+358,she'll be two in july,encode the activity,False
+359,they did a lot of play work and stuff,encode the activity,False
+360,it seems like they would be able to,encode the activity,False
+361,our point of view,encode the activity,False
+362,rich purchased several signed lithographs,encode the activity,False
+363,i have three cats and a dog,encode the activity,False
+364,i don't make that much,encode the activity,False
+365,it's really hard to find something that works,encode the activity,False
+366,he had choices to make the counselor told him,encode the activity,True
+367,they enjoy it when i audition,encode the activity,False
+368,a girl and a boy,encode the activity,False
+369,never painted the outside,encode the activity,False
+370,they've got the full weight room,encode the activity,False
+371,for about two hundred dollars,encode the activity,False
+372,very well persuaded,encode the activity,False
+373,the best of android,encode the activity,False
+374,he recommends the honda to a lot of people,encode the activity,False
+375,maybe they based it on that mister mom movie,encode the activity,False
+376,we've gone for romanian food and lebanese food,encode the activity,False
+377,he has used a lot,encode the activity,False
+378,is there work to support this conclusion,encode the activity,True
+379,primitive tribes have an upbeat attitude,encode the activity,False
+380,he had occasionally sent her mother money,encode the activity,False
+381,because you own it,encode the activity,False
+382,the issue is that your employer is going under,encode the activity,False
+383,something a little extra,encode the activity,False
+384,kind of goes along with what you were saying,encode the activity,False
+385,the bomb development,encode the activity,False
+386,you're developing your imagination,encode the activity,False
+387,they could probably come in and say,encode the activity,False
+388,that was the one that's been really nice to have,encode the activity,False
+389,i look at homemaking as a job also,encode the activity,False
+390,i was drug tested,encode the activity,False
+391,they'd seen it earlier,encode the activity,False
+392,as soon as we get this house finished,encode the activity,False
+393,just didn't fit the car,encode the activity,False
+394,it's been a long time,encode the activity,False
+395,it's depressing too,encode the activity,False
+396,what are we doing,encode the activity,False
+397,i only weigh sixteen today,encode the activity,False
+398,it's just going to follow,encode the activity,False
+399,a controlled substance,encode the activity,False
+400,state land grant colleges,encode the activity,False
+401,a nicer desk than i could afford,encode the activity,False
+402,those musicians harmonize marvelously,encode the activity,False
+403,i'd like to see those,encode the activity,False
+404,it depends on the person,encode the activity,False
+405,when i lived out in the country,encode the activity,False
+406,what you need is a tougher punishment regime,encode the activity,False
+407,an adult male baboon's teeth are not suitable for eating shellfish,encode the activity,False
+408,that's very interesting,encode the activity,False
+409,twenty years or so,encode the activity,False
+410,i think that's something we might want,encode the activity,False
+411,i hadn't heard about that,encode the activity,False
+412,you know it was just in jest,encode the activity,False
+413,knowledge or insight into politics,encode the activity,False
+414,just light reading,encode the activity,False
+415,especially the ones that came out and said their piece,encode the activity,False
+416,i make that once in a while,encode the activity,False
+417,more choice more cccountability,encode the activity,True
+418,that is pretty unusual,encode the activity,False
+419,he shot a career low,encode the activity,False
+420,i heard this on a christian program,encode the activity,False
+421,einstein equation,encode the activity,False
+422,earning his money,encode the activity,False
+423,i know when i was working,encode the activity,False
+424,vision in the cave of evil,encode the activity,False
+425,besides its an invasion of personal privacy,encode the activity,False
+426,seven years in the pros,encode the activity,False
+427,and then the next one down is in the marines,encode the activity,False
+428,i think that is important too,encode the activity,False
+429,we try to go so often,encode the activity,False
+430,do you have your bag,encode the activity,False
+431,the second time you see it,encode the activity,False
+432,to some extent predispositions are shaped by exposure to group environments,encode the activity,False
+433,i'm kind of a car buff myself,encode the activity,False
+434,his wife didn't give a sign she'd heard,encode the activity,False
+435,you can gain too much weight,encode the activity,False
+436,he's in first grade now,encode the activity,False
+437,lived on a farm for sixty years,encode the activity,False
+438,it's very tedious if you don't have a whole group,encode the activity,False
+439,the measures already passed a senate committee,encode the activity,False

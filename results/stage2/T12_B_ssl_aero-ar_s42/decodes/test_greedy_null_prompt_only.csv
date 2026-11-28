@@ -1,0 +1,441 @@
+trial,reference,decoded,seen_in_train
+0,i don't live in a house,decode the above sentence,False
+1,was also kind of tough,decode the above sentence,False
+2,well i liked the seventies,decode the above sentence,False
+3,the drug dealers,decode the above sentence,False
+4,it's all ready quit playing,decode the above sentence,False
+5,that's probably one of the reasons,decode the above sentence,False
+6,he made a real big cake himself,decode the above sentence,False
+7,that's a nice car,decode the above sentence,False
+8,these are done with a flour tortilla,decode the above sentence,False
+9,nurses get so worn down,decode the above sentence,False
+10,you learn more about the characters and stuff,decode the above sentence,False
+11,i have never skied before,decode the above sentence,False
+12,fifty nine kilometers per gallon,decode the above sentence,False
+13,i kind of wish that they had a little league for the boys,decode the above sentence,False
+14,enjoyable to use,decode the above sentence,True
+15,to the price of what i buy,decode the above sentence,False
+16,you make such a choice,decode the above sentence,False
+17,they are lovely,decode the above sentence,False
+18,my son plays football,decode the above sentence,False
+19,big closet space,decode the above sentence,False
+20,pour in the red wine and bring to a boil,decode the above sentence,False
+21,i'm wearing shorts,decode the above sentence,False
+22,i don't know why,decode the above sentence,False
+23,i'll slice white grape,decode the above sentence,False
+24,that's the only way you can get to canada from here,decode the above sentence,False
+25,the decision to censor the articles,decode the above sentence,False
+26,i have to think about it some more now,decode the above sentence,False
+27,it'd be kind of fun,decode the above sentence,False
+28,do you know where it might have gone,decode the above sentence,False
+29,i don't know the details,decode the above sentence,False
+30,where did you get this cook book,decode the above sentence,False
+31,she's one of those that loves,decode the above sentence,False
+32,do you really not remember,decode the above sentence,False
+33,i don't like it cold,decode the above sentence,False
+34,i can't remember where,decode the above sentence,False
+35,you've got to find an even line,decode the above sentence,False
+36,recent legislation,decode the above sentence,False
+37,it all did look very efficient and shipshape,decode the above sentence,False
+38,i've had so many people,decode the above sentence,False
+39,the ranks of asian riders are swelling too,decode the above sentence,False
+40,it's a package deal,decode the above sentence,False
+41,you just call him direct,decode the above sentence,False
+42,even in my case,decode the above sentence,False
+43,i don't read as much as i would like to either,decode the above sentence,False
+44,question and answer period,decode the above sentence,False
+45,they are the detroit delegates,decode the above sentence,True
+46,and i don't know what's going to happen,decode the above sentence,False
+47,parents aren't parents any more,decode the above sentence,False
+48,i make a lot of my christmas presents,decode the above sentence,False
+49,blockade is one answer offered by experts,decode the above sentence,False
+50,two different parts of the country,decode the above sentence,False
+51,it's a telecommunications type of company,decode the above sentence,False
+52,so when you get in tight situations,decode the above sentence,False
+53,that's something i miss quite a bit,decode the above sentence,False
+54,i don't see much tv mostly when i'm in school,decode the above sentence,False
+55,i felt that was a little insensitive,decode the above sentence,False
+56,you've got to eat most of the time,decode the above sentence,False
+57,shaving cream is a popular item on halloween,decode the above sentence,False
+58,it's the original,decode the above sentence,False
+59,the experience,decode the above sentence,False
+60,we might as well,decode the above sentence,False
+61,it's second nature,decode the above sentence,False
+62,it's nice and small,decode the above sentence,False
+63,go to the zoo and see elephants and tigers and things like that,decode the above sentence,False
+64,what do you think are some current trends,decode the above sentence,False
+65,he helps by giving little pointers,decode the above sentence,False
+66,you get programming,decode the above sentence,False
+67,do you have some vacation time,decode the above sentence,False
+68,i am close to receiving my english degree,decode the above sentence,False
+69,you just like to sit down and watch it,decode the above sentence,False
+70,the mental capacity to raise them,decode the above sentence,False
+71,i typically am not a cat person,decode the above sentence,False
+72,if there starts to be a lot of violence,decode the above sentence,False
+73,he really likes it and i don't,decode the above sentence,False
+74,academic aptitude guarantees your diploma,decode the above sentence,False
+75,i call and find out,decode the above sentence,False
+76,part of it would probably work out,decode the above sentence,False
+77,everyone knows they're going to get it,decode the above sentence,False
+78,i don't know too much about it,decode the above sentence,False
+79,the cleaned version is given below,decode the above sentence,True
+80,so i think it's going to be a lot easier,decode the above sentence,False
+81,all the money,decode the above sentence,False
+82,just about any kind of music,decode the above sentence,False
+83,so you've got a lot of traffic noise real close,decode the above sentence,False
+84,these rich people started,decode the above sentence,False
+85,you can just say i'm sorry,decode the above sentence,False
+86,solving the variables in the equation,decode the above sentence,True
+87,summary points,decode the above sentence,True
+88,i mean lunch today was eighteen dollars,decode the above sentence,False
+89,those answers will be straightforward if you think them through carefully first,decode the above sentence,False
+90,if they're around anymore,decode the above sentence,False
+91,i think there is confusion,decode the above sentence,False
+92,you get a little taste of it and you say no,decode the above sentence,False
+93,was it six weeks old,decode the above sentence,False
+94,that's still not enough for a total,decode the above sentence,False
+95,my job tends to be very demanding,decode the above sentence,False
+96,if you drink a lot of caffeine you'll stay awake,decode the above sentence,False
+97,reports and papers and that sort of thing,decode the above sentence,False
+98,i think we have about thirteen months left on it,decode the above sentence,False
+99,that's kind of like what we'd like to do,decode the above sentence,False
+100,i kind of look at it this way,decode the above sentence,False
+101,well tell me this,decode the above sentence,False
+102,i heard the opposite,decode the above sentence,False
+103,i know they will,decode the above sentence,False
+104,when you found out who it was,decode the above sentence,False
+105,they don't have the ability to develop it,decode the above sentence,False
+106,clothing and gas,decode the above sentence,False
+107,she radiated warmth and good fellowship,decode the above sentence,False
+108,i enjoy them coming,decode the above sentence,False
+109,once every year or two,decode the above sentence,False
+110,you're with the home office now,decode the above sentence,False
+111,as any city grows up,decode the above sentence,False
+112,sometimes desperate measures can also turn into solid moves for the future,decode the above sentence,False
+113,it's really beautiful,decode the above sentence,False
+114,join us on twitter and facebook,decode the above sentence,False
+115,it's a pretty good size church,decode the above sentence,False
+116,it's like one second of recording,decode the above sentence,False
+117,you have to have a pretty good frame,decode the above sentence,False
+118,they say if you're not taller than this line,decode the above sentence,False
+119,do you have friends with older children,decode the above sentence,False
+120,it was something easy i could do,decode the above sentence,False
+121,it is pretty okay,decode the above sentence,False
+122,this morning it was twenty nine,decode the above sentence,False
+123,ralph prepared red snapper with fresh lemon sauce for dinner,decode the above sentence,False
+124,it's just tough,decode the above sentence,False
+125,but it's kind of hard,decode the above sentence,False
+126,which i thought was a real interesting question,decode the above sentence,False
+127,i don't have too much either,decode the above sentence,False
+128,don't collect unemployment,decode the above sentence,True
+129,the saw is broken so chop the wood instead,decode the above sentence,False
+130,one thing led to another,decode the above sentence,False
+131,i'll try that next week,decode the above sentence,False
+132,were thoroughbreds,decode the above sentence,False
+133,i really don't have any job benefits to speak of,decode the above sentence,False
+134,temperature swing in about four hours,decode the above sentence,False
+135,i think he barely makes it,decode the above sentence,False
+136,the best teachers and the best students,decode the above sentence,False
+137,we just keep track of it on paper,decode the above sentence,False
+138,sometimes they're not very open,decode the above sentence,False
+139,one is eight and one is eleven,decode the above sentence,False
+140,put a cramp in your viewing,decode the above sentence,False
+141,we like mexican food,decode the above sentence,False
+142,their self identity is stronger,decode the above sentence,False
+143,it really helps those people,decode the above sentence,False
+144,that is a sad situation,decode the above sentence,False
+145,started investigating,decode the above sentence,False
+146,it doesn't have an air conditioner,decode the above sentence,False
+147,a food processor,decode the above sentence,False
+148,over a very long period of time,decode the above sentence,False
+149,used to be six bucks,decode the above sentence,False
+150,noise causes air pollution,decode the above sentence,False
+151,satan rejoiced with his birth,decode the above sentence,True
+152,it's far beyond me,decode the above sentence,False
+153,they told me that this was a topic,decode the above sentence,False
+154,do you go like home cooking,decode the above sentence,False
+155,i noticed something interesting last time,decode the above sentence,False
+156,fish chunks and dip it in the fondue,decode the above sentence,False
+157,i just kind of went through,decode the above sentence,False
+158,the guttural language from the ghetto stopped,decode the above sentence,False
+159,the way it works,decode the above sentence,False
+160,i'd like to see it be more of an amateur sport,decode the above sentence,False
+161,where is it going to be,decode the above sentence,False
+162,i'm getting pretty,decode the above sentence,False
+163,i've been following through on that,decode the above sentence,False
+164,sewing and quilting,decode the above sentence,False
+165,the word means it won't boil away easily nothing else,decode the above sentence,False
+166,we've gained an awful lot from the space program,decode the above sentence,False
+167,energy suppliers usually deal with this by conducting regular inspections and trimming,decode the above sentence,False
+168,people put them in,decode the above sentence,False
+169,so it was really too late to do much,decode the above sentence,False
+170,i haven't been to a baseball game in years,decode the above sentence,False
+171,that would be a really good thing to do,decode the above sentence,False
+172,i like to listen to piano music a whole lot,decode the above sentence,False
+173,i don't own my home,decode the above sentence,False
+174,that's the way i feel,decode the above sentence,False
+175,it am enjoying that side of it,decode the above sentence,False
+176,that's from the child's standpoint,decode the above sentence,False
+177,when we were in high school it was always fun,decode the above sentence,False
+178,pay and exhaustion and you know,decode the above sentence,False
+179,i work out of my home,decode the above sentence,False
+180,that's true i didn't think about that,decode the above sentence,False
+181,i'm different from that,decode the above sentence,False
+182,see how the family liked it,decode the above sentence,False
+183,we get out on the water occasionally,decode the above sentence,False
+184,that's what i was going to point out,decode the above sentence,False
+185,a good positive direction,decode the above sentence,False
+186,we put some papers on the floor,decode the above sentence,False
+187,no you don't have to put it down,decode the above sentence,False
+188,that's the closest thing,decode the above sentence,False
+189,i'm glad it's done,decode the above sentence,False
+190,take your sick leave,decode the above sentence,False
+191,it was the big one,decode the above sentence,False
+192,public transportation,decode the above sentence,False
+193,that's a science in itself,decode the above sentence,False
+194,to grow up and to decide what they want to do,decode the above sentence,False
+195,if you're ever looking for that,decode the above sentence,False
+196,cause they all grew up in new york city,decode the above sentence,False
+197,the high school i went to,decode the above sentence,False
+198,wait a minute,decode the above sentence,False
+199,draw your own conclusions,decode the above sentence,True
+200,quite a few movies are based off of that,decode the above sentence,False
+201,that is good that they're like that,decode the above sentence,False
+202,friday afternoon at five thirty,decode the above sentence,False
+203,so you know it keeps us pretty busy,decode the above sentence,False
+204,our point of view,decode the above sentence,False
+205,if i don't know the story line,decode the above sentence,False
+206,you can do so much with them,decode the above sentence,False
+207,my husband has a tool shed out back,decode the above sentence,False
+208,where another one won't,decode the above sentence,False
+209,an economic incentive for people to vote,decode the above sentence,False
+210,the ranks of asian riders are swelling too,decode the above sentence,False
+211,what happened to get us to this point,decode the above sentence,False
+212,i mean a large flat plate,decode the above sentence,False
+213,you got any more,decode the above sentence,False
+214,i think it would do something for it,decode the above sentence,False
+215,they're welcome to go some place else,decode the above sentence,False
+216,they didn't strip it so i got it back,decode the above sentence,False
+217,we sit around and eat popcorn,decode the above sentence,False
+218,we do a lot of things on the weekends together,decode the above sentence,False
+219,that would make me happy though,decode the above sentence,False
+220,if you've only got a token force there,decode the above sentence,False
+221,to upholster chairs,decode the above sentence,False
+222,it all starts to become similar,decode the above sentence,False
+223,i read a lot and then i know people,decode the above sentence,False
+224,don't let them see violence at home,decode the above sentence,False
+225,camping for you in a motor home,decode the above sentence,False
+226,that's how we got started,decode the above sentence,False
+227,that's the other bar that we went to that night,decode the above sentence,False
+228,on a working farm,decode the above sentence,False
+229,it's beautifully done,decode the above sentence,False
+230,since this time last year i've changed,decode the above sentence,False
+231,and then you sprinkle the cheese on top of that,decode the above sentence,False
+232,where do you have to do a whole bunch of work,decode the above sentence,False
+233,i'm not counting on it,decode the above sentence,False
+234,he doesn't really pay attention,decode the above sentence,False
+235,public broadcasting,decode the above sentence,False
+236,without the visual it's meaningless,decode the above sentence,False
+237,really kind of gone the rounds,decode the above sentence,False
+238,i take it she was an accountant,decode the above sentence,False
+239,i'm beginning to think it's not,decode the above sentence,False
+240,did you pull them,decode the above sentence,False
+241,you might even be able to get a job there,decode the above sentence,False
+242,usually busy fighting for survival,decode the above sentence,False
+243,and we play out here in the summertime,decode the above sentence,False
+244,i do not have much to compare it to,decode the above sentence,False
+245,my brother can do it,decode the above sentence,False
+246,i don't know if you have ever heard of it,decode the above sentence,False
+247,i have to make this one last as long as i can,decode the above sentence,False
+248,because you don't know,decode the above sentence,False
+249,a commercial project on hair conditioner,decode the above sentence,False
+250,i have some games,decode the above sentence,False
+251,click here to join freelancer,decode the above sentence,True
+252,contact points,decode the above sentence,False
+253,if i don't have a reel with a button on it,decode the above sentence,False
+254,if we can't get a handle on that,decode the above sentence,False
+255,i think a cup or two,decode the above sentence,False
+256,football is an exciting sport,decode the above sentence,False
+257,newer neighborhoods and development communities,decode the above sentence,False
+258,it was a great pleasure speaking with you,decode the above sentence,False
+259,i like that kind of stuff,decode the above sentence,False
+260,about a thousand bad checks,decode the above sentence,False
+261,things that are under state jurisdiction,decode the above sentence,False
+262,that was a great little car,decode the above sentence,False
+263,i had friends,decode the above sentence,False
+264,that's certainly true,decode the above sentence,False
+265,walking seems to be the best,decode the above sentence,False
+266,we can keep that out of our minds,decode the above sentence,False
+267,they are both remarried,decode the above sentence,False
+268,how do you like your tread mill,decode the above sentence,False
+269,assure the government that he was employed,decode the above sentence,False
+270,buy a sewing machine,decode the above sentence,False
+271,it's necessarily going to involve more taxes,decode the above sentence,False
+272,twelve men tried and true,decode the above sentence,False
+273,they're grown now,decode the above sentence,False
+274,the avocado should have a give to it as you hold it when it is ripe,decode the above sentence,False
+275,it really doesn't make any difference,decode the above sentence,False
+276,he went to vietnam one man and came back another,decode the above sentence,False
+277,it was worth the buck i guess,decode the above sentence,False
+278,they can pretty much get everybody there,decode the above sentence,False
+279,i don't think too many of them are anymore,decode the above sentence,False
+280,then we put our receipts in there,decode the above sentence,False
+281,android tv box,decode the above sentence,False
+282,no one can drive on ice,decode the above sentence,False
+283,i only saw the end of the first quarter,decode the above sentence,False
+284,so you enjoy camping,decode the above sentence,False
+285,fiction books that i really like,decode the above sentence,False
+286,i think it does help,decode the above sentence,False
+287,it looks like it would be,decode the above sentence,False
+288,that's what he grew up listening to,decode the above sentence,False
+289,the last time he came was in march,decode the above sentence,False
+290,it's all traditional cooking,decode the above sentence,False
+291,it's probably going to be a very old used one,decode the above sentence,False
+292,how do you feel about your game,decode the above sentence,False
+293,he didn't eat flies,decode the above sentence,False
+294,the tooth fairy forgot to come when roger's tooth fell out,decode the above sentence,False
+295,i don't have boys,decode the above sentence,False
+296,a record of the rap songs of the eighties,decode the above sentence,False
+297,golden retriever,decode the above sentence,False
+298,i could go along with that,decode the above sentence,False
+299,does it have to be a special color,decode the above sentence,False
+300,we don't have enough,decode the above sentence,False
+301,we've had lots of them in the past,decode the above sentence,False
+302,which i use as a reference and has been real handy,decode the above sentence,False
+303,absolutely nothing,decode the above sentence,False
+304,basically adults,decode the above sentence,False
+305,capital punishment,decode the above sentence,True
+306,does insurance pay for the body damage,decode the above sentence,False
+307,in the pity for them his loneliness was gone,decode the above sentence,False
+308,the museum hires musicians every evening,decode the above sentence,False
+309,i say that but yet i know too,decode the above sentence,False
+310,one of those generation novels,decode the above sentence,False
+311,did you buy any corduroy overalls,decode the above sentence,False
+312,i just flat didn't spend any money,decode the above sentence,False
+313,that is realistic for some people,decode the above sentence,False
+314,maybe once every quarter or so,decode the above sentence,False
+315,the news is a good way to keep up to date,decode the above sentence,False
+316,i don't get to watch,decode the above sentence,False
+317,but you don't know that,decode the above sentence,False
+318,through oklahoma city,decode the above sentence,False
+319,for your next vehicle do you want a truck,decode the above sentence,False
+320,i'm originally a texan,decode the above sentence,False
+321,he seemed to know what he was doing,decode the above sentence,False
+322,i 'll take it out,decode the above sentence,False
+323,it can project longrange goals for itself,decode the above sentence,False
+324,not that i like reading,decode the above sentence,False
+325,we have that here,decode the above sentence,False
+326,i am not even aware that i could have seen it,decode the above sentence,False
+327,they think it's kind of cool,decode the above sentence,False
+328,the victims' families and things,decode the above sentence,False
+329,do you hear the sleigh bells ringing,decode the above sentence,False
+330,and it was not a judge but a justice of the peace who made the decision,decode the above sentence,False
+331,i'm in the speech processing business,decode the above sentence,False
+332,a sharp tremor was followed by a jerky roll,decode the above sentence,False
+333,how to do things,decode the above sentence,False
+334,point blank in the face,decode the above sentence,False
+335,focal point,decode the above sentence,True
+336,in the houston area,decode the above sentence,False
+337,unfortunately we tend to make these equations,decode the above sentence,True
+338,a third shot doused the light,decode the above sentence,False
+339,do you know that i've never seen a monkey,decode the above sentence,False
+340,i'm originally from maine,decode the above sentence,False
+341,they would vote pro choice,decode the above sentence,False
+342,if they work at it a little bit,decode the above sentence,False
+343,i remember difficult times in school being behind on work,decode the above sentence,False
+344,buying of our fish,decode the above sentence,False
+345,pass me that joint bank account statement,decode the above sentence,False
+346,what are you making,decode the above sentence,False
+347,that has got to be blooming this time of year,decode the above sentence,False
+348,in that time frame,decode the above sentence,False
+349,getting pledge sheets for the boy scouts,decode the above sentence,False
+350,you can fake sex love explosions special effects horror,decode the above sentence,False
+351,it wasn't organized enough for me,decode the above sentence,False
+352,she thought for a few minutes,decode the above sentence,False
+353,i don't want stubs in my lawn,decode the above sentence,False
+354,although he's probably better than a lot of them,decode the above sentence,False
+355,lawmakers passed a measure last year,decode the above sentence,False
+356,sometimes it will skip,decode the above sentence,False
+357,we're real close,decode the above sentence,False
+358,she'll be two in july,decode the above sentence,False
+359,they did a lot of play work and stuff,decode the above sentence,False
+360,it seems like they would be able to,decode the above sentence,False
+361,our point of view,decode the above sentence,False
+362,rich purchased several signed lithographs,decode the above sentence,False
+363,i have three cats and a dog,decode the above sentence,False
+364,i don't make that much,decode the above sentence,False
+365,it's really hard to find something that works,decode the above sentence,False
+366,he had choices to make the counselor told him,decode the above sentence,True
+367,they enjoy it when i audition,decode the above sentence,False
+368,a girl and a boy,decode the above sentence,False
+369,never painted the outside,decode the above sentence,False
+370,they've got the full weight room,decode the above sentence,False
+371,for about two hundred dollars,decode the above sentence,False
+372,very well persuaded,decode the above sentence,False
+373,the best of android,decode the above sentence,False
+374,he recommends the honda to a lot of people,decode the above sentence,False
+375,maybe they based it on that mister mom movie,decode the above sentence,False
+376,we've gone for romanian food and lebanese food,decode the above sentence,False
+377,he has used a lot,decode the above sentence,False
+378,is there work to support this conclusion,decode the above sentence,True
+379,primitive tribes have an upbeat attitude,decode the above sentence,False
+380,he had occasionally sent her mother money,decode the above sentence,False
+381,because you own it,decode the above sentence,False
+382,the issue is that your employer is going under,decode the above sentence,False
+383,something a little extra,decode the above sentence,False
+384,kind of goes along with what you were saying,decode the above sentence,False
+385,the bomb development,decode the above sentence,False
+386,you're developing your imagination,decode the above sentence,False
+387,they could probably come in and say,decode the above sentence,False
+388,that was the one that's been really nice to have,decode the above sentence,False
+389,i look at homemaking as a job also,decode the above sentence,False
+390,i was drug tested,decode the above sentence,False
+391,they'd seen it earlier,decode the above sentence,False
+392,as soon as we get this house finished,decode the above sentence,False
+393,just didn't fit the car,decode the above sentence,False
+394,it's been a long time,decode the above sentence,False
+395,it's depressing too,decode the above sentence,False
+396,what are we doing,decode the above sentence,False
+397,i only weigh sixteen today,decode the above sentence,False
+398,it's just going to follow,decode the above sentence,False
+399,a controlled substance,decode the above sentence,False
+400,state land grant colleges,decode the above sentence,False
+401,a nicer desk than i could afford,decode the above sentence,False
+402,those musicians harmonize marvelously,decode the above sentence,False
+403,i'd like to see those,decode the above sentence,False
+404,it depends on the person,decode the above sentence,False
+405,when i lived out in the country,decode the above sentence,False
+406,what you need is a tougher punishment regime,decode the above sentence,False
+407,an adult male baboon's teeth are not suitable for eating shellfish,decode the above sentence,False
+408,that's very interesting,decode the above sentence,False
+409,twenty years or so,decode the above sentence,False
+410,i think that's something we might want,decode the above sentence,False
+411,i hadn't heard about that,decode the above sentence,False
+412,you know it was just in jest,decode the above sentence,False
+413,knowledge or insight into politics,decode the above sentence,False
+414,just light reading,decode the above sentence,False
+415,especially the ones that came out and said their piece,decode the above sentence,False
+416,i make that once in a while,decode the above sentence,False
+417,more choice more cccountability,decode the above sentence,True
+418,that is pretty unusual,decode the above sentence,False
+419,he shot a career low,decode the above sentence,False
+420,i heard this on a christian program,decode the above sentence,False
+421,einstein equation,decode the above sentence,False
+422,earning his money,decode the above sentence,False
+423,i know when i was working,decode the above sentence,False
+424,vision in the cave of evil,decode the above sentence,False
+425,besides its an invasion of personal privacy,decode the above sentence,False
+426,seven years in the pros,decode the above sentence,False
+427,and then the next one down is in the marines,decode the above sentence,False
+428,i think that is important too,decode the above sentence,False
+429,we try to go so often,decode the above sentence,False
+430,do you have your bag,decode the above sentence,False
+431,the second time you see it,decode the above sentence,False
+432,to some extent predispositions are shaped by exposure to group environments,decode the above sentence,False
+433,i'm kind of a car buff myself,decode the above sentence,False
+434,his wife didn't give a sign she'd heard,decode the above sentence,False
+435,you can gain too much weight,decode the above sentence,False
+436,he's in first grade now,decode the above sentence,False
+437,lived on a farm for sixty years,decode the above sentence,False
+438,it's very tedious if you don't have a whole group,decode the above sentence,False
+439,the measures already passed a senate committee,decode the above sentence,False

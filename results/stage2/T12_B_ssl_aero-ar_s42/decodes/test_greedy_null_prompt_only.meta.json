@@ -1,0 +1,13 @@
+{
+ "model": "stage2 T12_B_ssl_aero-ar_s42",
+ "arm": "B",
+ "seed": 42,
+ "split": "willett_2023_text:test",
+ "decoding": "greedy",
+ "condition": "null_prompt_only",
+ "init": "/content/BIT-Experiments/checkpoints/ssl_human/BEST_core",
+ "checkpoint": "/content/BIT-Experiments/checkpoints/stage2/T12_B_ssl_aero-ar_s42/BEST",
+ "label_fraction": 1.0,
+ "llm": "aero-1-audio",
+ "prompt": "<|neural_activity|>#<|/neural_activity|> decode the above neural activity into an English sentence:"
+}

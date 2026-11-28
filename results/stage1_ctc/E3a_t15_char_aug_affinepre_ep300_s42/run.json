@@ -1,0 +1,58 @@
+{
+ "dataset": "brandman_2024_text",
+ "dataset_idx": 0,
+ "num_days": 45,
+ "n": {
+  "train": 8072,
+  "val": 713,
+  "test": 713
+ },
+ "init": "/mnt/bigd/bit-e2e/checkpoints/ssl_human/BEST_core",
+ "init_report": {
+  "loaded": 115,
+  "skipped_shape": [],
+  "missing": [
+   "embedder.read_in.embed_dict.0.0.bias",
+   "embedder.read_in.embed_dict.0.0.weight",
+   "embedder.read_in.embed_dict.0.1.bias",
+   "embedder.read_in.embed_dict.0.1.weight",
+   "embedder.read_in.embed_dict.0.2.bias",
+   "embedder.read_in.embed_dict.0.2.weight",
+   "embedder.read_in.embed_dict.1.0.bias",
+   "embedder.read_in.embed_dict.1.0.weight",
+   "embedder.read_in.embed_dict.1.1.bias",
+   "embedder.read_in.embed_dict.1.1.weight",
+   "embedder.read_in.embed_dict.1.2.bias",
+   "embedder.read_in.embed_dict.1.2.weight"
+  ],
+  "unexpected": []
+ },
+ "tokenizer": {
+  "kind": "char",
+  "vocab_size": 28
+ },
+ "encoder_augment": {
+  "preset": "b2t_default",
+  "white_noise_sd": 0.6,
+  "constant_offset_sd": 0.15,
+  "time_mask_spans": 2,
+  "time_mask_max_bins": 15,
+  "channel_dropout": 0.1
+ },
+ "day_adapter": {
+  "preset": "affine_pre",
+  "kind": "affine",
+  "location": "pre_readin",
+  "num_days": 45,
+  "dim": 512,
+  "l2_identity": 0.001,
+  "params": 11819520
+ },
+ "epochs": 300,
+ "batch_size": 16,
+ "lr": 0.0005,
+ "weight_decay": 1e-05,
+ "seed": 42,
+ "device": "cuda",
+ "bf16": true
+}

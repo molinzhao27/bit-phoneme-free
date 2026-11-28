@@ -1,0 +1,79 @@
+{
+ "name": "T12_B_ssl_aero-diff_s42",
+ "arm": "B",
+ "seed": 42,
+ "llm": "aero-1-audio-diffusion-fast-syncfree",
+ "checkpoint": "/content/BIT-Experiments/checkpoints/stage2/T12_B_ssl_aero-diff_s42/BEST",
+ "results": {
+  "val_greedy_real": {
+   "wer": 0.31952017448200654,
+   "n": 440,
+   "exact": 0.18409090909090908,
+   "wer_seen": 0.3333333333333333,
+   "n_seen": 10,
+   "wer_unseen": 0.3192279138827023,
+   "n_unseen": 430
+  },
+  "val_nucleus_real": {
+   "wer": 0.3322428207924391,
+   "n": 440,
+   "exact": 0.17045454545454544,
+   "wer_seen": 0.3684210526315789,
+   "n_seen": 10,
+   "wer_unseen": 0.3314773570898292,
+   "n_unseen": 430
+  },
+  "test_greedy_real": {
+   "wer": 0.30965391621129323,
+   "n": 440,
+   "exact": 0.20909090909090908,
+   "wer_seen": 0.4714285714285714,
+   "n_seen": 15,
+   "wer_unseen": 0.30542056074766355,
+   "n_unseen": 425
+  },
+  "test_nucleus_real": {
+   "wer": 0.31693989071038253,
+   "n": 440,
+   "exact": 0.20227272727272727,
+   "wer_seen": 0.4857142857142857,
+   "n_seen": 15,
+   "wer_unseen": 0.3125233644859813,
+   "n_unseen": 425
+  },
+  "test_greedy_null_shuffled": {
+   "wer": 1.1861566484517305,
+   "n": 440,
+   "exact": 0.0,
+   "wer_seen": 1.6285714285714286,
+   "n_seen": 15,
+   "wer_unseen": 1.1745794392523365,
+   "n_unseen": 425
+  },
+  "test_greedy_null_noise": {
+   "wer": 1.128233151183971,
+   "n": 440,
+   "exact": 0.0,
+   "wer_seen": 1.3285714285714285,
+   "n_seen": 15,
+   "wer_unseen": 1.1229906542056074,
+   "n_unseen": 425
+  },
+  "test_greedy_null_prompt_only": {
+   "wer": 0.9806921675774135,
+   "n": 440,
+   "exact": 0.0,
+   "wer_seen": 1.0,
+   "n_seen": 15,
+   "wer_unseen": 0.9801869158878505,
+   "n_unseen": 425
+  }
+ },
+ "slim": {
+  "slim_tensors": 540,
+  "slim_mb": 86.5,
+  "removed": []
+ },
+ "minutes": 363.15,
+ "max_mem_gb": 20.12
+}
