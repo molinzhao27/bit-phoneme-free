@@ -37,6 +37,13 @@ day_adapter:
     location: pre_readin
     scale_mode: channel
     l2_identity: 1.0e-4
+  ortho_pre_4x128:             # anatomical 4xSO(128) block-diagonal (TX+SBP paired per array) for T15 512-d (4x fewer params)
+    kind: orthogonal_block
+    location: pre_readin
+    num_blocks: 4
+    wire_paired: true
+    scale_mode: channel
+    l2_identity: 1.0e-4
   affine_pre:                  # E2b B2T baseline: per-day Linear(C, C) initialized at I + L2-to-I
     kind: affine
     location: pre_readin

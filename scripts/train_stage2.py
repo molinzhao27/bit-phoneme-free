@@ -77,6 +77,8 @@ def load_dataset(config, fraction: float, seed: int, limit: int | None):
         module = __import__(dataset_registry[dataset_name], fromlist=["load_data"])
         ds = module.load_data(**data_config.dataset)
     ds.pop("holdout", None)  # no labels; never used
+    all_days = [int(r.get("day_idx", -1)) for s in ("train", "val", "test") if s in ds for r in ds[s]]
+    config["_n_days_full"] = max(all_days) + 1 if max(all_days, default=-1) >= 0 else 1
     if limit:
         ds = {k: v[:limit] for k, v in ds.items()}
     tokenizer = AutoTokenizer.from_pretrained(data_config.tokenizer_path, add_bos_token=False, add_eos_token=False)
@@ -132,6 +134,8 @@ def main() -> int:
                     help="save trainable weights + optimizer only (~240 MB vs 8.5 GB full LLM dump) for BEST/LAST")
     ap.add_argument("--resume", action="store_true", default=argparse.SUPPRESS,
                     help="resume training from <checkpoint-dir>/<name>/LAST if present (implies deferred trainer)")
+    ap.add_argument("--val-only", action="store_true", default=argparse.SUPPRESS,
+                    help="evaluate only on BIT-val at end of training (keep BIT-test strictly untouched during exploration)")
     args = ap.parse_args()
     if args.selective_ar_head and args.runtime != "optimized":
         ap.error("--selective-ar-head needs --runtime optimized; validate on the training GPU before a long run")
@@ -150,6 +154,7 @@ def main() -> int:
     save_last_every_eval = getattr(args, "save_last_every_eval", False)
     slim_checkpoints = getattr(args, "slim_checkpoints", False)
     resume = getattr(args, "resume", False)
+    val_only = getattr(args, "val_only", False)
     t0 = time.time()
     out = out_root / args.name
     run_ckpt = ckpt_root / args.name
@@ -162,7 +167,8 @@ def main() -> int:
         print(f"[stage2] {args.name}: summary.json already exists at {out / 'summary.json'}; skipping.", flush=True)
         return 0
     exists = (run_ckpt.is_dir() and any(run_ckpt.iterdir())) or (out / "summary.json").exists()
-    if exists and not args.eval_only and not args.no_train and not can_resume:
+    stale_unstarted = resume and not (out / "summary.json").exists() and not (run_ckpt / "BEST").exists() and not has_resumable_last
+    if exists and not args.eval_only and not args.no_train and not can_resume and not stale_unstarted:
         # a finished run's BEST/slim.safetensors would be evaluated (and kept) instead of the new model
         ap.error(f"a run named {args.name!r} already exists ({run_ckpt} / {out}): remove both or pick a new --name")
     out.mkdir(parents=True, exist_ok=True)
@@ -204,6 +210,11 @@ def main() -> int:
     llm = args.llm or "aero-1-audio"
     init = None if args.init == "none" else Path(args.init if Path(args.init).is_absolute() else ROOT / args.init)
     dataset, tokenizer = load_dataset(config, args.label_fraction, args.seed, args.limit)
+    if "_n_days_full" in config:
+        n_days = int(config.pop("_n_days_full"))
+    else:
+        all_days = [int(r.get("day_idx", -1)) for s in ("train", "val", "test") if s in dataset for r in dataset[s]]
+        n_days = max(all_days) + 1 if max(all_days, default=-1) >= 0 else 1
     smoothing = getattr(args, "temporal_smoothing", None)
     if smoothing:  # the input of every split, before the encoder (and before the Trainer sees the data)
         from bit_experiments import temporal_smoothing
@@ -235,8 +246,6 @@ def main() -> int:
         else:
             aux_ctc_tok = subword_ctc.build_tokenizer(ctc_cfg["tokenizer"], vocab_size=ctc_cfg["vocab_size"],
                                                       train_sentences=train_sentences)
-    all_days = [int(r.get("day_idx", -1)) for s in ("train", "val", "test") for r in dataset[s]]
-    n_days = max(all_days) + 1 if max(all_days, default=-1) >= 0 else 1
     log = open(out / "log.jsonl", "a")
 
     class Stage2Trainer(Trainer):
@@ -258,19 +267,28 @@ def main() -> int:
                 d_rep = day_adapter.install_day_adapter(
                     self.model, day_adapt, num_days=n_days, dataset_idx=int(DATASET_TO_IDX[dataset_name])
                 )
+                d_rep["loaded_from_init"] = False
                 init_da = (init / "day_adapter.bin") if (init is not None and not args.eval_only) else None
                 if init_da is not None and init_da.exists():
                     ad = day_adapter.find_day_adapter(self.model)
                     st = torch.load(init_da, map_location="cpu", weights_only=True)
-                    if ad is not None and all(k in st and st[k].shape == v.shape for k, v in ad.state_dict().items()):
-                        ad.load_state_dict(st)
-                        d_rep["loaded_from_init"] = True
+                    if ad is None:
+                        raise RuntimeError(f"{init_da}: day_adapter installed=None after install_day_adapter")
+                    own = ad.state_dict()
+                    if set(st.keys()) != set(own.keys()) or any(st[k].shape != own[k].shape for k in own):
+                        raise RuntimeError(
+                            f"{init_da}: day_adapter state mismatch: got { {k: tuple(v.shape) for k, v in st.items()} }, "
+                            f"expected { {k: tuple(v.shape) for k, v in own.items()} }"
+                        )
+                    ad.load_state_dict(st, strict=True)
+                    d_rep["loaded_from_init"] = True
                 self.init_report["day_adapter"] = d_rep
             if aux_ctc_preset and not args.eval_only:
                 from bit_experiments import subword_ctc
 
+                init_ctc_head = (init / "ctc_head.bin") if init is not None else None
                 self.init_report["aux_ctc"] = subword_ctc.install_aux_ctc_with_llm_tokenizer(
-                    self.model, aux_ctc_preset, aux_ctc_tok, tokenizer
+                    self.model, aux_ctc_preset, aux_ctc_tok, tokenizer, init_head_path=init_ctc_head
                 )
             if args.ablation:  # after the init is loaded, before the optimizer is built (it sees the new projector)
                 from bit_experiments import neural_ablations
@@ -383,7 +401,9 @@ def main() -> int:
     print(json.dumps({"init": run["init_report"].get("init"), "n": run["n"],
                       "encoder_loaded": run["init_report"].get("encoder", {}).get("loaded"),
                       "read_in_loaded": run["init_report"].get("read_in_loaded"),
-                      "projector_loaded": "projector" in run["init_report"]}), flush=True)
+                      "projector_loaded": "projector" in run["init_report"],
+                      "day_adapter_loaded": run["init_report"].get("day_adapter", {}).get("loaded_from_init"),
+                      "aux_ctc_head_loaded": run["init_report"].get("aux_ctc", {}).get("head_loaded_from_init")}), flush=True)
 
     ckpt = Path(args.eval_only) if args.eval_only else Path(config.dirs.checkpoint_dir) / args.name / "BEST"
     if not args.eval_only and not args.no_train:
@@ -398,11 +418,13 @@ def main() -> int:
     device = trainer.accelerator.device
 
     summary = {"name": args.name, "arm": args.arm, "seed": args.seed, "llm": llm, "checkpoint": str(ckpt),
-               "results": {}}
-    has_prompt = bool((np.asarray(dataset["test"][0]["labels"]) == -100).any())  # "#" alone: nothing to condition on
-    jobs = [(s, d, "real") for s in ("val", "test") for d in stage2.DECODINGS]
-    jobs += [("test", d, c) for d in args.null_decodings for c in stage2.CONDITIONS[1:]
-             if has_prompt or c != "null_prompt_only"]
+               "val_only": bool(val_only), "results": {}}
+    eval_splits = ("val",) if val_only else ("val", "test")
+    has_prompt = bool((np.asarray(dataset["val"][0]["labels"]) == -100).any())  # "#" alone: nothing to condition on
+    jobs = [(s, d, "real") for s in eval_splits for d in stage2.DECODINGS]
+    if not val_only:
+        jobs += [("test", d, c) for d in args.null_decodings for c in stage2.CONDITIONS[1:]
+                 if has_prompt or c != "null_prompt_only"]
     for split, decoding, condition in jobs:
         hyps = stage2.generate(model, splits[split], collate, tokenizer, decoding, condition, seed=args.seed,
                                device=device)

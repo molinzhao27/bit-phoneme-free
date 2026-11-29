@@ -182,3 +182,131 @@ def test_clean_encoder_state_dict_unwraps_wrappers():
     assert set(cleaned.keys()) == ref_keys
     # Verify clean state dict loads strictly into a stock NDT encoder
     ndt_ref.encoder.load_state_dict(cleaned, strict=True)
+
+
+def test_block_diagonal_orthogonal_adapter_4x128_wire_pairing_and_orthogonality():
+    ad = day_adapter.BlockDiagonalOrthogonalDayAdapter(
+        num_days=4, dim=16, num_blocks=4, wire_paired=True, scale_mode="channel", l2_identity=1e-3,
+    )
+    x = torch.randn(3, 6, 16)
+    days = torch.tensor([0, 2, 99])
+    # Identity at init
+    assert torch.allclose(ad(x, day_idx=days), x, atol=1e-6)
+    assert float(ad.reg_loss().item()) == 0.0
+
+    # Verify wire pairing: block 0 pairs channels [0,1] (TX) with [8,9] (SBP)
+    assert ad.perm[:4].tolist() == [0, 1, 8, 9]
+    assert ad.perm[4:8].tolist() == [2, 3, 10, 11]
+
+    with torch.no_grad():
+        ad.skew_raw.normal_(0, 0.3)
+    rots = ad.rotation_matrices(torch.arange(4))
+    assert rots.shape == (4, 4, 4, 4)
+    eye = torch.eye(4).view(1, 1, 4, 4).expand(4, 4, -1, -1)
+    assert torch.allclose(rots @ rots.transpose(-1, -2), eye, atol=1e-5)
+    assert torch.allclose(torch.det(rots), torch.ones(4, 4), atol=1e-5)
+
+    y = ad(x, day_idx=days)
+    # Block-wise norms preserved (no cross-array mixing), unseen day 99 unchanged
+    assert torch.allclose(y[:2].norm(dim=-1), x[:2].norm(dim=-1), atol=1e-5)
+    assert torch.equal(y[2], x[2])
+    # Verify zero cross-array leakage: perturbing block 1 inputs cannot affect block 0 outputs
+    x_mod = x.clone()
+    x_mod[:, :, [2, 3, 10, 11]] += 5.0
+    y_mod = ad(x_mod, day_idx=days)
+    assert torch.allclose(y_mod[:, :, [0, 1, 8, 9]], y[:, :, [0, 1, 8, 9]], atol=1e-6)
+    (y.sum() + ad.reg_loss()).backward()
+    assert ad.skew_raw.grad is not None and ad.skew_raw.grad[0].abs().sum() > 0
+
+
+def test_stage2_day_adapter_preserves_forward_signature_and_scales_losses(tmp_path: Path):
+    import inspect
+    import types
+    from bit_experiments import stage1, stage2
+    from utils.eval_phoneme import get_model_inputs
+
+    cfg = stage1.bit_sentence_config("willett_2023_text")
+    ndt, _ = stage1.build_encoder(cfg, None)
+
+    class _FakeStage2(torch.nn.Module):
+        def __init__(self, ndt_mod):
+            super().__init__()
+            self.neural_encoder = ndt_mod
+            self.llm = torch.nn.Linear(4, 4)
+            for p in self.llm.parameters():
+                p.requires_grad_(False)
+
+        def prepare_neural_embeds(self, spikes, spikes_mask, spikes_timestamp, dataset_name=None, day_idx=None):
+            h, m, *_ = self.neural_encoder.encoder(spikes, spikes_mask, spikes_timestamp, dataset_name, force_mask=False)
+            return h, m
+
+        def forward(self, input_ids, attention_mask, input_split, spikes, spikes_mask, spikes_timestamp,
+                    spikes_lengths, targets=None, dataset_name=None, day_idx=None):
+            h, m = self.prepare_neural_embeds(spikes, spikes_mask, spikes_timestamp, dataset_name, day_idx)
+            # Simulate batch-summed main loss with n_examples=50
+            loss = (h.sum() * 0.0) + 10.0
+            return types.SimpleNamespace(loss=loss, n_examples=50)
+
+    class _FakeLLMTok:
+        def decode(self, ids, skip_special_tokens=True):
+            return "hello"
+
+    m = _FakeStage2(ndt)
+    m.neural_encoder.encoder.smooth_and_noise = PadMaskedSmoothing(m.neural_encoder.encoder.smooth_and_noise)
+    day_adapter.install_day_adapter(m, "ortho_pre", num_days=4, dataset_idx=1)
+
+    # 1. Even WITHOUT aux_ctc, inspect.signature and BIT's get_model_inputs must see all exact named args!
+    params = list(inspect.signature(m.forward).parameters.keys())
+    assert params == [
+        "input_ids", "attention_mask", "input_split", "spikes", "spikes_mask",
+        "spikes_timestamp", "spikes_lengths", "targets", "dataset_name", "day_idx",
+    ]
+    assert "day_idx" in get_model_inputs(m) and "input_ids" in get_model_inputs(m)
+
+    # 2. reg_loss must be scaled by out.n_examples (50x), not left at 1x
+    ad = day_adapter.find_day_adapter(m)
+    with torch.no_grad():
+        ad.skew_raw.fill_(0.2)
+        ad.shift.fill_(0.5)
+    m.train()
+    spikes = torch.randn(2, 20, 256)
+    smask = torch.ones(2, 20, dtype=torch.long)
+    ts = torch.arange(20).unsqueeze(0).expand(2, -1)
+    out = m(
+        input_ids=torch.zeros(2, 4, dtype=torch.long),
+        attention_mask=torch.ones(2, 4, dtype=torch.long),
+        input_split=torch.tensor([1, 1]),
+        spikes=spikes, spikes_mask=smask, spikes_timestamp=ts,
+        spikes_lengths=torch.tensor([20, 20]),
+        targets=torch.tensor([[1, 2], [1, 2]]),
+        dataset_name=torch.tensor([1, 1]),
+        day_idx=torch.tensor([0, 1]),
+    )
+    expected_reg = 50.0 * float(ad.reg_loss().item())
+    assert abs(float(out.loss.item()) - (10.0 + expected_reg)) < 1e-4
+
+    # 3. Pretrained ctc_head.bin loads into aux_ctc_head.proj and aux_ctc loss is scaled by n_examples
+    char_tok = subword_ctc.build_tokenizer("char")
+    head_ref = torch.nn.Sequential(torch.nn.LayerNorm(384), torch.nn.Linear(384, char_tok.vocab_size))
+    with torch.no_grad():
+        head_ref[1].bias.fill_(0.123)
+    head_file = tmp_path / "ctc_head.bin"
+    torch.save(head_ref.state_dict(), head_file)
+
+    ctc_rep = subword_ctc.install_aux_ctc_with_llm_tokenizer(
+        m, "char", char_tok, _FakeLLMTok(), init_head_path=head_file
+    )
+    assert ctc_rep["head_loaded_from_init"] is True
+    assert torch.allclose(m.aux_ctc_head.proj[1].bias, head_ref[1].bias)
+
+    # 4. slim_checkpoint saved WITH aux_ctc_head must load cleanly into an eval-only model WITHOUT aux_ctc_head!
+    ckpt_dir = tmp_path / "BEST"
+    ckpt_dir.mkdir()
+    stage2.save_slim_resume_state(m, ckpt_dir, epoch=1)
+    ndt2, _ = stage1.build_encoder(cfg, None)
+    m_eval = _FakeStage2(ndt2)
+    m_eval.neural_encoder.encoder.smooth_and_noise = PadMaskedSmoothing(m_eval.neural_encoder.encoder.smooth_and_noise)
+    day_adapter.install_day_adapter(m_eval, "ortho_pre", num_days=4, dataset_idx=1)
+    load_rep = stage2.load_model_state(m_eval, ckpt_dir)
+    assert load_rep["ignored_aux_ctc"] == 4
+    assert torch.allclose(day_adapter.find_day_adapter(m_eval).shift, ad.shift)
