@@ -45,6 +45,13 @@ day_adapter:
     wire_paired: true
     scale_mode: channel
     l2_identity: 1.0e-4
+  ortho_pre_joint_4x:          # local day banks, T15 4xSO(128) and T12 4xSO(64)
+    kind: orthogonal_block
+    location: pre_readin
+    num_blocks: 4
+    wire_paired: true
+    scale_mode: channel
+    l2_identity: 1.0e-4
   affine_pre:                  # E2b B2T baseline: per-day Linear(C, C) initialized at I + L2-to-I
     kind: affine
     location: pre_readin
