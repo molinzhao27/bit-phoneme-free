@@ -110,6 +110,8 @@ def main() -> int:
                     help="a configs/encoder_upgrades.yaml augment preset (E1, docs/E2E_ROADMAP.md); default: none")
     ap.add_argument("--day-adapter", default=argparse.SUPPRESS,
                     help="a configs/encoder_upgrades.yaml day_adapter preset (E2, docs/E2E_ROADMAP.md); default: none")
+    ap.add_argument("--temporal-frontend", default=argparse.SUPPRESS,
+                    help="temporal_frontend preset from configs/encoder_upgrades.yaml (E5a)")
     ap.add_argument("--aux-ctc", default=argparse.SUPPRESS,
                     help="a configs/encoder_upgrades.yaml subword_ctc preset (E3 joint aux CTC); default: none")
     ap.add_argument("--runtime", choices=("reference", "optimized"), default="reference",
@@ -234,6 +236,7 @@ def main() -> int:
     train_sentences = [r["sentence"] for r in dataset["train"]]
     enc_aug = getattr(args, "encoder_augment", None)
     day_adapt = getattr(args, "day_adapter", None)
+    frontend_preset = getattr(args, "temporal_frontend", None)
     aux_ctc_preset = getattr(args, "aux_ctc", None)
     aux_ctc_tok = None
     if aux_ctc_preset:
@@ -283,6 +286,13 @@ def main() -> int:
                     ad.load_state_dict(st, strict=True)
                     d_rep["loaded_from_init"] = True
                 self.init_report["day_adapter"] = d_rep
+            if frontend_preset:
+                from bit_experiments import temporal_frontend
+                from utils.datasets import DATASET_TO_IDX
+
+                self.init_report["temporal_frontend"] = temporal_frontend.install_from_init(
+                    self.model, frontend_preset, DATASET_TO_IDX[dataset_name], None if args.eval_only else init
+                )
             if aux_ctc_preset and not args.eval_only:
                 from bit_experiments import subword_ctc
 

@@ -69,3 +69,11 @@ subword_ctc:
     tokenizer: bpe
     vocab_size: 257
     lambda_ctc: 0.3
+
+temporal_frontend:
+  conformer_conv:              # E5a-lite, one residual convolution per NDT block
+    block_kernel: 7
+    stem_kernels: []
+  multiscale_conformer:        # E5a-full, same blocks plus a raw-bin residual around the Gaussian
+    block_kernel: 7
+    stem_kernels: [3, 5, 9]
