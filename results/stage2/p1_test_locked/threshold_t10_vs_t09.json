@@ -1,0 +1,38 @@
+{
+  "method": "paired_trial_bootstrap_corpus_wer",
+  "n_boot": 10000,
+  "seed": 0,
+  "comparison": "baseline_t1.0 - baseline_t0.9",
+  "runs": {
+    "T15_ArmA_s42": {
+      "n_trials": 713,
+      "wer_t09": 0.1568,
+      "wer_t10": 0.1537,
+      "passes_t09": 2.73,
+      "passes_t10": 10.76,
+      "delta_pp": -0.31,
+      "ci95": [-0.53, -0.13],
+      "sig": true
+    },
+    "T15_ArmB_s42": {
+      "n_trials": 713,
+      "wer_t09": 0.2174,
+      "wer_t10": 0.2099,
+      "passes_t09": 3.36,
+      "passes_t10": 10.84,
+      "delta_pp": -0.75,
+      "ci95": [-1.12, -0.4],
+      "sig": true
+    },
+    "T12_ArmB_s42": {
+      "n_trials": 440,
+      "wer_t09": 0.3093,
+      "wer_t10": 0.2991,
+      "passes_t09": 3.75,
+      "passes_t10": 10.6,
+      "delta_pp": -1.02,
+      "ci95": [-1.59, -0.51],
+      "sig": true
+    }
+  }
+}
