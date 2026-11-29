@@ -10,17 +10,19 @@ One single hyperparameter configuration is locked identically across **all** che
 - **Base LM restoration:** `base_mode = base_causal` (`β = 0.35`), using the model's own frozen base weights via `disable_adapter()` (`block_size = 1`, exact lower-triangular causal mask).
 - **Candidate gating & protections:** `top_k_cond = 32`, `apply_only_on_base_valid = True` (`bv1`), `eos_protect = True`, `conf_gate = None`, `renorm_temp = False`.
 - **Comparator:** raw baseline `(α = 0, β = 0, force_topk = False)` at the exact same threshold and trial set.
-- **Evaluated trials:** 100% of trials in the target split (`n = 722` for T15 `BIT-test`; `n = 440` for T12 `BIT-test`).
+- **Evaluated trials:** 100% of trials in the target split (`n = 713` for T15 `BIT-test`; `n = 440` for T12 `BIT-test`).
 
 ## 2. Pre-Registered Evaluation Matrix
 
-### Primary T15 Locked Evaluation (`brandman_2024_text`, `split = test`, `n = 722`)
+### Primary T15 Locked Evaluation (`brandman_2024_text`, `split = test`, `n = 713`)
 1. `A_ssl_aero-1-audio-diffusion_s42` at `threshold = 1.0`: `baseline` vs `unigram_b2t (0.5, 0.35)`.
 2. `B_ssl_aero-1-audio-diffusion_s42` at `threshold = 1.0`: `baseline` vs `unigram_b2t (0.5, 0.35)`.
 
-### Secondary T15 Speed–Accuracy Evaluation (`split = test`, `n = 722`, with Mandatory Rule 1 Gate)
-3. `A_ssl_aero-1-audio-diffusion_s42` at `threshold = 0.9` (own threshold; must pass Rule 1 against `decodes/test_greedy_real.csv`): `baseline` vs `unigram_b2t (0.5, 0.35)`.
-4. `B_ssl_aero-1-audio-diffusion_s42` at `threshold = 0.9` (own threshold; must pass Rule 1 against `decodes/test_greedy_real.csv`): `baseline` vs `unigram_b2t (0.5, 0.35)`.
+### Secondary T15 Speed–Accuracy Evaluation (`split = test`, `n = 713`, with Mandatory Rule 1 Gate)
+3. `A_ssl_aero-1-audio-diffusion_s42` at `threshold = 0.9` (own threshold; must pass Rule 1 against `decodes/test_greedy_real.csv`, exit code 3 on failure): `baseline` vs `unigram_b2t (0.5, 0.35)`.
+4. `B_ssl_aero-1-audio-diffusion_s42` at `threshold = 0.9` (own threshold; must pass Rule 1 against `decodes/test_greedy_real.csv`, exit code 3 on failure): `baseline` vs `unigram_b2t (0.5, 0.35)`.
+
+**Rule 1 Gating & Sanity Anchor:** Each arm's `t = 1.0` primary job is submitted with a hard queue dependency (`--after`) on that arm's `t = 0.9` job. If the `t = 0.9` Rule 1 reproduction gate fails (`rc = 3`, `< 90%` exact match or `> 0.5 pp` WER drift vs `decodes/test_greedy_real.csv`), that arm's `t = 1.0` primary job MUST NOT execute until the environment discrepancy is diagnosed and resolved. As an additional sanity anchor, Arm B's `BIT-test` baseline should match the prior threshold sweep (`pc:659`, ~21.74% at `t = 0.9`, ~20.99% at `t = 1.0`).
 
 *(Exploratory validation-only settings — Arm A `seen_b2t (3.5, 0.6)` and Arm B `unigram_b2t (0.8, 0.5)` — are explicitly EXCLUDED from `BIT-test`.)*
 
