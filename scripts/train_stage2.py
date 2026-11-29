@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import shutil
 import sys
@@ -114,6 +115,8 @@ def main() -> int:
                     help="temporal_frontend preset from configs/encoder_upgrades.yaml (E5a)")
     ap.add_argument("--aux-ctc", default=argparse.SUPPRESS,
                     help="a configs/encoder_upgrades.yaml subword_ctc preset (E3 joint aux CTC); default: none")
+    ap.add_argument("--kl-anchor", type=float, default=argparse.SUPPRESS, metavar="LAMBDA",
+                    help="P3 text-only causal KL weight during Stage 2 diffusion training (default: off)")
     ap.add_argument("--runtime", choices=("reference", "optimized"), default="reference",
                     help="runtime overhead reductions; reference restores the previous workload (same recipe)")
     ap.add_argument("--selective-ar-head", action="store_true",
@@ -139,6 +142,9 @@ def main() -> int:
     ap.add_argument("--val-only", action="store_true", default=argparse.SUPPRESS,
                     help="evaluate only on BIT-val at end of training (keep BIT-test strictly untouched during exploration)")
     args = ap.parse_args()
+    kl_anchor = getattr(args, "kl_anchor", None)
+    if kl_anchor is not None and (not math.isfinite(kl_anchor) or kl_anchor < 0):
+        ap.error("--kl-anchor must be finite and nonnegative")
     if args.selective_ar_head and args.runtime != "optimized":
         ap.error("--selective-ar-head needs --runtime optimized; validate on the training GPU before a long run")
     if args.prompt is not None and args.prompt.count("#") != 1:
@@ -207,6 +213,8 @@ def main() -> int:
         from bit_experiments import text_llm
 
         text_llm.use_llm(config, args.llm)
+    if kl_anchor and not (args.no_train or args.eval_only) and config.model.model_class != "BCI_DiffusionLLM":
+        ap.error("--kl-anchor needs a diffusion --llm")
     if args.prompt is not None:
         config["data"]["prompt"] = args.prompt
     llm = args.llm or "aero-1-audio"
@@ -313,6 +321,10 @@ def main() -> int:
                 from bit_experiments.selective_ar import install_selective_ar_head
 
                 self.runtime_report["selective_ar_head"] = install_selective_ar_head(self.model)
+            if kl_anchor and not (args.eval_only or args.no_train):
+                from bit_experiments.prior_anchor import install_prior_anchor
+
+                install_prior_anchor(self.model, kl_anchor)
             if grad_ckpt:
                 self.runtime_report["gradient_checkpointing"] = enable_gradient_checkpointing(self.model)
 
