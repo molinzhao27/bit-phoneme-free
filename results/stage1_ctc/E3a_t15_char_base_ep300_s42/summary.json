@@ -1,0 +1,30 @@
+{
+ "best_epoch": 275,
+ "val_only": true,
+ "val": {
+  "cer": 0.12535416845539624,
+  "wer": 0.3266310160427808,
+  "ctc_wer": 0.26256983240223464,
+  "exact": 0.1570827489481066,
+  "ctc_exact": 0.211781206171108,
+  "n": 713,
+  "cer_seen": 0.12537764350453173,
+  "wer_seen": 0.3209647495361781,
+  "n_seen": 81,
+  "cer_unseen": 0.12535115760922214,
+  "wer_unseen": 0.32736943907156674,
+  "n_unseen": 632,
+  "ctc_loss": 1.5735672768721962
+ },
+ "test": null,
+ "steps": 151500,
+ "minutes": 76.35,
+ "dataset": "brandman_2024_text",
+ "tokenizer": {
+  "kind": "char",
+  "vocab_size": 28
+ },
+ "encoder_augment": null,
+ "day_adapter": null,
+ "max_mem_gb": 1.51
+}
