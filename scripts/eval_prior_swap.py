@@ -47,7 +47,7 @@ nb = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(nb)  # puts src/ and external/bit on sys.path
 
 from bit_experiments import prior_swap, stage2  # noqa: E402
-from bit_experiments.textmetrics import normalize, word_errors  # noqa: E402
+from bit_experiments.textmetrics import align_ref_words_full, normalize, word_errors  # noqa: E402
 
 N_BOOT = 10_000
 
@@ -156,57 +156,6 @@ def load_run_splits(config, dataset_name: str, splits: list[str], dataset_cache:
     tokenizer = AutoTokenizer.from_pretrained(data_config.tokenizer_path, add_bos_token=False, add_eos_token=False)
     ds = text_llm.create_llm_labels({s: ds[s] for s in splits}, tokenizer, data_config.prompt)
     return ds, tokenizer
-
-
-def align_ref_words_full(ref: str, hyp: str) -> tuple[list[tuple[str, str, str | None]], int]:
-    """Fewest-edit word Levenshtein alignment breaking ties toward max exact hits.
-
-    Returns `(ref_alignment, n_insertions)` where `ref_alignment` is a list of
-    `(ref_word, status, decoded_word_or_None)` with status in {'ok', 'sub', 'del'}.
-    """
-    r = normalize(ref).split()
-    h = normalize(hyp).split()
-    m, n = len(r), len(h)
-    dp = [[(0, 0)] * (n + 1) for _ in range(m + 1)]
-    back = [[0] * (n + 1) for _ in range(m + 1)]
-    for i in range(1, m + 1):
-        dp[i][0] = (i, 0)
-        back[i][0] = 2
-    for j in range(1, n + 1):
-        dp[0][j] = (j, 0)
-        back[0][j] = 3
-    for i in range(1, m + 1):
-        ri = r[i - 1]
-        for j in range(1, n + 1):
-            hj = h[j - 1]
-            c_diag = (dp[i - 1][j - 1][0] + (0 if ri == hj else 1), dp[i - 1][j - 1][1] - (1 if ri == hj else 0))
-            c_up = (dp[i - 1][j][0] + 1, dp[i - 1][j][1])
-            c_left = (dp[i][j - 1][0] + 1, dp[i][j - 1][1])
-            best, b_op = c_diag, 1
-            if c_up < best:
-                best, b_op = c_up, 2
-            if c_left < best:
-                best, b_op = c_left, 3
-            dp[i][j] = best
-            back[i][j] = b_op
-
-    out: list[tuple[str, str, str | None]] = []
-    n_ins = 0
-    i, j = m, n
-    while i > 0 or j > 0:
-        op = back[i][j]
-        if op == 1:
-            out.append((r[i - 1], "ok" if r[i - 1] == h[j - 1] else "sub", h[j - 1]))
-            i -= 1
-            j -= 1
-        elif op == 2:
-            out.append((r[i - 1], "del", None))
-            i -= 1
-        else:
-            n_ins += 1
-            j -= 1
-    out.reverse()
-    return out, n_ins
 
 
 def align_ref_words(ref: str, hyp: str) -> list[tuple[str, str, str | None]]:
