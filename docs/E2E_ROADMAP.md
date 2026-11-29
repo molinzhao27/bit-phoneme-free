@@ -109,3 +109,19 @@
 | **3** | **Fast Stage 2 ablations** (E1, E2a vs E2b, E3 Stage 1 vs joint) on **T12** | Colab L4 / A100 | ~3–5 h / run | Fast go/no-go before full T15 runs |
 | **4** | **Full T15 stacked E2E run** (E1 + E2 + E3 + E4 joint T15+T12) | Colab A100 / RTX 6000 | ~12–24 h / run | Headline phoneme-free E2E vs 8.95% Fogg cascade |
 | **5** | **E5 (Conformer) → E6 (JEPA SSL) → E7–E9** | PC (Stage 1) + A100 / RTX 6000 | staged | Push below 10% → < 9% WER |
+
+---
+
+## Addendum — Stage-2 Prior-Distortion & Encoder-Efficiency Queue (Nov 2026)
+
+**Core diagnosis (closing the 6.5 pp Arm A cascade 8.95% vs. E2E 15.5% gap):** On frequent words (`>10` train hits), Arm B diffusion already hits **89.7%** recall (Arm A **93.7%**), but on novel words absent from the 3,744-word train vocab it drops to **5.3%** (Arm A **19.4–26.8%**), with **62–81%** of errors snapping to a *known training word* (`results/stage2/novel_words.md`). Over 150 epochs on 7,307 sentences, LoRA learns both neural reading and a heavily distorted 3,744-word output prior $P(Y)$.
+
+| Priority | Idea | Mechanism | Hardware / Cost |
+|---:|---|---|---|
+| **P1** | **Diffusion Prior-Swap / ILME** | Inside `_denoise` at every step: $\tilde{\ell}_t = \ell_{\text{LoRA}}(y_t \mid x) - \alpha\,\ell_{\text{LoRA}}(y_t \mid \varnothing) + \beta\,\ell_{\text{base}}(y_t)$ (`disable_adapter()`, zero extra VRAM). Optionally pair with 10–15% neural-prefix dropout during Stage 2. | **Zero retraining** — test first on local `T12_B_ssl_aero-diff_s42` BIT-val (Mac MPS), then T15 Arm A & Arm B diffusion |
+| **P2** | **Low-Rank / Shared Lie-Manifold & Array-Block-Diagonal Day Adapters** | Fixes T15 `ortho_pre`'s 11.8M-param CTC-loss overfitting (`1.082` vs `0.874`) using our proven **Shared 4-D Lie-Algebra Drift Manifold** (`scripts/shared_lie_manifold.py`, 8,288× compression) and/or `4 × SO(128)` array-block-diagonal adapters + chronological smoothness $\|c_d - c_{d-1}\|^2$. | Mac MPS (T15 20-month replication + Stage-1 ablation) → Stage 2 |
+| **P3** | **Early/Mid-Only LoRA + KL Text Anchor + Warmup Projector** | Freeze top-third LLM layers (lowest diffusion causal cost in `MECH_INTERP.md` T1d), add $\lambda_{\text{KL}} D_{\text{KL}}(P_{\text{LoRA}} \| P_{\text{base}})$ on text-only passes, and warm up an upgraded temporal/resampler projector before enabling LoRA. | Colab G4 / A100 Stage 2 |
+| **P4** | **Latent-Space Synthetic Co-Training** | Fit `Text/Char -> 384-d Stage-1 CTC latent` forward model + empirical noise on 8,072 real trials; co-train Stage 2 with 100k–500k diverse open-vocab English sentences in latent space (zero phonemes, no spike sim-to-real gap). | PC / Colab G4 |
+| **P5** | **TTS Audio-Manifold Distillation** | Synthesize TTS for the 8,072 training sentences → extract Aero audio-encoder continuous frame features → frame-align neural encoder (Soft-DTW / CTC-guided) & co-train Stage 2 with 100k TTS audio embeddings. | Colab G4 / A100 |
+| **P6** | **Blank/Silence Soft Compression (CIF)** | Use E3 char-CTC `(1 - p_blank)` weights to softly pool silence/blank frames before the projector (100% continuous, shorter speech-dense token stream). | Stage 2 ablation |
+| **P7** | **Multi-Scale Conv1d Frontend (E5)** | Replace fixed 40 ms Gaussian smooth + stride-5 patching with overlapping multi-scale Conv1d to recover 20–50 ms consonant burst / VOT cues. | Stage 1 → Stage 2 |
