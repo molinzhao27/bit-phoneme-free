@@ -180,3 +180,12 @@ def test_generation_gates_precede_sampling(training_trial):
         build_synthetic_arms(gen, ["a", "b"], val_sentences=["held"], test_sentences=[], seed=0)
     with pytest.raises(ValueError, match="failed decontamination"):
         gen.sample("held!", forbidden_eval_sents=["HELD"], rng=np.random.default_rng(0))
+
+
+@pytest.mark.parametrize(("ref", "embedded", "safe"), [
+    ("am", "Today I am quite ready", "Today we camp by the lake"),
+    ("go home", "They will GO/home later today", "They will go straight home later today"),
+    ("I am thirsty", "Sometimes, I—am thirsty after lunch", "Sometimes I am thirstier after lunch"),
+])
+def test_short_protected_prompts_require_contiguous_whole_words(ref, embedded, safe):
+    assert filter_external_sentences([embedded, safe], [ref]) == [safe]

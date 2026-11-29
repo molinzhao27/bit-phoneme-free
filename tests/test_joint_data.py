@@ -176,3 +176,39 @@ def test_frozen_release_matches_astra_section_one():
             }
     assert manifest["audit"]["shared_test_prompts"] == 13
     assert manifest["audit"]["union_intersections_after"] == {"train_x_val": 0, "train_x_test": 0, "val_x_test": 0}
+
+
+def test_e4_init_requires_positive_provenance(tmp_path, monkeypatch):
+    monkeypatch.setattr(joint_data, "ROOT", tmp_path)
+    init = tmp_path / "checkpoints/ssl_human/BEST_core"
+    init.mkdir(parents=True)
+    (init / "encoder.bin").touch()
+    assert joint_data.check_ctc_init(None, "digest") is False
+    assert joint_data.check_ctc_init(init, "digest", require_joint=True) is False
+    (init / "projector.bin").touch()
+    with pytest.raises(ValueError, match="SSL-only"):
+        joint_data.check_ctc_init(init, "digest")
+    (init / "projector.bin").unlink()
+    init = init.rename(tmp_path / "BEST_core")
+    with pytest.raises(ValueError, match="SSL-only"):
+        joint_data.check_ctc_init(init, "digest")
+    (init / "core.json").write_text(json.dumps({"removed": {"encoder.bin": [], "decoder.bin": [],
+                                                            "model.safetensors": []}}))
+    (init / "metrics.json").write_text(json.dumps({"r2_masked": 0.5}))
+    assert joint_data.check_ctc_init(init, "digest") is False
+    init = init.rename(tmp_path / "arbitrary")
+    with pytest.raises(ValueError, match="SSL-only"):
+        joint_data.check_ctc_init(init, "digest")
+    meta = init / "meta.json"
+    def record(**run):
+        meta.write_text(json.dumps({"run": run}))
+    record(stage="ssl_pretraining", supervised_labels=0)
+    assert joint_data.check_ctc_init(init, "digest") is False
+    for labels in [2, None, False]:
+        record(stage="ssl_pretraining", supervised_labels=labels)
+        with pytest.raises(ValueError, match="SSL-only"):
+            joint_data.check_ctc_init(init, "digest")
+    record(e4_decontaminated=True, manifest_sha256="digest", dataset=joint_data.JOINT)
+    assert joint_data.check_ctc_init(init, "digest", require_joint=True) is True
+    with pytest.raises(ValueError, match="same frozen E4"):
+        joint_data.check_ctc_init(init, "another")

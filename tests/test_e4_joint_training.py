@@ -122,6 +122,29 @@ def test_post_readin_maps_local_days_to_joint_ids(tiny_config):
             assert (output[0] == idx + 1).all() and torch.equal(output[1], x[1])
 
 
+@pytest.mark.parametrize("preset", ["affine_pre", "affine_post"])
+def test_missing_participant_is_rejected(tiny_config, preset):
+    class Model(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.neural_encoder, _ = stage1.build_encoder(tiny_config())
+
+        def prepare_neural_embeds(self, spikes, spikes_mask, spikes_timestamp, dataset_name=None, day_idx=None):
+            pytest.fail("ambiguous participant reached the encoder")
+
+        def forward(self, dataset_name=None):
+            pytest.fail("ambiguous participant reached the model")
+
+    model = Model()
+    da.install_day_adapter(model, preset, {"t15": 2, "t12": 2})
+    with pytest.raises(ValueError, match="dataset_name"):
+        model.prepare_neural_embeds(None, None, None, day_idx=torch.tensor([0]))
+    with pytest.raises(ValueError, match="dataset_name"):
+        model()
+    with pytest.raises(ValueError, match="dataset_name"):
+        da.batch_reg_loss(da.find_day_adapter(model), None)
+
+
 def test_stage2_regularizer_scales_only_the_current_bank(tiny_config):
     class Model(torch.nn.Module):
         def __init__(self):
@@ -312,8 +335,79 @@ def test_stage2_two_steps_strict_transfer_and_slim_eval(trained_ctc, caches, tin
     del state["embedder.read_in.embed_dict.1.1.weight"]
     torch.save(state, init / "encoder.bin")
     with pytest.raises(RuntimeError, match="both complete read-ins"):
-        run_cli(sentence, ["--name", "incomplete", "--dataset", joint_data.JOINT, "--init", init, *common], monkeypatch)
+        run_cli(sentence, ["--name", "incomplete", "--dataset", joint_data.JOINT, "--init", init,
+                           "--allow-drop-init-sidecars", *common], monkeypatch)
     (init / "day_adapter.bin").unlink()
     with pytest.raises(FileNotFoundError, match="day_adapter.bin"):
         run_cli(sentence, ["--name", "no_adapters", "--dataset", joint_data.JOINT, "--init", init,
                            "--day-adapter", "ortho_pre_joint_4x", *common], monkeypatch)
+
+
+@pytest.mark.parametrize("module", [ctc, sentence])
+def test_e4_entrypoints_reject_unrecognized_supervised_init(module, caches, tmp_path, monkeypatch):
+    init = tmp_path / "alignment"
+    init.mkdir()
+    (init / "encoder.bin").touch()
+    (init / "align_head.pt").touch()
+    args = (["--out", tmp_path / "stage1", "--device", "cpu"] if module is ctc else
+            ["--name", "stage2", "--arm", "E", "--out-dir", tmp_path])
+    with pytest.raises(ValueError, match="SSL-only"):
+        run_cli(module, [*args, "--dataset", joint_data.JOINT, "--init", init, *caches], monkeypatch)
+
+
+def test_supervised_joint_stage2_requires_joint_training(caches, tmp_path, monkeypatch):
+    init = tmp_path / "ctc"
+    init.mkdir()
+    run = dict(dataset="t15", e4_decontaminated=True, manifest_sha256=joint_data.manifest_digest(caches[-1]))
+    (init / "meta.json").write_text(json.dumps({"run": run}))
+    with pytest.raises(ValueError, match="training on joint_t15_t12"):
+        run_cli(sentence, ["--name", "joint", "--arm", "E", "--dataset", joint_data.JOINT,
+                           "--init-from", init, *caches], monkeypatch)
+
+
+@pytest.mark.parametrize("name", ["day_adapter", "temporal_frontend"])
+def test_init_sidecar_policy_checks_metadata_and_disk(tmp_path, name):
+    path = tmp_path / f"{name}.bin"
+    meta = tmp_path / "meta.json"
+    meta.write_text(json.dumps({"run": {name: {"preset": "trained"}}}))
+    with pytest.raises(ValueError, match="allow-drop-init-sidecars"):
+        sentence.init_sidecars(tmp_path, {name: None})
+    with pytest.raises(FileNotFoundError, match=name):
+        sentence.init_sidecars(tmp_path, {name: "trained"})
+    torch.save({"preset": "trained"} if name == "temporal_frontend" else {}, path)
+    assert sentence.init_sidecars(tmp_path, {name: "trained"}) == {name}
+    for preset in (None, "different"):
+        with pytest.raises(ValueError, match="allow-drop-init-sidecars"):
+            sentence.init_sidecars(tmp_path, {name: preset})
+        assert sentence.init_sidecars(tmp_path, {name: preset}, allow_drop=True) == set()
+    meta.unlink()
+    with pytest.raises(ValueError, match="allow-drop-init-sidecars"):
+        sentence.init_sidecars(tmp_path, {name: None})
+    assert sentence.init_sidecars(tmp_path, {name: "trained"}) == {name}
+    if name == "temporal_frontend":
+        with pytest.raises(ValueError, match="allow-drop-init-sidecars"):
+            sentence.init_sidecars(tmp_path, {name: "different"})
+        assert not sentence.init_sidecars(tmp_path, {name: "different"}, allow_drop=True)
+
+
+def test_aux_tokenizer_mismatch_is_rejected_before_non_e4_transfer(tmp_path, monkeypatch):
+    from bit_experiments import subword_ctc
+    subword_ctc.save_tokenizer(subword_ctc.CharTokenizer(), tmp_path / "subword_vocab.json")
+    with pytest.raises(ValueError, match="tokenizer differs from --aux-ctc bpe128"):
+        run_cli(sentence, ["--name", "non_e4", "--arm", "E", "--init-from", tmp_path,
+                           "--aux-ctc", "bpe128", "--out-dir", tmp_path], monkeypatch)
+
+
+def test_legacy_day_sidecar_requires_compatible_tensors_or_explicit_drop(tmp_path):
+    path = tmp_path / "day_adapter.bin"
+    source, target = torch.nn.Linear(2, 3), torch.nn.Linear(2, 4)
+    torch.save(source.state_dict(), path)
+    initial = {key: value.clone() for key, value in target.state_dict().items()}
+    with pytest.raises(ValueError, match="day_adapter state differs"):
+        sentence.load_init_day_adapter(target, path, allow_drop=False)
+    assert not sentence.load_init_day_adapter(target, path, allow_drop=True)
+    for key, value in target.state_dict().items():
+        torch.testing.assert_close(value, initial[key])
+    matching = torch.nn.Linear(2, 3)
+    assert sentence.load_init_day_adapter(matching, path, allow_drop=True)
+    torch.testing.assert_close(matching.weight, source.weight)

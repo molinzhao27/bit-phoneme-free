@@ -115,11 +115,56 @@ def joint_dataloaders(trainer):
         setattr(trainer, f"{split}_dataloader", DataLoader(dataset, batch_sampler=sampler, pin_memory=True))
 
 
+def init_sidecars(init, requested, *, allow_drop=False):
+    """Return the sidecars to transfer. A changed preset gets a fresh initialization."""
+    if init is None:
+        return set()
+    path = init / "meta.json"
+    meta = json.loads(path.read_text()) if path.is_file() else {}
+    run = meta.get("run", meta)
+    transfer = set()
+    for name, preset in requested.items():
+        record = run.get(name)
+        sidecar = init / f"{name}.bin"
+        if record is None and not sidecar.is_file():
+            continue
+        saved = record.get("preset") if isinstance(record, dict) else record
+        differs = preset is None or (record is not None and saved != preset)
+        if not differs and name == "temporal_frontend" and sidecar.is_file():
+            # This sidecar embeds its preset even when legacy metadata is absent.
+            disk_preset = torch.load(sidecar, map_location="cpu", weights_only=True)["preset"]
+            differs = disk_preset != preset
+        if differs:
+            if allow_drop:
+                continue
+            flag = "--" + name.replace("_", "-")
+            raise ValueError(f"{sidecar}: {flag} must match the init preset, or pass --allow-drop-init-sidecars")
+        if not sidecar.is_file():
+            raise FileNotFoundError(f"{sidecar}: Stage-1 metadata records a trained {name}")
+        transfer.add(name)
+    return transfer
+
+
+def load_init_day_adapter(adapter, path, *, allow_drop):
+    # Legacy day_adapter.bin stores only tensors. The tensor layout is the
+    # remaining compatibility check when the source has no preset metadata.
+    state = torch.load(path, map_location="cpu", weights_only=True)
+    expected = adapter.state_dict()
+    if state.keys() != expected.keys() or any(state[k].shape != v.shape for k, v in expected.items()):
+        if allow_drop:
+            return False
+        raise ValueError(f"{path}: day_adapter state differs from the requested --day-adapter preset")
+    adapter.load_state_dict(state, strict=True)
+    return True
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--name", required=True)
     ap.add_argument("--arm", required=True, help="A | B | B-long | C | D | E (metadata only; the recipe is shared)")
-    ap.add_argument("--init", default="none", help="intermediate checkpoint dir, or none (random init)")
+    ap.add_argument("--init", "--init-from", default="none", help="intermediate checkpoint dir, or none (random init)")
+    ap.add_argument("--allow-drop-init-sidecars", action="store_true", default=argparse.SUPPRESS,
+                    help="discard trained init sidecars when their requested preset differs or is omitted")
     ap.add_argument("--eval-only", help="evaluate this trained sentence checkpoint (model.safetensors) instead")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--epochs", type=int, help="default: BIT's (150, configs/bit_baseline.yaml)")
@@ -226,6 +271,34 @@ def main() -> int:
     if exists and not args.eval_only and not args.no_train and not can_resume and not stale_unstarted:
         # a finished run's BEST/slim.safetensors would be evaluated (and kept) instead of the new model
         ap.error(f"a run named {args.name!r} already exists ({run_ckpt} / {out}): remove both or pick a new --name")
+    init = None if args.init == "none" or args.eval_only else ROOT / args.init
+    ctc_transfer = e4 and joint_data.check_ctc_init(init, digest, require_joint=joint_model)
+    day_adapt = getattr(args, "day_adapter", None)
+    frontend_preset = getattr(args, "temporal_frontend", None)
+    aux_ctc_preset = getattr(args, "aux_ctc", None)
+    requested = {"day_adapter": day_adapt, "temporal_frontend": frontend_preset}
+    allow_drop = getattr(args, "allow_drop_init_sidecars", False)
+    transfer = init_sidecars(init, requested, allow_drop=allow_drop)
+    if ctc_transfer and joint_model:
+        required = [f"{name}.bin" for name, preset in requested.items() if preset and not allow_drop]
+        if aux_ctc_preset:
+            required.extend(("ctc_head.bin", "subword_vocab.json"))
+        for filename in required:
+            if not (init / filename).is_file():
+                raise FileNotFoundError(init / filename)
+    aux_ctc_tok = None
+    if aux_ctc_preset and not args.eval_only:
+        from bit_experiments import subword_ctc
+
+        ctc_cfg = subword_ctc.ctc_entry(aux_ctc_preset)
+        if init is not None:
+            vocab = init / "subword_vocab.json"
+            if vocab.is_file():
+                aux_ctc_tok = subword_ctc.load_tokenizer(vocab)
+                if aux_ctc_tok.kind != ctc_cfg["tokenizer"] or aux_ctc_tok.vocab_size != ctc_cfg["vocab_size"]:
+                    raise ValueError(f"{vocab}: tokenizer differs from --aux-ctc {aux_ctc_preset}")
+            elif (init / "ctc_head.bin").is_file():
+                raise FileNotFoundError(f"{vocab}: required to transfer the auxiliary CTC head")
     out.mkdir(parents=True, exist_ok=True)
     os.chdir(BIT)  # BIT opens configs/ by relative path
 
@@ -273,7 +346,6 @@ def main() -> int:
     if args.prompt is not None:
         config["data"]["prompt"] = args.prompt
     llm = args.llm or "aero-1-audio"
-    init = None if args.init == "none" else Path(args.init if Path(args.init).is_absolute() else ROOT / args.init)
     from utils.datasets import DATASET_TO_IDX
     dataset_idx = int(DATASET_TO_IDX[dataset_name])
     if e4:
@@ -310,35 +382,9 @@ def main() -> int:
         anti_labels = anti_phoneme.attach_labels(dataset["train"], anti_cache, phoneme_frames.n_patches)
     train_sentences = [r["sentence"] for r in dataset["train"]]
     enc_aug = getattr(args, "encoder_augment", None)
-    day_adapt = getattr(args, "day_adapter", None)
-    frontend_preset = getattr(args, "temporal_frontend", None)
-    aux_ctc_preset = getattr(args, "aux_ctc", None)
-    # SSL initializations may omit read-ins. A supervised joint CTC checkpoint may not.
-    ctc_transfer = e4 and not args.eval_only and joint_data.check_ctc_init(init, digest)
-    if ctc_transfer and joint_model:
-        required = []
-        if day_adapt:
-            required.append("day_adapter.bin")
-        if frontend_preset:
-            required.append("temporal_frontend.bin")
-        if aux_ctc_preset:
-            required.extend(("ctc_head.bin", "subword_vocab.json"))
-        for filename in required:
-            if not (init / filename).is_file():
-                raise FileNotFoundError(init / filename)
-    aux_ctc_tok = None
-    if aux_ctc_preset and not args.eval_only:
-        from bit_experiments import subword_ctc
-
-        ctc_cfg = subword_ctc.ctc_entry(aux_ctc_preset)
-        init_vocab = (init / "subword_vocab.json") if init is not None else None
-        if init_vocab is not None and init_vocab.exists():
-            aux_ctc_tok = subword_ctc.load_tokenizer(init_vocab)
-            if ctc_transfer and (aux_ctc_tok.kind != ctc_cfg["tokenizer"] or aux_ctc_tok.vocab_size != ctc_cfg["vocab_size"]):
-                raise ValueError(f"{init_vocab}: tokenizer differs from --aux-ctc {aux_ctc_preset}")
-        else:
-            aux_ctc_tok = subword_ctc.build_tokenizer(ctc_cfg["tokenizer"], vocab_size=ctc_cfg["vocab_size"],
-                                                      train_sentences=train_sentences)
+    if aux_ctc_preset and aux_ctc_tok is None and not args.eval_only:
+        aux_ctc_tok = subword_ctc.build_tokenizer(ctc_cfg["tokenizer"], vocab_size=ctc_cfg["vocab_size"],
+                                                  train_sentences=train_sentences)
     log = open(out / "log.jsonl", "a")
 
     class Stage2Trainer(Trainer):
@@ -362,26 +408,17 @@ def main() -> int:
                     self.model, day_adapt, num_days=n_days, dataset_idx=dataset_idx
                 )
                 d_rep["loaded_from_init"] = False
-                init_da = (init / "day_adapter.bin") if (init is not None and not args.eval_only) else None
-                if init_da is not None and init_da.exists():
+                if "day_adapter" in transfer:
+                    init_da = init / "day_adapter.bin"
                     ad = day_adapter.find_day_adapter(self.model)
-                    st = torch.load(init_da, map_location="cpu", weights_only=True)
-                    if ad is None:
-                        raise RuntimeError(f"{init_da}: day_adapter installed=None after install_day_adapter")
-                    own = ad.state_dict()
-                    if set(st.keys()) != set(own.keys()) or any(st[k].shape != own[k].shape for k in own):
-                        raise RuntimeError(
-                            f"{init_da}: day_adapter state mismatch: got { {k: tuple(v.shape) for k, v in st.items()} }, "
-                            f"expected { {k: tuple(v.shape) for k, v in own.items()} }"
-                        )
-                    ad.load_state_dict(st, strict=True)
-                    d_rep["loaded_from_init"] = True
+                    d_rep["loaded_from_init"] = load_init_day_adapter(ad, init_da, allow_drop=allow_drop)
                 self.init_report["day_adapter"] = d_rep
             if frontend_preset:
                 from bit_experiments import temporal_frontend
 
+                frontend_init = init if "temporal_frontend" in transfer else None
                 self.init_report["temporal_frontend"] = temporal_frontend.install_from_init(
-                    self.model, frontend_preset, None if joint_model else dataset_idx, None if args.eval_only else init
+                    self.model, frontend_preset, None if joint_model else dataset_idx, frontend_init
                 )
             if aux_ctc_preset and not args.eval_only:
                 from bit_experiments import subword_ctc

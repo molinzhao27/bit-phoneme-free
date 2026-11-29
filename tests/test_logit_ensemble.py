@@ -218,3 +218,10 @@ def test_evaluation_gate_and_paired_report(tmp_path, monkeypatch, fail):
         assert summary["vs_seed_mean"] == {"delta_pp": -37.5, "ci95": [-50., -33.33], "sig": True}
         assert [summary["vs_seeds"][n]["delta_pp"] for n in args.runs] == [-25., -50.]
         assert calls == [(1, .9)] * 4 + [(1, 1.)] * 4 + [(2, 1.)] * 2
+
+
+def test_default_asset_roots_follow_checkout():
+    args = ev.build_arg_parser().parse_args(["--runs", "a", "b", "--out", "unused"])
+    assert args.data_root == ROOT / "data/raw"
+    assert args.hf_root == ROOT / "checkpoints/hf"
+    assert args.ckpt_root == ROOT / "checkpoints/stage2"
