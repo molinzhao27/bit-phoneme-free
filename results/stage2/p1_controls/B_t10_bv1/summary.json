@@ -1,0 +1,277 @@
+{
+  "run": "B_ssl_aero-1-audio-diffusion_s42",
+  "split": "val",
+  "n_trials": 713,
+  "novel_only": false,
+  "eos_protect": true,
+  "top_k_cond": 32,
+  "conf_gate": null,
+  "apply_only_on_base_valid": true,
+  "renorm_temp": false,
+  "threshold": 1.0,
+  "train_vocab_size": 3744,
+  "reproduction": null,
+  "configs": {
+    "baseline_t1_n713": {
+      "wer": 0.2015,
+      "wer_novel_trials": 0.3755,
+      "wer_nonnovel_trials": 0.1295,
+      "exact": 0.3983,
+      "novel_recall": 0.0514,
+      "novel_n": 311,
+      "novel_hits": 16,
+      "novel_precision": 0.1176,
+      "novel_outputs": 136,
+      "novel_1bpe_recall": 0.0612,
+      "novel_1bpe_hits": 15,
+      "novel_1bpe_n": 245,
+      "novel_mbpe_recall": 0.0152,
+      "novel_mbpe_hits": 1,
+      "novel_mbpe_n": 66,
+      "novel_snap_known": 0.8049,
+      "invocab_unseen_recall": 0.8481,
+      "rare_1_2_recall": 0.2718,
+      "freq_gt10_recall": 0.9087,
+      "subs": 896,
+      "dels": 28,
+      "ins": 18,
+      "mean_passes": 10.74,
+      "n_trials": 713,
+      "alpha": 0.0,
+      "beta": 0.0,
+      "prior_mode": "none",
+      "base_mode": "none",
+      "force_topk": false,
+      "seconds": 283.4,
+      "peak_vram_gb": 6.73
+    },
+    "placebo_k32_t1_n713": {
+      "wer": 0.2015,
+      "wer_novel_trials": 0.3755,
+      "wer_nonnovel_trials": 0.1295,
+      "exact": 0.3983,
+      "novel_recall": 0.0514,
+      "novel_n": 311,
+      "novel_hits": 16,
+      "novel_precision": 0.1203,
+      "novel_outputs": 133,
+      "novel_1bpe_recall": 0.0612,
+      "novel_1bpe_hits": 15,
+      "novel_1bpe_n": 245,
+      "novel_mbpe_recall": 0.0152,
+      "novel_mbpe_hits": 1,
+      "novel_mbpe_n": 66,
+      "novel_snap_known": 0.8112,
+      "invocab_unseen_recall": 0.8481,
+      "rare_1_2_recall": 0.2769,
+      "freq_gt10_recall": 0.9087,
+      "subs": 895,
+      "dels": 29,
+      "ins": 18,
+      "mean_passes": 10.74,
+      "n_trials": 713,
+      "alpha": 0.0,
+      "beta": 0.0,
+      "prior_mode": "placebo",
+      "base_mode": "none",
+      "force_topk": true,
+      "seconds": 286.5,
+      "peak_vram_gb": 6.73,
+      "vs_base_wer": {
+        "delta_pp": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "sig": false
+      },
+      "vs_base_wer_nonnov": {
+        "delta_pp": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "sig": false
+      },
+      "vs_base_novel": {
+        "delta_pp": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "sig": false
+      },
+      "vs_base_invocab": {
+        "delta_pp": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "sig": false
+      }
+    },
+    "a0.5_b0.35_unigram_b2t_base_causal_ep1_k32_bv1_t1_n713": {
+      "wer": 0.197,
+      "wer_novel_trials": 0.3652,
+      "wer_nonnovel_trials": 0.1273,
+      "exact": 0.4109,
+      "novel_recall": 0.0804,
+      "novel_n": 311,
+      "novel_hits": 25,
+      "novel_precision": 0.1497,
+      "novel_outputs": 167,
+      "novel_1bpe_recall": 0.098,
+      "novel_1bpe_hits": 24,
+      "novel_1bpe_n": 245,
+      "novel_mbpe_recall": 0.0152,
+      "novel_mbpe_hits": 1,
+      "novel_mbpe_n": 66,
+      "novel_snap_known": 0.7319,
+      "invocab_unseen_recall": 0.8512,
+      "rare_1_2_recall": 0.3179,
+      "freq_gt10_recall": 0.9096,
+      "subs": 871,
+      "dels": 31,
+      "ins": 19,
+      "mean_passes": 10.72,
+      "n_trials": 713,
+      "alpha": 0.5,
+      "beta": 0.35,
+      "prior_mode": "unigram_b2t",
+      "base_mode": "base_causal",
+      "force_topk": false,
+      "seconds": 566.1,
+      "peak_vram_gb": 6.75,
+      "vs_base_wer": {
+        "delta_pp": -0.45,
+        "ci95": [
+          -0.86,
+          -0.02
+        ],
+        "sig": true
+      },
+      "vs_base_wer_nonnov": {
+        "delta_pp": -0.21,
+        "ci95": [
+          -0.68,
+          0.27
+        ],
+        "sig": false
+      },
+      "vs_base_novel": {
+        "delta_pp": 2.89,
+        "ci95": [
+          0.97,
+          5.07
+        ],
+        "sig": true
+      },
+      "vs_base_invocab": {
+        "delta_pp": 0.31,
+        "ci95": [
+          -0.16,
+          0.77
+        ],
+        "sig": false
+      },
+      "vs_placebo_wer": {
+        "delta_pp": -0.45,
+        "ci95": [
+          -0.86,
+          -0.02
+        ],
+        "sig": true
+      },
+      "vs_placebo_novel": {
+        "delta_pp": 2.89,
+        "ci95": [
+          0.97,
+          5.07
+        ],
+        "sig": true
+      }
+    },
+    "a0.8_b0.5_unigram_b2t_base_causal_ep1_k32_bv1_t1_n713": {
+      "wer": 0.1957,
+      "wer_novel_trials": 0.3565,
+      "wer_nonnovel_trials": 0.1292,
+      "exact": 0.4151,
+      "novel_recall": 0.0997,
+      "novel_n": 311,
+      "novel_hits": 31,
+      "novel_precision": 0.1558,
+      "novel_outputs": 199,
+      "novel_1bpe_recall": 0.1224,
+      "novel_1bpe_hits": 30,
+      "novel_1bpe_n": 245,
+      "novel_mbpe_recall": 0.0152,
+      "novel_mbpe_hits": 1,
+      "novel_mbpe_n": 66,
+      "novel_snap_known": 0.7148,
+      "invocab_unseen_recall": 0.8515,
+      "rare_1_2_recall": 0.3333,
+      "freq_gt10_recall": 0.9087,
+      "subs": 858,
+      "dels": 37,
+      "ins": 20,
+      "mean_passes": 10.73,
+      "n_trials": 713,
+      "alpha": 0.8,
+      "beta": 0.5,
+      "prior_mode": "unigram_b2t",
+      "base_mode": "base_causal",
+      "force_topk": false,
+      "seconds": 565.7,
+      "peak_vram_gb": 6.75,
+      "vs_base_wer": {
+        "delta_pp": -0.58,
+        "ci95": [
+          -1.1,
+          -0.06
+        ],
+        "sig": true
+      },
+      "vs_base_wer_nonnov": {
+        "delta_pp": -0.03,
+        "ci95": [
+          -0.61,
+          0.55
+        ],
+        "sig": false
+      },
+      "vs_base_novel": {
+        "delta_pp": 4.82,
+        "ci95": [
+          2.6,
+          7.44
+        ],
+        "sig": true
+      },
+      "vs_base_invocab": {
+        "delta_pp": 0.34,
+        "ci95": [
+          -0.19,
+          0.87
+        ],
+        "sig": false
+      },
+      "vs_placebo_wer": {
+        "delta_pp": -0.58,
+        "ci95": [
+          -1.1,
+          -0.06
+        ],
+        "sig": true
+      },
+      "vs_placebo_novel": {
+        "delta_pp": 4.82,
+        "ci95": [
+          2.6,
+          7.44
+        ],
+        "sig": true
+      }
+    }
+  },
+  "interactions": {}
+}

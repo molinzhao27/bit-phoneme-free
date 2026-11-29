@@ -1,0 +1,376 @@
+{
+  "run": "A_ssl_aero-1-audio-diffusion_s42",
+  "split": "val",
+  "n_trials": 713,
+  "novel_only": false,
+  "eos_protect": true,
+  "top_k_cond": 32,
+  "conf_gate": null,
+  "apply_only_on_base_valid": false,
+  "renorm_temp": false,
+  "threshold": 0.9,
+  "train_vocab_size": 3744,
+  "reproduction": {
+    "exact_vs_run": 0.9804,
+    "run_wer": 0.1444,
+    "here_wer": 0.145,
+    "delta_pp": 0.06,
+    "passed": true
+  },
+  "configs": {
+    "baseline_a0_b0": {
+      "wer": 0.145,
+      "exact": 0.4811,
+      "novel_recall": 0.2058,
+      "novel_n": 311,
+      "novel_hits": 64,
+      "novel_snap_known": 0.5975,
+      "invocab_unseen_recall": 0.9064,
+      "rare_1_2_recall": 0.5231,
+      "freq_gt10_recall": 0.9458,
+      "mean_passes": 2.69,
+      "n_trials": 713,
+      "alpha": 0.0,
+      "beta": 0.0,
+      "prior_mode": "unigram_b2t",
+      "base_mode": "base_causal",
+      "seconds": 99.7
+    },
+    "a0_b0.5_seen_b2t_base_causal_ep1_k32": {
+      "wer": 0.1414,
+      "exact": 0.4923,
+      "novel_recall": 0.209,
+      "novel_n": 311,
+      "novel_hits": 65,
+      "novel_snap_known": 0.6582,
+      "invocab_unseen_recall": 0.9103,
+      "rare_1_2_recall": 0.5231,
+      "freq_gt10_recall": 0.9503,
+      "mean_passes": 2.68,
+      "n_trials": 713,
+      "alpha": 0.0,
+      "beta": 0.5,
+      "prior_mode": "seen_b2t",
+      "base_mode": "base_causal",
+      "seconds": 174.7,
+      "vs_base_wer": {
+        "delta_pp": -0.36,
+        "ci95": [
+          -0.72,
+          -0.02
+        ],
+        "sig": true
+      },
+      "vs_base_novel": {
+        "delta_pp": 0.32,
+        "ci95": [
+          -2.37,
+          3.08
+        ],
+        "sig": false
+      },
+      "vs_base_invocab": {
+        "delta_pp": 0.39,
+        "ci95": [
+          0.05,
+          0.74
+        ],
+        "sig": true
+      }
+    },
+    "a2.5_b0_seen_b2t_base_causal_ep1_k32": {
+      "wer": 0.1452,
+      "exact": 0.4783,
+      "novel_recall": 0.2605,
+      "novel_n": 311,
+      "novel_hits": 81,
+      "novel_snap_known": 0.3929,
+      "invocab_unseen_recall": 0.9012,
+      "rare_1_2_recall": 0.5128,
+      "freq_gt10_recall": 0.9416,
+      "mean_passes": 2.77,
+      "n_trials": 713,
+      "alpha": 2.5,
+      "beta": 0.0,
+      "prior_mode": "seen_b2t",
+      "base_mode": "base_causal",
+      "seconds": 102.2,
+      "vs_base_wer": {
+        "delta_pp": 0.02,
+        "ci95": [
+          -0.3,
+          0.35
+        ],
+        "sig": false
+      },
+      "vs_base_novel": {
+        "delta_pp": 5.47,
+        "ci95": [
+          2.86,
+          8.36
+        ],
+        "sig": true
+      },
+      "vs_base_invocab": {
+        "delta_pp": -0.52,
+        "ci95": [
+          -0.82,
+          -0.24
+        ],
+        "sig": true
+      }
+    },
+    "a1.5_b0.4_seen_b2t_base_causal_ep1_k32": {
+      "wer": 0.1395,
+      "exact": 0.5035,
+      "novel_recall": 0.254,
+      "novel_n": 311,
+      "novel_hits": 79,
+      "novel_snap_known": 0.5471,
+      "invocab_unseen_recall": 0.9088,
+      "rare_1_2_recall": 0.5282,
+      "freq_gt10_recall": 0.9482,
+      "mean_passes": 2.72,
+      "n_trials": 713,
+      "alpha": 1.5,
+      "beta": 0.4,
+      "prior_mode": "seen_b2t",
+      "base_mode": "base_causal",
+      "seconds": 176.5,
+      "vs_base_wer": {
+        "delta_pp": -0.56,
+        "ci95": [
+          -0.91,
+          -0.21
+        ],
+        "sig": true
+      },
+      "vs_base_novel": {
+        "delta_pp": 4.82,
+        "ci95": [
+          1.92,
+          8.0
+        ],
+        "sig": true
+      },
+      "vs_base_invocab": {
+        "delta_pp": 0.24,
+        "ci95": [
+          -0.08,
+          0.56
+        ],
+        "sig": false
+      }
+    },
+    "a2.5_b0.5_seen_b2t_base_causal_ep1_k32": {
+      "wer": 0.1401,
+      "exact": 0.4993,
+      "novel_recall": 0.2765,
+      "novel_n": 311,
+      "novel_hits": 86,
+      "novel_snap_known": 0.4633,
+      "invocab_unseen_recall": 0.9059,
+      "rare_1_2_recall": 0.4923,
+      "freq_gt10_recall": 0.947,
+      "mean_passes": 2.77,
+      "n_trials": 713,
+      "alpha": 2.5,
+      "beta": 0.5,
+      "prior_mode": "seen_b2t",
+      "base_mode": "base_causal",
+      "seconds": 178.6,
+      "vs_base_wer": {
+        "delta_pp": -0.49,
+        "ci95": [
+          -0.89,
+          -0.1
+        ],
+        "sig": true
+      },
+      "vs_base_novel": {
+        "delta_pp": 7.07,
+        "ci95": [
+          3.78,
+          10.47
+        ],
+        "sig": true
+      },
+      "vs_base_invocab": {
+        "delta_pp": -0.05,
+        "ci95": [
+          -0.42,
+          0.33
+        ],
+        "sig": false
+      }
+    },
+    "a3.5_b0.6_seen_b2t_base_causal_ep1_k32": {
+      "wer": 0.1397,
+      "exact": 0.5049,
+      "novel_recall": 0.3183,
+      "novel_n": 311,
+      "novel_hits": 99,
+      "novel_snap_known": 0.3941,
+      "invocab_unseen_recall": 0.9033,
+      "rare_1_2_recall": 0.4821,
+      "freq_gt10_recall": 0.9443,
+      "mean_passes": 2.82,
+      "n_trials": 713,
+      "alpha": 3.5,
+      "beta": 0.6,
+      "prior_mode": "seen_b2t",
+      "base_mode": "base_causal",
+      "seconds": 181.4,
+      "vs_base_wer": {
+        "delta_pp": -0.53,
+        "ci95": [
+          -1.03,
+          -0.04
+        ],
+        "sig": true
+      },
+      "vs_base_novel": {
+        "delta_pp": 11.25,
+        "ci95": [
+          7.34,
+          15.31
+        ],
+        "sig": true
+      },
+      "vs_base_invocab": {
+        "delta_pp": -0.31,
+        "ci95": [
+          -0.75,
+          0.11
+        ],
+        "sig": false
+      }
+    },
+    "a4.5_b0.7_seen_b2t_base_causal_ep1_k32": {
+      "wer": 0.1414,
+      "exact": 0.5007,
+      "novel_recall": 0.3248,
+      "novel_n": 311,
+      "novel_hits": 101,
+      "novel_snap_known": 0.3234,
+      "invocab_unseen_recall": 0.9012,
+      "rare_1_2_recall": 0.4615,
+      "freq_gt10_recall": 0.9443,
+      "mean_passes": 2.87,
+      "n_trials": 713,
+      "alpha": 4.5,
+      "beta": 0.7,
+      "prior_mode": "seen_b2t",
+      "base_mode": "base_causal",
+      "seconds": 183.9,
+      "vs_base_wer": {
+        "delta_pp": -0.36,
+        "ci95": [
+          -0.91,
+          0.17
+        ],
+        "sig": false
+      },
+      "vs_base_novel": {
+        "delta_pp": 11.9,
+        "ci95": [
+          7.92,
+          15.95
+        ],
+        "sig": true
+      },
+      "vs_base_invocab": {
+        "delta_pp": -0.52,
+        "ci95": [
+          -1.02,
+          -0.03
+        ],
+        "sig": true
+      }
+    },
+    "a0.5_b0.35_unigram_b2t_base_causal_ep1_k32": {
+      "wer": 0.1399,
+      "exact": 0.5021,
+      "novel_recall": 0.2412,
+      "novel_n": 311,
+      "novel_hits": 75,
+      "novel_snap_known": 0.607,
+      "invocab_unseen_recall": 0.9088,
+      "rare_1_2_recall": 0.559,
+      "freq_gt10_recall": 0.9443,
+      "mean_passes": 2.73,
+      "n_trials": 713,
+      "alpha": 0.5,
+      "beta": 0.35,
+      "prior_mode": "unigram_b2t",
+      "base_mode": "base_causal",
+      "seconds": 177.1,
+      "vs_base_wer": {
+        "delta_pp": -0.51,
+        "ci95": [
+          -0.9,
+          -0.13
+        ],
+        "sig": true
+      },
+      "vs_base_novel": {
+        "delta_pp": 3.54,
+        "ci95": [
+          0.7,
+          6.54
+        ],
+        "sig": true
+      },
+      "vs_base_invocab": {
+        "delta_pp": 0.24,
+        "ci95": [
+          -0.11,
+          0.6
+        ],
+        "sig": false
+      }
+    },
+    "a0.8_b0.5_unigram_b2t_base_causal_ep1_k32": {
+      "wer": 0.1405,
+      "exact": 0.4965,
+      "novel_recall": 0.254,
+      "novel_n": 311,
+      "novel_hits": 79,
+      "novel_snap_known": 0.5446,
+      "invocab_unseen_recall": 0.9075,
+      "rare_1_2_recall": 0.5744,
+      "freq_gt10_recall": 0.9422,
+      "mean_passes": 2.77,
+      "n_trials": 713,
+      "alpha": 0.8,
+      "beta": 0.5,
+      "prior_mode": "unigram_b2t",
+      "base_mode": "base_causal",
+      "seconds": 179.0,
+      "vs_base_wer": {
+        "delta_pp": -0.45,
+        "ci95": [
+          -0.89,
+          0.0
+        ],
+        "sig": false
+      },
+      "vs_base_novel": {
+        "delta_pp": 4.82,
+        "ci95": [
+          1.68,
+          8.14
+        ],
+        "sig": true
+      },
+      "vs_base_invocab": {
+        "delta_pp": 0.1,
+        "ci95": [
+          -0.32,
+          0.52
+        ],
+        "sig": false
+      }
+    }
+  }
+}
