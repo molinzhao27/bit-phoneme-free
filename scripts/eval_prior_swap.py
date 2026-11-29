@@ -25,6 +25,7 @@ Strict experimental hygiene (Fable + Astra audited):
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib.util
 import json
 import os
@@ -57,14 +58,18 @@ def say(msg: str) -> None:
 
 # ---------------------------------------------------------------- Exact Vocab, Alignment & Rich Audit Metrics
 
-def git_provenance() -> dict[str, str | bool | None]:
-    """Capture git HEAD SHA and dirty flag for run reproducibility."""
+def git_provenance() -> dict:
+    """Capture git HEAD SHA (if in a git worktree) and SHA-256 hashes of the P1 code files."""
+    code_sha = {
+        "prior_swap.py": hashlib.sha256((ROOT / "src" / "bit_experiments" / "prior_swap.py").read_bytes()).hexdigest()[:16],
+        "eval_prior_swap.py": hashlib.sha256(Path(__file__).resolve().read_bytes()).hexdigest()[:16],
+    }
     try:
         sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
         dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True).strip())
-        return {"git_sha": sha, "git_dirty": dirty}
+        return {"git_sha": sha, "git_dirty": dirty, "code_sha256": code_sha}
     except Exception:
-        return {"git_sha": None, "git_dirty": None}
+        return {"git_sha": None, "git_dirty": None, "code_sha256": code_sha}
 
 
 def build_train_vocab_from_sentences(sentences) -> Counter[str]:
@@ -747,7 +752,7 @@ def main(argv: list[str] | None = None) -> int:
         "",
         f"- **Dataset:** `{dataset_name}` (`train_n={len(train_sentences)}`, `vocab={len(train_vocab)}`) | **Split:** `{eval_split}` (`n={len(all_idx)}`)",
         f"- **Settings:** `threshold={eff_thr:g}` | `top_k={top_k_cond}` | `apply_only_on_base_valid={args.apply_only_on_base_valid}` | `eos_protect={args.eos_protect}`",
-        f"- **Provenance:** `git_sha={prov['git_sha']}` (`dirty={prov['git_dirty']}`) | **Prespecified:** `{args.prespecified}`",
+        f"- **Provenance:** `git_sha={prov['git_sha']}` (`dirty={prov['git_dirty']}`) | `code_sha256={prov['code_sha256']}` | **Prespecified:** `{args.prespecified}`",
         f"- **Rule 1 Reproduction:** `{summary['reproduction']}`",
         "",
         "| Config | Prior / Base | **WER** (Δbase / Δplacebo) | Non-Nov WER | **Novel Rec** (1-BPE / m-BPE) | Nov Prec | Rare1–2 | Snap→Known | =Base | S / D / I | Passes | Sec / VRAM |",
