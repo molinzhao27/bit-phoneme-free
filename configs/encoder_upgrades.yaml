@@ -40,6 +40,7 @@ day_adapter:
   ortho_pre_4x128:             # anatomical 4xSO(128) block-diagonal (TX+SBP paired per array) for T15 512-d (4x fewer params)
     kind: orthogonal_block
     location: pre_readin
+    expected_dim: 512
     num_blocks: 4
     wire_paired: true
     scale_mode: channel
