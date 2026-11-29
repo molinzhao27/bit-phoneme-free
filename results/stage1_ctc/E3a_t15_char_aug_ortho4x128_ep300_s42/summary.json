@@ -1,0 +1,45 @@
+{
+ "best_epoch": 285,
+ "val_only": true,
+ "val": {
+  "cer": 0.10736670387224177,
+  "wer": 0.29219251336898394,
+  "ctc_wer": 0.22739499275812125,
+  "exact": 0.1949509116409537,
+  "ctc_exact": 0.2650771388499299,
+  "n": 713,
+  "cer_seen": 0.10536253776435045,
+  "wer_seen": 0.2727272727272727,
+  "n_seen": 81,
+  "cer_unseen": 0.1076237527850431,
+  "wer_unseen": 0.2947292069632495,
+  "n_unseen": 632,
+  "ctc_loss": 1.0407936009069445
+ },
+ "test": null,
+ "steps": 151500,
+ "minutes": 103.48,
+ "dataset": "brandman_2024_text",
+ "tokenizer": {
+  "kind": "char",
+  "vocab_size": 28
+ },
+ "encoder_augment": {
+  "preset": "b2t_default",
+  "white_noise_sd": 0.6,
+  "constant_offset_sd": 0.15,
+  "time_mask_spans": 2,
+  "time_mask_max_bins": 15,
+  "channel_dropout": 0.1
+ },
+ "day_adapter": {
+  "preset": "ortho_pre_4x128",
+  "kind": "orthogonal_block",
+  "location": "pre_readin",
+  "num_days": 45,
+  "dim": 512,
+  "l2_identity": 0.0001,
+  "params": 2995200
+ },
+ "max_mem_gb": 1.62
+}
