@@ -1,0 +1,133 @@
+{
+  "run": "A_ssl_aero-1-audio-diffusion_s42",
+  "dataset": "brandman_2024_text",
+  "split": "test",
+  "train_n": 8072,
+  "n_trials": 713,
+  "novel_only": false,
+  "eos_protect": true,
+  "top_k_cond": 32,
+  "conf_gate": null,
+  "apply_only_on_base_valid": true,
+  "renorm_temp": false,
+  "threshold": 0.9,
+  "own_threshold": 0.9,
+  "train_vocab_size": 3744,
+  "prespecified": "P1_PREREGISTRATION.md@04b4f48:T15_ArmA_t0.9_secondary_rule1gate",
+  "git_sha": null,
+  "git_dirty": null,
+  "code_sha256": {
+    "prior_swap.py": "9a2d04bf3c6f882d",
+    "eval_prior_swap.py": "d18c9c515f4ed30a"
+  },
+  "reproduction": {
+    "exact_vs_run": 0.9748,
+    "run_wer": 0.1558,
+    "here_wer": 0.1568,
+    "delta_pp": 0.1,
+    "passed": true
+  },
+  "configs": {
+    "baseline_t0.9_n713": {
+      "wer": 0.1568,
+      "wer_novel_trials": 0.2823,
+      "wer_nonnovel_trials": 0.1051,
+      "exact": 0.453,
+      "novel_recall": 0.1937,
+      "novel_n": 284,
+      "novel_hits": 55,
+      "novel_precision": 0.2466,
+      "novel_outputs": 223,
+      "novel_1bpe_recall": 0.2328,
+      "novel_1bpe_hits": 54,
+      "novel_1bpe_n": 232,
+      "novel_mbpe_recall": 0.0192,
+      "novel_mbpe_hits": 1,
+      "novel_mbpe_n": 52,
+      "novel_snap_known": 0.6425,
+      "invocab_unseen_recall": 0.8923,
+      "rare_1_2_recall": 0.5617,
+      "freq_gt10_recall": 0.9357,
+      "subs": 707,
+      "dels": 20,
+      "ins": 21,
+      "mean_passes": 2.73,
+      "n_trials": 713,
+      "alpha": 0.0,
+      "beta": 0.0,
+      "prior_mode": "none",
+      "base_mode": "none",
+      "force_topk": false,
+      "seconds": 100.6,
+      "peak_vram_gb": 6.73
+    },
+    "a0.5_b0.35_unigram_b2t_base_causal_ep1_k32_bv1_t0.9_n713": {
+      "wer": 0.1503,
+      "wer_novel_trials": 0.2665,
+      "wer_nonnovel_trials": 0.1024,
+      "exact": 0.4797,
+      "novel_recall": 0.243,
+      "novel_n": 284,
+      "novel_hits": 69,
+      "novel_precision": 0.2738,
+      "novel_outputs": 252,
+      "novel_1bpe_recall": 0.2888,
+      "novel_1bpe_hits": 67,
+      "novel_1bpe_n": 232,
+      "novel_mbpe_recall": 0.0385,
+      "novel_mbpe_hits": 2,
+      "novel_mbpe_n": 52,
+      "novel_snap_known": 0.5845,
+      "invocab_unseen_recall": 0.8956,
+      "rare_1_2_recall": 0.5915,
+      "freq_gt10_recall": 0.9366,
+      "subs": 676,
+      "dels": 20,
+      "ins": 21,
+      "mean_passes": 2.73,
+      "n_trials": 713,
+      "alpha": 0.5,
+      "beta": 0.35,
+      "prior_mode": "unigram_b2t",
+      "base_mode": "base_causal",
+      "force_topk": false,
+      "seconds": 176.2,
+      "peak_vram_gb": 6.74,
+      "exact_vs_base": 0.8289,
+      "n_changed_vs_base": 122,
+      "vs_base_wer": {
+        "delta_pp": -0.65,
+        "ci95": [
+          -1.0,
+          -0.3
+        ],
+        "sig": true
+      },
+      "vs_base_wer_nonnov": {
+        "delta_pp": -0.27,
+        "ci95": [
+          -0.62,
+          0.11
+        ],
+        "sig": false
+      },
+      "vs_base_novel": {
+        "delta_pp": 4.93,
+        "ci95": [
+          2.26,
+          7.96
+        ],
+        "sig": true
+      },
+      "vs_base_invocab": {
+        "delta_pp": 0.33,
+        "ci95": [
+          0.0,
+          0.66
+        ],
+        "sig": false
+      }
+    }
+  },
+  "interactions": {}
+}

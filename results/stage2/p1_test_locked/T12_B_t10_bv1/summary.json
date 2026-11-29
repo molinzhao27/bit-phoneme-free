@@ -1,0 +1,127 @@
+{
+  "run": "T12_B_ssl_aero-diff_s42",
+  "dataset": "willett_2023_text",
+  "split": "test",
+  "train_n": 8800,
+  "n_trials": 440,
+  "novel_only": false,
+  "eos_protect": true,
+  "top_k_cond": 32,
+  "conf_gate": null,
+  "apply_only_on_base_valid": true,
+  "renorm_temp": false,
+  "threshold": 1.0,
+  "own_threshold": 0.9,
+  "train_vocab_size": 6576,
+  "prespecified": "P1_PREREGISTRATION.md@04b4f48:T12_ArmB_t1.0_primary",
+  "git_sha": null,
+  "git_dirty": null,
+  "code_sha256": {
+    "prior_swap.py": "9a2d04bf3c6f882d",
+    "eval_prior_swap.py": "d18c9c515f4ed30a"
+  },
+  "reproduction": null,
+  "configs": {
+    "baseline_t1_n440": {
+      "wer": 0.2991,
+      "wer_novel_trials": 0.4843,
+      "wer_nonnovel_trials": 0.2316,
+      "exact": 0.2205,
+      "novel_recall": 0.0213,
+      "novel_n": 141,
+      "novel_hits": 3,
+      "novel_precision": 0.0341,
+      "novel_outputs": 88,
+      "novel_1bpe_recall": 0.0278,
+      "novel_1bpe_hits": 3,
+      "novel_1bpe_n": 108,
+      "novel_mbpe_recall": 0.0,
+      "novel_mbpe_hits": 0,
+      "novel_mbpe_n": 33,
+      "novel_snap_known": 0.8284,
+      "invocab_unseen_recall": 0.751,
+      "rare_1_2_recall": 0.1569,
+      "freq_gt10_recall": 0.8439,
+      "subs": 763,
+      "dels": 36,
+      "ins": 22,
+      "mean_passes": 10.6,
+      "n_trials": 440,
+      "alpha": 0.0,
+      "beta": 0.0,
+      "prior_mode": "none",
+      "base_mode": "none",
+      "force_topk": false,
+      "seconds": 167.4,
+      "peak_vram_gb": 6.52
+    },
+    "a0.5_b0.35_unigram_b2t_base_causal_ep1_k32_bv1_t1_n440": {
+      "wer": 0.3002,
+      "wer_novel_trials": 0.4789,
+      "wer_nonnovel_trials": 0.2351,
+      "exact": 0.2273,
+      "novel_recall": 0.0213,
+      "novel_n": 141,
+      "novel_hits": 3,
+      "novel_precision": 0.027,
+      "novel_outputs": 111,
+      "novel_1bpe_recall": 0.0278,
+      "novel_1bpe_hits": 3,
+      "novel_1bpe_n": 108,
+      "novel_mbpe_recall": 0.0,
+      "novel_mbpe_hits": 0,
+      "novel_mbpe_n": 33,
+      "novel_snap_known": 0.7612,
+      "invocab_unseen_recall": 0.749,
+      "rare_1_2_recall": 0.1634,
+      "freq_gt10_recall": 0.8397,
+      "subs": 762,
+      "dels": 42,
+      "ins": 20,
+      "mean_passes": 10.59,
+      "n_trials": 440,
+      "alpha": 0.5,
+      "beta": 0.35,
+      "prior_mode": "unigram_b2t",
+      "base_mode": "base_causal",
+      "force_topk": false,
+      "seconds": 339.5,
+      "peak_vram_gb": 6.52,
+      "exact_vs_base": 0.6568,
+      "n_changed_vs_base": 151,
+      "vs_base_wer": {
+        "delta_pp": 0.11,
+        "ci95": [
+          -0.44,
+          0.69
+        ],
+        "sig": false
+      },
+      "vs_base_wer_nonnov": {
+        "delta_pp": 0.35,
+        "ci95": [
+          -0.34,
+          1.03
+        ],
+        "sig": false
+      },
+      "vs_base_novel": {
+        "delta_pp": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "sig": false
+      },
+      "vs_base_invocab": {
+        "delta_pp": -0.2,
+        "ci95": [
+          -0.79,
+          0.38
+        ],
+        "sig": false
+      }
+    }
+  },
+  "interactions": {}
+}
