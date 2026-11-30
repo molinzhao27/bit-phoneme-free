@@ -69,7 +69,7 @@ def load_dataset(config, fraction: float, seed: int, limit: int | None):
     if cache_path:
         from bit_experiments.t12_data import load_cache
 
-        ds = load_cache(cache_path)
+        ds = load_cache(cache_path, splits=data_config.get("cache_splits", ("train", "val", "test")))
     else:
         data_config["dataset"]["data_dir"] = f"{config.dirs.data_dir}/{dataset_name}"
         module = __import__(dataset_registry[dataset_name], fromlist=["load_data"])
@@ -272,6 +272,8 @@ def main() -> int:
         # a finished run's BEST/slim.safetensors would be evaluated (and kept) instead of the new model
         ap.error(f"a run named {args.name!r} already exists ({run_ckpt} / {out}): remove both or pick a new --name")
     init = None if args.init == "none" or args.eval_only else ROOT / args.init
+    if init == ROOT / "BEST_core" and not init.is_dir():
+        init = ROOT / "checkpoints" / "ssl_human" / "BEST_core"
     ctc_transfer = e4 and joint_data.check_ctc_init(init, digest, require_joint=joint_model)
     day_adapt = getattr(args, "day_adapter", None)
     frontend_preset = getattr(args, "temporal_frontend", None)
@@ -331,6 +333,8 @@ def main() -> int:
     if dataset_cache is not None:
         p = Path(dataset_cache)
         config["data"]["dataset_cache"] = str(p if p.is_absolute() else ROOT / p)
+    if val_only and config["data"].get("dataset_cache"):
+        config["data"]["cache_splits"] = ("train", "val")
     config["log_to_wandb"] = False
     if args.epochs:
         config["training"]["num_epochs"] = args.epochs

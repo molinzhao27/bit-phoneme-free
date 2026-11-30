@@ -52,6 +52,11 @@ fast-dllm-v2-1.5b-fast:       # run 3 with the packed training step (docs/DIFFUS
   loader: diffusion
   sampler: {block_size: 32, small_block_size: 8, threshold: 0.9,   # run 3's
             fast_step: true}                                        # skip the unused noisy prefix copy (and padding)
+aero-1-audio:
+  repo_id: lmms-lab/Aero-1-Audio
+  revision: 2efba6e9de291fa30e11075849631ae410b8485a
+  local_dir: checkpoints/hf/Aero-1-Audio
+  loader: audio
 aero-1-audio-diffusion:       # Aero block diffusion (docs/AERO_DIFFUSION.md, not launched): run 3's architecture, objective
                               # and sampler on Aero-1-Audio's LM (BIT's default decoder), as the Instruct control does for Instruct
   repo_id: lmms-lab/Aero-1-Audio
