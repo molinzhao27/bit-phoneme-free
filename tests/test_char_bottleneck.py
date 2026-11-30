@@ -151,6 +151,8 @@ def test_frozen_correction_and_answer_mask(aero, llm):
 def test_cascade_training_and_interrupted_resume(tmp_path, cache, checkpoint, aero, monkeypatch, llm):
     argv = options(tmp_path, cache, checkpoint, "--llm", llm, "--zero-shot", "--epochs", 2, "--eval-every", 1,
                    "--grad-accum", 2, "--slim-checkpoints", "--val-only")
+    if llm == cb.DIFFUSION:
+        argv.append("--allow-diffusion-zero-shot")
     cascade.main(argv)
     out = tmp_path / "out/control"
     expected = (out / "decodes/val_greedy_real.csv").read_bytes()
@@ -246,6 +248,8 @@ def test_colab_controller_and_warm_stage2_command(tmp_path, monkeypatch):
     spec.loader.exec_module(sup)
     command = []
     def dry_launch(self):
+        state = json.loads(self.state_path.read_text())
+        assert state["code_commit"] == subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
         assert self.args.init == "checkpoints/ssl_human/BEST_core"
         self.state["gpu"] = "G4"
         def verify_overlay(directory, remote, **kwargs):
@@ -265,3 +269,207 @@ def test_colab_controller_and_warm_stage2_command(tmp_path, monkeypatch):
     assert command[command.index("--llm") + 1] == cb.AR and command[command.index("--aux-ctc") + 1] == "char"
     assert command[command.index("--init") + 1].endswith("/ssl_human_BEST_core")
     assert command[command.index("--name") + 1] == "dry run" and "--val-only" in command
+
+
+@pytest.mark.parametrize("llm", [cb.AR, cb.DIFFUSION])
+def test_microbatch_loss_and_gradients(aero, llm):
+    # Two partial and multiple full diffusion blocks, real EOS padding, ignored outer padding.
+    torch.manual_seed(5)
+    model = cb.build_corrector(cascade.llm_entry(llm), stage1.bit_sentence_config(), torch.device("cpu"), trainable=True)
+    cascade.enable_gradient_checkpointing(model)
+    model.train()
+    assert model.trial_dropouts and all(d.p == .2 for d in model.trial_dropouts)
+    for name, p in model.named_parameters():
+        if "lora_B" in name:  # exercise A gradients as well, beyond the zero-B initialization
+            torch.nn.init.normal_(p, std=.02)
+    examples = [([1 + i] * length, [20 + i] * (2 + i) + [EOS]) for i, length in enumerate((2, 30, 63, 32, 7, 48, 65, 9))]
+    seeds = [1000 * i for i in range(8)]
+
+    def step(size, data):
+        model.zero_grad(set_to_none=True)
+        loss = 0.
+        for j in range(0, len(data), size):
+            ids, labels = cb.training_batch(data[j:j + size], EOS, getattr(model, "block_size", 1))
+            result = model.sentence_loss(ids, labels, seeds[j:j + size])
+            result.backward()
+            loss += float(result.detach())
+        return loss, {k: p.grad.clone() for k, p in model.named_parameters() if p.requires_grad}
+
+    expected, grads = step(1, examples)
+    for size in (4, 8):
+        loss, actual = step(size, examples)
+        assert loss == pytest.approx(expected, rel=3e-7)
+        for key in grads:
+            torch.testing.assert_close(actual[key], grads[key], rtol=2e-5, atol=1e-5, msg=lambda msg: key + " " + msg)
+
+
+    # Change every right-padding ID while holding the shape and all stochastic draws fixed.
+    ids, labels = cb.training_batch(examples, EOS, getattr(model, "block_size", 1))
+    outer_pad = torch.arange(ids.size(1))[None] >= torch.tensor(cb.real_lengths(labels))[:, None]
+    assert outer_pad.any()
+    with torch.no_grad():
+        original = model.sentence_loss(ids, labels, seeds)
+        perturbed = model.sentence_loss(ids.masked_fill(outer_pad, 17), labels, seeds)
+        torch.testing.assert_close(perturbed, original, rtol=0, atol=0)
+
+
+@pytest.mark.parametrize("llm", [cb.AR, cb.DIFFUSION])
+def test_batched_greedy_preserves_order_and_tokens(aero, llm, monkeypatch):
+    device = torch.device("cpu")
+    model = cb.build_corrector(cascade.llm_entry(llm), stage1.bit_sentence_config(), device, trainable=False)
+    tokenizer = Tokenizer()
+    monkeypatch.setitem(stage2.GREEDY, "max_new_tokens", 35)
+    rows = [cb.Transcript(i, str(i), text) for i, text in enumerate(("aa", "long", "bb", "more", "cc"))]
+    assert cb.correct(model, tokenizer, rows, device, 4) == cb.correct(model, tokenizer, rows, device, 1)
+    # Compare raw IDs before tokenizer normalization, with an exact block boundary.
+    ids = torch.randint(1, 25, (4, 32))
+    with torch.inference_mode():
+        batched = model.greedy(ids, EOS)
+        for i in range(len(ids)):
+            ref = list(map(int, model.greedy(ids[i:i+1], EOS)[0]))
+            got = list(map(int, batched[i]))
+            assert (got[:got.index(EOS)+1] if EOS in got else got) == ref
+
+
+def test_diffusion_batched_eos_is_per_trial(aero, monkeypatch):
+    model = cb.build_corrector(cascade.llm_entry(cb.DIFFUSION), stage1.bit_sentence_config(),
+                               torch.device("cpu"), trainable=False)
+    model.eval()
+    bs = model.block_size
+    ids = torch.tensor([[1] * bs, [2] * bs])
+    embed = model._parts()[2]
+    monkeypatch.setitem(stage2.GREEDY, "max_new_tokens", bs + 3)
+
+    def block_forward(prefixes):
+        early = prefixes[:, 0].eq(embed(ids[:1, 0])).all(1)
+
+        def run(slots, *, first_block, commit, need_logits=True, last_only=False):
+            token = torch.full((len(prefixes),), 7)
+            if commit:
+                token = torch.where(early | (slots is not None), EOS, token)
+            logits = torch.full((len(prefixes), 1 if last_only else bs, model.llm.config.vocab_size), -20.)
+            return logits.scatter_(2, token[:, None, None].expand(-1, logits.size(1), 1), 20.)
+
+        return run
+
+    monkeypatch.setattr(model, "_batched_block_forward", block_forward)
+    with torch.inference_mode():
+        assert model.greedy(ids, EOS) == [[EOS], [7] * bs + [EOS]]
+        assert model.greedy(ids, EOS) == [model.greedy(row[None], EOS)[0] for row in ids]
+
+
+def test_calibration_guard_precedes_aero(tmp_path, cache, checkpoint, monkeypatch):
+    argv = options(tmp_path, cache, checkpoint, "--target-train-cer", 0., "--max-cer-gap", 0.)
+    monkeypatch.setattr(cb, "build_corrector", lambda *a, **kw: pytest.fail("loaded Aero"))
+    with pytest.raises(ValueError, match="--max-cer-gap"):
+        cascade.main(argv)
+    report = json.loads((tmp_path / "out/control/run.json").read_text())
+    assert [c["scale"] for c in report["calibration"]] == [0., .5, 1., 2., 4., 8., 12.]
+    assert not (tmp_path / "ckpt/control/LAST.pt").exists()
+    args = cascade.parse_args(argv + ["--allow-uncalibrated"])
+    cascade.check_calibration(args, report)
+    args.allow_uncalibrated = False
+    with pytest.raises(ValueError, match="pooled dump"):
+        cascade.check_calibration(args, {"calibration": [{"train_cer": 0.}], "train_decode_cer": .2})
+
+
+def test_diffusion_zero_shot_requires_opt_in(tmp_path, cache, checkpoint):
+    argv = options(tmp_path, cache, checkpoint, "--zero-shot")
+    with pytest.raises(SystemExit):
+        cascade.parse_args(argv)
+    assert cascade.parse_args(argv + ["--allow-diffusion-zero-shot"]).epochs == 0
+    assert cascade.parse_args(argv + ["--llm", cb.AR]).epochs == 0
+
+
+@pytest.mark.parametrize("llm", [cb.AR, cb.DIFFUSION])
+def test_eval_only_reads_saved_recipe_and_held_splits(tmp_path, cache, checkpoint, aero, monkeypatch, llm):
+    # Production stores its HF snapshots outside the repo. Evaluation recovers that path from the recipe.
+    hf_root = tmp_path / "snapshots"
+    hf_root.mkdir()
+    aero.rename(hf_root / aero.name)
+    cascade.main(options(tmp_path, cache, checkpoint, "--llm", llm, "--epochs", 1, "--micro-batch", 4,
+                         "--hf-root", hf_root))
+    ckpt = tmp_path / "ckpt/control"
+    out = tmp_path / "out/control"
+    immutable = {p: p.read_bytes() for p in [ckpt/"BEST.pt", ckpt/"recipe.json", ckpt/"LAST.pt",
+                                              out/"run.json", out/"log.jsonl", out/"summary.json"]}
+    with h5py.File(cache, "r+") as f:
+        del f["train"]
+        f.move("test", "locked")
+    monkeypatch.setattr(cascade, "fit", lambda *a: pytest.fail("eval-only retrained"))
+    argv = ["--eval-only", str(ckpt/"BEST.pt"), "--out-dir", str(out.parent), "--device", "cpu"]
+    cascade.main(argv)
+    assert (out/"eval_val/decodes/val_greedy_real.csv").read_bytes() == (out/"decodes/val_greedy_real.csv").read_bytes()
+    with h5py.File(cache, "r+") as f:
+        f.move("locked", "test")
+    with pytest.raises(ValueError, match="BEST checkpoint"):
+        cascade.main(["--eval-only", str(ckpt/"LAST.pt"), "--allow-test"])
+    cascade.main(argv + ["--allow-test"])
+    assert (out/"eval_val_test/decodes/test_greedy_real.csv").is_file()
+    assert all(p.read_bytes() == data for p, data in immutable.items())
+
+@pytest.mark.skipif(not (ROOT / "ops/t12/colab_supervisor.py").exists(), reason="local Colab supervisor unavailable")
+def test_colab_stops_after_three_slow_exits(tmp_path, monkeypatch):
+    import importlib.util
+    from types import SimpleNamespace
+
+    spec = importlib.util.spec_from_file_location("slow_crash_supervisor", ROOT / "ops/t12/colab_supervisor.py")
+    sup = importlib.util.module_from_spec(spec)
+    monkeypatch.setitem(sys.modules, "colab_cli.common", SimpleNamespace(state=None))
+    spec.loader.exec_module(sup)
+    runner = sup.Supervisor.__new__(sup.Supervisor)
+    runner.state = {"consecutive_crashes": 0}
+    runner.args = SimpleNamespace(session="mock", mode="stage2", chunk_minutes=25)
+    runner.run_names, runner.gpu_order = [], []
+    runner.log = lambda msg: None
+    runner._save_state = runner.refresh_local_progress = runner.sync_from_vm = runner.bootstrap_vm = lambda: None
+    runner.all_runs_complete = lambda: False
+    runner.refresh_sessions_and_usage = lambda: {"mock"}
+    statuses = iter([(False, None), (False, 1), (False, 2), (False, 3)])
+    runner.remote_training_status = lambda: next(statuses)
+    events = []
+    runner.start_remote_training = lambda: events.append("launch")
+    runner.stop_session = lambda: events.append("stop")
+    runner.run_kernel_monitor_chunk = lambda: "chunk_done"
+    elapsed = iter(range(1000, 20_000, 1500))
+    monkeypatch.setattr(sup.time, "monotonic", lambda: next(elapsed))
+    monkeypatch.setattr(sup.time, "sleep", lambda _: pytest.fail("unexpected retry"))
+    assert runner.run() == 1
+    assert events == ["launch", "launch", "launch", "stop"]
+    assert runner.state["consecutive_crashes"] == 3 and runner.state["status"] == "failed"
+
+
+@pytest.mark.parametrize("llm", [cb.AR, cb.DIFFUSION])
+def test_cli_accumulation_including_partial_final_step(tmp_path, cache, checkpoint, aero, monkeypatch, llm, record_property):
+    ds = t12_data.load_cache(cache)
+    # Two optimizer steps, the second only three trials.
+    ds["train"] = [dict(ds["train"][i % 3], sentence="red " * (1 + i)) for i in range(11)]
+    t12_data.save_cache(ds, cache, dataset="brandman_2024_text")
+    updates = []
+    step = torch.optim.AdamW.step
+
+    def record_step(opt, *args, **kwargs):
+        updates.append([p.grad.clone() for group in opt.param_groups for p in group["params"]])
+        return step(opt, *args, **kwargs)
+
+    monkeypatch.setattr(torch.optim.AdamW, "step", record_step)
+    for micro, accum in ((1, 8), (4, 2), (8, 1)):
+        updates.clear()
+        argv = options(tmp_path, cache, checkpoint, "--llm", llm, "--epochs", 1, "--train-draws", 1,
+                       "--micro-batch", micro, "--grad-accum", accum, "--eval-batch-size", 4)
+        argv[1] = name = f"batch{micro}"
+        cascade.main(argv)
+        loss = json.loads((tmp_path / "out" / name / "log.jsonl").read_text())["ce_per_trial"]
+        assert len(updates) == 2
+        if micro == 1:
+            reference, reference_loss = list(updates), loss
+        else:
+            assert loss == pytest.approx(reference_loss, rel=4e-7)
+            record_property(f"micro{micro}_relative_loss_error", abs(loss / reference_loss - 1))
+            for i, (actual, expected) in enumerate(zip(updates, reference, strict=True)):
+                grad = torch.cat([p.flatten() for p in actual])
+                wanted = torch.cat([p.flatten() for p in expected])
+                relative_error = float((grad - wanted).norm() / wanted.norm())
+                record_property(f"micro{micro}_step{i}_relative_gradient_error", relative_error)
+                assert relative_error < 2e-6
+                torch.testing.assert_close(grad, wanted, rtol=2e-5, atol=2e-5)
