@@ -1,0 +1,52 @@
+{
+ "best_epoch": 295,
+ "val_only": true,
+ "val": {
+  "cer": 0.19897209985315711,
+  "wer": 0.4306326304106548,
+  "ctc_wer": 0.35456475583864117,
+  "exact": 0.030162412993039442,
+  "ctc_exact": 0.07424593967517401,
+  "n": 431,
+  "cer_seen": NaN,
+  "wer_seen": NaN,
+  "n_seen": 0,
+  "cer_unseen": 0.19897209985315711,
+  "wer_unseen": 0.4306326304106548,
+  "n_unseen": 431,
+  "ctc_loss": 1.7346995954471538
+ },
+ "test": null,
+ "steps": 155700,
+ "minutes": 51.95,
+ "dataset": "willett_2023_text",
+ "tokenizer": {
+  "kind": "char",
+  "vocab_size": 28
+ },
+ "encoder_augment": {
+  "preset": "b2t_default",
+  "white_noise_sd": 0.6,
+  "constant_offset_sd": 0.15,
+  "time_mask_spans": 2,
+  "time_mask_max_bins": 15,
+  "channel_dropout": 0.1
+ },
+ "day_adapter": {
+  "preset": "ortho_pre_joint_4x",
+  "kind": "orthogonal_block",
+  "location": "pre_readin",
+  "num_days": 24,
+  "dim": 256,
+  "l2_identity": 0.0001,
+  "params": 405504
+ },
+ "temporal_frontend": {
+  "preset": "conformer_conv",
+  "blocks": 7,
+  "stem_kernels": [],
+  "params": 3136896,
+  "loaded_from_init": false
+ },
+ "max_mem_gb": 0.74
+}

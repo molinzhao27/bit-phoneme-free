@@ -1,0 +1,35 @@
+{
+ "name": "T15_E3a_aug_ortho4x128_diff_s42",
+ "arm": "B",
+ "seed": 42,
+ "llm": "aero-1-audio-diffusion-fast-syncfree",
+ "checkpoint": "/content/BIT-Experiments/checkpoints/stage2/T15_E3a_aug_ortho4x128_diff_s42/BEST",
+ "val_only": true,
+ "results": {
+  "val_greedy_real": {
+   "wer": 0.1439572192513369,
+   "n": 713,
+   "exact": 0.48807854137447404,
+   "wer_seen": 0.11317254174397032,
+   "n_seen": 81,
+   "wer_unseen": 0.14796905222437137,
+   "n_unseen": 632
+  },
+  "val_nucleus_real": {
+   "wer": 0.1443850267379679,
+   "n": 713,
+   "exact": 0.485273492286115,
+   "wer_seen": 0.12059369202226346,
+   "n_seen": 81,
+   "wer_unseen": 0.14748549323017407,
+   "n_unseen": 632
+  }
+ },
+ "slim": {
+  "slim_tensors": 545,
+  "slim_mb": 97.9,
+  "removed": []
+ },
+ "minutes": 582.16,
+ "max_mem_gb": 29.29
+}
