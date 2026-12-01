@@ -1,0 +1,70 @@
+{
+ "best_epoch": 300,
+ "val_only": true,
+ "val_t15_cer": 0.10536948909041932,
+ "val_t15_wer": 0.27402771569065715,
+ "val_t15_ctc_wer": 0.21016216216216216,
+ "val_t15_exact": 0.22304283604135894,
+ "val_t15_ctc_exact": 0.29394387001477107,
+ "val_t15_n": 677,
+ "val_t15_cer_seen": NaN,
+ "val_t15_wer_seen": NaN,
+ "val_t15_n_seen": 0,
+ "val_t15_cer_unseen": 0.10536948909041932,
+ "val_t15_wer_unseen": 0.27402771569065715,
+ "val_t15_n_unseen": 677,
+ "val_t15_ctc_loss": 0.9050740985026038,
+ "val_t12_cer": 0.18252569750367106,
+ "val_t12_wer": 0.4110247872733999,
+ "val_t12_ctc_wer": 0.3322717622080679,
+ "val_t12_exact": 0.0765661252900232,
+ "val_t12_ctc_exact": 0.12529002320185614,
+ "val_t12_n": 431,
+ "val_t12_cer_seen": NaN,
+ "val_t12_wer_seen": NaN,
+ "val_t12_n_seen": 0,
+ "val_t12_cer_unseen": 0.18252569750367106,
+ "val_t12_wer_unseen": 0.4110247872733999,
+ "val_t12_n_unseen": 431,
+ "val_t12_ctc_loss": 1.4991098681210422,
+ "val_macro_cer": 0.1439475932970452,
+ "test": null,
+ "steps": 298500,
+ "minutes": 178.03,
+ "dataset": "joint_t15_t12",
+ "tokenizer": {
+  "kind": "char",
+  "vocab_size": 28
+ },
+ "encoder_augment": {
+  "preset": "b2t_default",
+  "white_noise_sd": 0.6,
+  "constant_offset_sd": 0.15,
+  "time_mask_spans": 2,
+  "time_mask_max_bins": 15,
+  "channel_dropout": 0.1
+ },
+ "day_adapter": {
+  "preset": "ortho_pre_joint_4x",
+  "kind": "orthogonal_block",
+  "location": "pre_readin",
+  "num_days": {
+   "t15": 45,
+   "t12": 24
+  },
+  "dim": {
+   "t15": 512,
+   "t12": 256
+  },
+  "l2_identity": 0.0001,
+  "params": 3400704
+ },
+ "temporal_frontend": {
+  "preset": "conformer_conv",
+  "blocks": 7,
+  "stem_kernels": [],
+  "params": 3136896,
+  "loaded_from_init": false
+ },
+ "max_mem_gb": 2.11
+}

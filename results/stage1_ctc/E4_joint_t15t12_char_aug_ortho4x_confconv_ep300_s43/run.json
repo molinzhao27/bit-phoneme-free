@@ -1,0 +1,80 @@
+{
+ "dataset": "joint_t15_t12",
+ "e4_decontaminated": true,
+ "joint_manifest": "/mnt/bigd/bit-e2e/repo/configs/e4_joint_manifest.json",
+ "manifest_sha256": "591699ba0829680992da83996506eb6bb66e6378f51e11d5c7f5e2bda902965e",
+ "dataset_idx": [
+  0,
+  1
+ ],
+ "num_days": {
+  "t15": 45,
+  "t12": 24
+ },
+ "n": {
+  "train": 15899,
+  "val_t15": 677,
+  "val_t12": 431
+ },
+ "init": "/mnt/bigd/bit-e2e/checkpoints/ssl_human/BEST_core",
+ "init_report": {
+  "loaded": 115,
+  "skipped_shape": [],
+  "missing": [
+   "embedder.read_in.embed_dict.0.0.bias",
+   "embedder.read_in.embed_dict.0.0.weight",
+   "embedder.read_in.embed_dict.0.1.bias",
+   "embedder.read_in.embed_dict.0.1.weight",
+   "embedder.read_in.embed_dict.0.2.bias",
+   "embedder.read_in.embed_dict.0.2.weight",
+   "embedder.read_in.embed_dict.1.0.bias",
+   "embedder.read_in.embed_dict.1.0.weight",
+   "embedder.read_in.embed_dict.1.1.bias",
+   "embedder.read_in.embed_dict.1.1.weight",
+   "embedder.read_in.embed_dict.1.2.bias",
+   "embedder.read_in.embed_dict.1.2.weight"
+  ],
+  "unexpected": []
+ },
+ "tokenizer": {
+  "kind": "char",
+  "vocab_size": 28
+ },
+ "encoder_augment": {
+  "preset": "b2t_default",
+  "white_noise_sd": 0.6,
+  "constant_offset_sd": 0.15,
+  "time_mask_spans": 2,
+  "time_mask_max_bins": 15,
+  "channel_dropout": 0.1
+ },
+ "day_adapter": {
+  "preset": "ortho_pre_joint_4x",
+  "kind": "orthogonal_block",
+  "location": "pre_readin",
+  "num_days": {
+   "t15": 45,
+   "t12": 24
+  },
+  "dim": {
+   "t15": 512,
+   "t12": 256
+  },
+  "l2_identity": 0.0001,
+  "params": 3400704
+ },
+ "temporal_frontend": {
+  "preset": "conformer_conv",
+  "blocks": 7,
+  "stem_kernels": [],
+  "params": 3136896,
+  "loaded_from_init": false
+ },
+ "epochs": 300,
+ "batch_size": 16,
+ "lr": 0.0005,
+ "weight_decay": 1e-05,
+ "seed": 43,
+ "device": "cuda",
+ "bf16": true
+}
