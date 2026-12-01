@@ -1,0 +1,35 @@
+{
+ "name": "T15_E5a_confconv_ortho4x128_diff_s42",
+ "arm": "B",
+ "seed": 42,
+ "llm": "aero-1-audio-diffusion-fast-syncfree",
+ "checkpoint": "/content/BIT-Experiments/checkpoints/stage2/T15_E5a_confconv_ortho4x128_diff_s42/BEST",
+ "val_only": true,
+ "results": {
+  "val_greedy_real": {
+   "wer": 0.14245989304812834,
+   "n": 713,
+   "exact": 0.4782608695652174,
+   "wer_seen": 0.08163265306122448,
+   "n_seen": 81,
+   "wer_unseen": 0.15038684719535783,
+   "n_unseen": 632
+  },
+  "val_nucleus_real": {
+   "wer": 0.14545454545454545,
+   "n": 713,
+   "exact": 0.46984572230014027,
+   "wer_seen": 0.08534322820037106,
+   "n_seen": 81,
+   "wer_unseen": 0.1532882011605416,
+   "n_unseen": 632
+  }
+ },
+ "slim": {
+  "slim_tensors": 615,
+  "slim_mb": 109.9,
+  "removed": []
+ },
+ "minutes": 614.8,
+ "max_mem_gb": 29.56
+}
