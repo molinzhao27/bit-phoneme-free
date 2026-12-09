@@ -1,0 +1,1 @@
+{"epoch": 1, "val_loss_tf": 6.823831502673696, "val_free_greedy": {"wer": 1.2972972972972974, "n": 16, "exact": 0.0, "wer_seen": NaN, "n_seen": 0, "wer_unseen": 1.2972972972972974, "n_unseen": 16}, "minutes": 3.12}

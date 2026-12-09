@@ -1,0 +1,1 @@
+{"val_only": true, "allow_uncalibrated": false, "zero_shot": {"val_greedy_real": {"wer": 1.94951871657754, "n": 713, "exact": 0.015427769985974754}}, "results": {"val_greedy_real": {"wer": 1.94951871657754, "n": 713, "exact": 0.015427769985974754}}}

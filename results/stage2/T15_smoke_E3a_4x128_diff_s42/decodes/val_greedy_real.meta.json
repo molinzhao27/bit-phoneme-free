@@ -1,0 +1,13 @@
+{
+ "model": "stage2 T15_smoke_E3a_4x128_diff_s42",
+ "arm": "B",
+ "seed": 42,
+ "split": "brandman_2024_text:val",
+ "decoding": "greedy",
+ "condition": "real",
+ "init": "/content/BIT-Experiments/checkpoints/ssl_human/E3a_t15_char_aug_ortho4x128_ep300_s42_BEST",
+ "checkpoint": "/content/BIT-Experiments/checkpoints/stage2/T15_smoke_E3a_4x128_diff_s42/BEST",
+ "label_fraction": 1.0,
+ "llm": "aero-1-audio-diffusion-fast-syncfree",
+ "prompt": "<|neural_activity|>#<|/neural_activity|> decode the above neural activity into an English sentence:"
+}

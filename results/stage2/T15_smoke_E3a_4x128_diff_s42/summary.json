@@ -1,0 +1,35 @@
+{
+ "name": "T15_smoke_E3a_4x128_diff_s42",
+ "arm": "B",
+ "seed": 42,
+ "llm": "aero-1-audio-diffusion-fast-syncfree",
+ "checkpoint": "/content/BIT-Experiments/checkpoints/stage2/T15_smoke_E3a_4x128_diff_s42/BEST",
+ "val_only": true,
+ "results": {
+  "val_greedy_real": {
+   "wer": 1.2972972972972974,
+   "n": 16,
+   "exact": 0.0,
+   "wer_seen": NaN,
+   "n_seen": 0,
+   "wer_unseen": 1.2972972972972974,
+   "n_unseen": 16
+  },
+  "val_nucleus_real": {
+   "wer": 1.072072072072072,
+   "n": 16,
+   "exact": 0.0,
+   "wer_seen": NaN,
+   "n_seen": 0,
+   "wer_unseen": 1.072072072072072,
+   "n_unseen": 16
+  }
+ },
+ "slim": {
+  "slim_tensors": 549,
+  "slim_mb": 98.0,
+  "removed": []
+ },
+ "minutes": 4.34,
+ "max_mem_gb": 7.54
+}

@@ -1,0 +1,116 @@
+{
+  "recipe": {
+    "name": "T15_E3a_hard_char_aero_diff_mb4_s42",
+    "init": "/mnt/bigd/bit-e2e/results/stage1_ctc/E3a_t15_char_aug_ortho4x128_ep300_s42/BEST",
+    "dataset_cache": "/mnt/bigd/bit-e2e/data/t15_b2t25_cache.h5",
+    "hf_root": "/home/molin/bit-rescore/models/hf",
+    "llm": "aero-1-audio-diffusion-fast-syncfree",
+    "val_only": true,
+    "allow_test": false,
+    "zero_shot": false,
+    "allow_diffusion_zero_shot": false,
+    "eval_batch_size": 4,
+    "dump_only": false,
+    "train_draws": 4,
+    "noise_scale": 1.0,
+    "target_train_cer": 0.1,
+    "max_cer_gap": 0.04,
+    "ctc_batch_size": 8,
+    "micro_batch": 4,
+    "grad_accum": 2,
+    "epochs": 150,
+    "eval_every": 5,
+    "seed": 42,
+    "device": "cuda",
+    "gradient_checkpointing": true,
+    "slim_checkpoints": true,
+    "trial_rng_version": 1,
+    "prompt": "Correct this noisy transcription. Return only the English sentence.\nTranscription: {}\nSentence:",
+    "revision": "2efba6e9de291fa30e11075849631ae410b8485a",
+    "cache_order": {
+      "train": "8a9c512debbe967b21865f55c823c4424c2c2dd1444e5fe0596542efb05621ff",
+      "val": "70de207206545076120577dff8e468266c0c96b057979058695ddd433bc09f41"
+    },
+    "lora": {
+      "r": 8,
+      "alpha": 32,
+      "dropout": 0.2,
+      "target_modules": [
+        "q_proj",
+        "v_proj",
+        "k_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ],
+      "modules_to_save": []
+    },
+    "optimizer": {
+      "gradient_accumulation_steps": 1,
+      "lr": 5e-05,
+      "wd": 1e-05,
+      "eps": 1e-08,
+      "scheduler": "cosine",
+      "warmup_pct": 0.0,
+      "gamma": 0.95,
+      "div_factor": 25
+    },
+    "stage1_sha256": {
+      "ctc_head.bin": "0205baa3fd74c6f19c866100812badf66d0b42115b05011f5da6259768698570",
+      "day_adapter.bin": "ec7cf21d0f81a8dd186e13020e26d05fcc1f3c130ac8361b7d96b3fa95d4a4eb",
+      "encoder.bin": "2fce3b6441fa521c19161b625f42a8c21fc0858de939cec171c60157118393d3",
+      "encoder_config.pth": "885aa80e6d3c15db5b95a6691531b0a69476a6eba83eb89302777500f61cf79d",
+      "meta.json": "7ab9336c8506e15ccfe86a4aeae8079e30bc85fefe2094b4eb8ebcde02dfeb86",
+      "subword_vocab.json": "13abed1f68e69ba5930af84e110f41ab8c274593906daad3c9da0fb8ee80d874"
+    }
+  },
+  "train_decode_cer": 0.14027683580985265,
+  "val_decode_cer": 0.10749549240147678,
+  "train_cer_by_draw": [
+    0.14076494646196847,
+    0.13993875495817662,
+    0.13958114968041596,
+    0.1408224921388495
+  ],
+  "noise_scale_used": 4.0,
+  "calibration": [
+    {
+      "scale": 0.0,
+      "train_cer": 0.0
+    },
+    {
+      "scale": 0.5,
+      "train_cer": 0.00025786487880350697
+    },
+    {
+      "scale": 1.0,
+      "train_cer": 0.00025786487880350697
+    },
+    {
+      "scale": 2.0,
+      "train_cer": 0.004899432697266632
+    },
+    {
+      "scale": 4.0,
+      "train_cer": 0.14027849406910778
+    },
+    {
+      "scale": 8.0,
+      "train_cer": 0.5938628158844765
+    },
+    {
+      "scale": 12.0,
+      "train_cer": 0.7271789582258896
+    }
+  ],
+  "n_train_trials": 8072,
+  "n_val_trials": 713,
+  "transcript_sha256": {
+    "train_0.csv": "d9597f1124d2c945981f232d02b5f35b1c7be3bf6065e3cce2e0ae0913342ba5",
+    "train_1.csv": "db2f1e62a498f73ce4f0bc859eba3f356c79794bd0dd87cba6f1d88196a19d1a",
+    "train_2.csv": "b3290f89453b516f61f40a46646057d5ede4bbbc45f5e7d1544c3f6ba115142c",
+    "train_3.csv": "e664fe6c601ba65e2e68795ed2e36e9e1c3eedf627681219393e358cebe4a341",
+    "val.csv": "4492532d7654027cb53be9b55f826c4aa7ded288e39ca8835d4c12b2a319cbf3"
+  }
+}
