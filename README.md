@@ -1,22 +1,36 @@
 # Phoneme-Free Speech BCI Decoding & Interpretability
 
-End-to-end intracortical speech decoding on Brain-to-Text '25 (participant T15) and Brain-to-Text '24 (T12) without an intermediate phoneme stage—built around **BIT** ([Zhang et al., ICLR 2026](https://arxiv.org/abs/2511.21740), [`yzhang511/bit`](https://github.com/yzhang511/bit)).
+End-to-end intracortical speech decoding on **Brain-to-Text '25** (participant T15) and **Brain-to-Text '24** (participant T12) without an intermediate phoneme stage—built around **BIT** (*BraIn-to-Text*, Zhang et al., ICLR 2026).
 
-**Central question.** BIT trains a neural transformer encoder on phoneme labels before connecting it to a language model. Can we remove phoneme supervision altogether using self-supervised pretraining, contrastive sentence alignment, and block-diffusion decoding—and what representations do the resulting decoders actually rely on?
+**Central question.** BIT trains a neural transformer encoder on phoneme labels before connecting it to a language model, and reports that skipping the phoneme stage fails. Can we replace phoneme supervision with self-supervised pretraining, contrastive sentence alignment, and **block-diffusion LLM decoding**—and what neural features do the resulting decoders actually rely on?
+
+![Method overview: three arms and autoregressive vs. block-diffusion training](figures/method_overview.png)
+
+---
+
+## Experimental Design
+
+Every arm starts from the same 60-hour self-supervised neural encoder (`BEST_core`) and finishes with sentence-level LLM fine-tuning (LoRA) evaluated by **free generation** (greedy decoding, never teacher-forced):
+
+- **Arm A (phoneme-first):** BIT's intended recipe—SSL encoder fine-tuned with phoneme CTC before Stage-2 sentence training.
+- **Arm B (direct, phoneme-free):** skips the middle stage completely and trains the SSL encoder directly with a Stage-2 LLM using either **autoregressive** or **block-diffusion** training.
+- **Arm C (contrastive-first, phoneme-free):** aligns the SSL encoder to frozen LLM sentence embeddings via in-batch contrastive learning (no LLM generation, no phoneme labels) before Stage 2.
+
+Data splits follow BIT's protocol on T15: the official validation set is split in half into **BIT-val** (713 trials, used for checkpoint selection) and **BIT-test** (713 trials, held out for reporting); the unlabelled Kaggle competition holdout is never used. Because `11.4%` of `BIT-test` trials repeat a training sentence, **seen** and **unseen** sentences are always scored separately. Full audit: [`results/SUMMARY.md`](results/SUMMARY.md).
 
 ---
 
 ## Key Findings
 
-All sentence results below use **free generation** (greedy decoding, zero teacher forcing) on T15 `BIT-test` (713 trials) or `BIT-val` (713 trials), with seen and unseen sentences tracked separately. Full audit: [`results/SUMMARY.md`](results/SUMMARY.md).
-
 ### 1. Upstream BIT Audit & Leak-Free SSL Pretraining
 - **Phoneme reproduction:** `8.91%` PER on `BIT-val` (paper: `8.87%`).
-- **Two upstream caveats:** BIT's released sentence stage writes the phoneme checkpoint to an unread config key (training from random init), and its default evaluator is teacher-forced. Every run here loads checkpoints explicitly and scores free generation.
-- **60 h human SSL pretraining** (T15 + T12 + Kunz sentence sessions, threshold crossings only): after removing a Gaussian-smoothing mask leak, masked-bin validation $R^2$ is **0.042** (T15) and **0.033** (T12) vs. $\le 0$ for no-learning baselines.
+- **Two upstream code caveats:** in BIT's released repository (`yzhang511/bit@f107ae9`), (1) the sentence stage writes `--ft_ckpt` to an unread config key, leaving the neural encoder randomly initialized, and (2) the default sentence evaluator (`eval_llm.py`) is teacher-forced. Every experiment here loads checkpoints explicitly (verified tensor by tensor) and evaluates free generation.
+- **60 h human SSL pretraining** (39.2 h T15 + 15.4 h T12 + 5.4 h Kunz sentence sessions; threshold crossings only): after auditing and removing a Gaussian-smoothing leak across mask boundaries, held-out masked-bin validation $R^2$ is **0.042** (T15) and **0.033** (T12), compared to $\le 0$ for no-learning baselines.
+
+![Human SSL pretraining loss and validation R2 curve](figures/ssl_human_curve.png)
 
 ### 2. Contrastive Alignment (Arm C, Stage 1 — No LLM, No Phonemes)
-Aligning the SSL encoder directly to frozen LLM sentence embeddings retrieves the exact sentence among 704 candidates **32.3%** of the time on `BIT-test` (**61.2%** top-5; chance `0.14%`), with identical accuracy on unseen sentences (`32.3%`).
+Aligning the SSL encoder directly to frozen layer-14 LLM sentence embeddings (batch 1024 via GradCache, no phoneme labels) retrieves the exact sentence among 704 `BIT-test` candidates **32.3%** of the time (**61.2%** top-5; chance `0.14%`), generalizing with identical accuracy (`32.3%`) to sentences never seen in training.
 
 ### 3. Block-Diffusion Decoding (Arm B, Stage 2 — No Phoneme Stage)
 
@@ -27,15 +41,18 @@ Aligning the SSL encoder directly to frozen LLM sentence embeddings retrieves th
 | Fast-dLLM v2 1.5B, block diffusion | 25.22% | 15.2% / 26.5% |
 | BIT released checkpoint (re-evaluated free-gen) | 33.6% | 11.5% / 36.4% |
 | Aero-1-Audio, autoregressive | 34.23% | 19.7% / 36.1% |
+| Qwen2.5-1.5B base, no prompt, autoregressive | 43.75% | 21.3% / 46.6% |
 | Qwen2.5-1.5B-Instruct, autoregressive | 55.66% | 26.7% / 59.3% |
 
-- Switching the same LLM (Aero-1-Audio) from autoregressive to **block-diffusion training** drops WER by **−12.47 pp** (`[−14.52, −10.54]`). Strict left-to-right decoding of the diffusion model costs only `+1.2 pp`, so the gain comes from the training objective rather than generation order.
-- Adding a conformer-conv temporal frontend and physical-array block-orthogonal alignment (`T15_E5a_confconv_ortho4x128_diff_s42`) reaches **14.25% `BIT-val` WER**.
+- **Training objective is the largest lever:** switching the exact same LLM (`Aero-1-Audio`) from autoregressive to **block-diffusion training** drops `BIT-test` WER by **−12.47 pp** (`95% CI [−14.52, −10.54]`). Under diffusion, `Aero-1-Audio`'s audio post-training advantage shrinks from `~21 pp` to `1.9 pp`.
+- **Training, not decoding order:** forcing strict left-to-right decoding on the block-diffusion model costs only `+1.2 pp`, showing the gain comes from the masked-denoising training signal rather than non-autoregressive inference order.
+- **Null controls:** shuffled-input, noise, and prompt-only controls yield `99–142%` WER across every run.
+- **Temporal frontend & array alignment (`E5a`):** adding a conformer-conv frontend and physical-array block-orthogonal alignment (`T15_E5a_confconv_ortho4x128_diff_s42`) reaches **14.25% `BIT-val` WER**.
 
-### 4. What the Decoders Rely On (Mech-Interp, Probes & Phoneme Erasure)
-- **Sound-alike errors:** Diffusion substitutions are far more phonetically similar to the target word (`25.9%` vs. `16.1%` for autoregressive; chance `~2.7%`), indicating stronger reliance on speech-motor cortex input and less on the language prior.
-- **Cortical ablations:** Dropping ventral area 6v or area 55b costs `~20–25 pp`, while dorsal 6v costs only `1–2 pp`; v6v carries the largest share of phonetic detail.
-- **Probes, foils, and erasure:** Includes LEACE / adversarial phoneme-erasure controls ([`docs/ANTI_PHONEME.md`](docs/ANTI_PHONEME.md)), articulation residuals ([`docs/ARTICULATION_RESIDUAL.md`](docs/ARTICULATION_RESIDUAL.md)), linguistic probes/foils ([`docs/PROBES_FOILS.md`](docs/PROBES_FOILS.md)), and Phase 0–2 hidden-state / LoRA mechanistic interpretability ([`docs/MECH_INTERP.md`](docs/MECH_INTERP.md)).
+### 4. Interpretability, Linguistic Probes & Phoneme Erasure
+- **Sound-alike errors:** block-diffusion substitutions are much more phonemically similar to the ground-truth word (`25.9%` vs. `16.1%` for autoregressive; chance `~2.7%`), indicating stronger grounding in speech-motor cortex activity and less hallucination from the LM prior ([`results/stage2/phonetic_errors.md`](results/stage2/phonetic_errors.md)).
+- **Cortical array ablations:** zeroing ventral area 6v or area 55b costs `~20–25 pp`, whereas dorsal 6v costs only `1–2 pp`; dropping v6v reduces phonetic sound-alike excess more strongly than dropping 55b ([`docs/EVAL_ABLATIONS.md`](docs/EVAL_ABLATIONS.md)).
+- **Probes, foils & concept erasure:** includes closed-form LEACE and adversarial phoneme-eraser retraining ([`docs/ANTI_PHONEME.md`](docs/ANTI_PHONEME.md)), articulation-residual checks ([`docs/ARTICULATION_RESIDUAL.md`](docs/ARTICULATION_RESIDUAL.md)), minimal-pair linguistic foils ([`docs/PROBES_FOILS.md`](docs/PROBES_FOILS.md)), mouth-map analyses ([`docs/MOUTH_MAP.md`](docs/MOUTH_MAP.md)), and Phase 0–2 LoRA / hidden-state / Procrustes mechanistic interpretability ([`docs/MECH_INTERP.md`](docs/MECH_INTERP.md)).
 
 ---
 
@@ -47,7 +64,7 @@ scripts/               Entry points for pretraining, training, decoding, ablatio
 configs/               Experiment configs and BIT baseline overrides
 docs/                  Design notes, audit logs, and analysis writeups
 results/               Summary metrics, CSVs, and lightweight analysis outputs
-figures/               Training and analysis plots
+figures/               Method overview and SSL training curves
 tests/                 Unit and regression tests (CPU)
 external/bit           Pinned upstream BIT submodule (f107ae9)
 ```
@@ -63,7 +80,7 @@ uv sync --extra dev          # or: pip install -e ".[dev]"
 pytest -q                    # fast CPU test suite
 ```
 
-Raw datasets (Brain-to-Text '25, Brain-to-Text '24, and Kunz sentence sessions) are gitignored under `data/raw/`; see [`docs/PRETRAIN_DATA.md`](docs/PRETRAIN_DATA.md) for sources and checksums.
+Training uses BIT's environment (`configs/bit_requirements.txt`). Raw datasets (Brain-to-Text '25, Brain-to-Text '24, and Kunz sentence sessions) are gitignored under `data/raw/`; see [`docs/PRETRAIN_DATA.md`](docs/PRETRAIN_DATA.md) for sources and checksums.
 
 ```bash
 # 1. Human SSL pretraining
@@ -91,3 +108,15 @@ python scripts/evaluate_decodes.py summarize
 | [`chronic-bci-drift`](https://github.com/molinzhao27/chronic-bci-drift) | Multi-timescale chronic drift geometry and low-shot physical-array orthogonal recalibration |
 | [`causal-speech-bci`](https://github.com/molinzhao27/causal-speech-bci) | Strictly causal streaming neural-to-text decoding + on-device iOS/Apple Silicon & Android Speech BCI Studio |
 | [`KunzInnerSpeechReproduction`](https://github.com/molinzhao27/KunzInnerSpeechReproduction) | Isolated-word inner-speech reproduction & extension of Kunz et al. 2025 (*Cell*) |
+
+---
+
+## References
+
+- **BIT:** Zhang et al., *A cross-species neural foundation model for end-to-end speech decoding*, ICLR 2026 ([arXiv:2511.21740](https://arxiv.org/abs/2511.21740), [`yzhang511/bit`](https://github.com/yzhang511/bit)).
+- **Brain-to-Text '25 (T15):** Card et al., *An accurate and rapidly calibrating speech neuroprosthesis*, *NEJM* 391(7):609–618, 2024 ([doi:10.1056/NEJMoa2314132](https://doi.org/10.1056/NEJMoa2314132); Dryad [10.5061/dryad.dncjsxm85](https://doi.org/10.5061/dryad.dncjsxm85)).
+- **Brain-to-Text '24 (T12):** Willett et al., *A high-performance speech neuroprosthesis*, *Nature* 620:1031–1036, 2023 ([doi:10.1038/s41586-023-06377-x](https://doi.org/10.1038/s41586-023-06377-x); Dryad [10.5061/dryad.x69p8czpq](https://doi.org/10.5061/dryad.x69p8czpq)).
+- **Inner Speech / Sentence Sessions:** Kunz et al., *Inner speech in motor cortex and implications for speech neuroprostheses*, *Cell*, 2025 ([doi:10.1016/j.cell.2025.06.015](https://doi.org/10.1016/j.cell.2025.06.015); Dryad [10.5061/dryad.gf1vhhn1j](https://doi.org/10.5061/dryad.gf1vhhn1j)).
+- **Neural Data Transformers:** Ye & Pandarinath, *Representation learning for neural population activity with Neural Data Transformers*, *NBDT*, 2021.
+- **Block & Masked Diffusion LMs:** Arriola et al., *Block Diffusion: Interpolating Between Autoregressive and Diffusion Language Models*, ICLR 2025 ([arXiv:2503.09573](https://arxiv.org/abs/2503.09573)); Sahoo et al., *Simple and Effective Masked Diffusion Language Models*, NeurIPS 2024 ([arXiv:2406.07524](https://arxiv.org/abs/2406.07524)); Nie et al., *Large Language Diffusion Models*, 2025 ([arXiv:2502.09992](https://arxiv.org/abs/2502.09992)); Wu et al., *Fast-dLLM v2: Efficient Block-Diffusion LLM*, 2025 ([arXiv:2509.26328](https://arxiv.org/abs/2509.26328)).
+- **Backbone LLMs & Methods:** Qwen Team, *Qwen2.5 Technical Report*, 2024 ([arXiv:2412.15115](https://arxiv.org/abs/2412.15115)); LMMs-Lab, [*Aero-1-Audio*](https://huggingface.co/lmms-lab/Aero-1-Audio) (2025); Hu et al., *LoRA*, ICLR 2022; Graves et al., *CTC*, ICML 2006; Belrose et al., *LEACE: Perfect linear concept erasure in closed form*, NeurIPS 2023; Zhang et al., *BERTScore*, ICLR 2020.
