@@ -1,7 +1,7 @@
 [project]
-name = "bit-experiments"
+name = "bit-phoneme-free"
 version = "0.1.0"
-description = "Experiments on BIT (Brain-to-Text): SSL pretraining, phoneme-free alignment, and LLM swaps"
+description = "Phoneme-free intracortical speech decoding on BIT: SSL pretraining, contrastive alignment, block-diffusion LLMs, and mechanistic interpretability"
 requires-python = ">=3.10"
 dependencies = [
     "numpy",
